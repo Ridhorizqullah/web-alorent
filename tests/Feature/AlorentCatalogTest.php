@@ -131,6 +131,18 @@ class AlorentCatalogTest extends TestCase
         ]);
 
         $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk();
+
+        $this->actingAs($admin)
+            ->get('/admin/inquiries')
+            ->assertOk();
+
+        $this->actingAs($admin)
+            ->get('/admin/settings')
+            ->assertOk();
+
+        $this->actingAs($admin)
             ->patch("/admin/items/{$item->id}/toggle")
             ->assertRedirect();
 

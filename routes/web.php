@@ -42,6 +42,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Protected Admin Panel
 Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
+    Route::get('/inquiries', [AdminController::class, 'inquiries'])->name('inquiries');
+    Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
     Route::post('/items', [AdminController::class, 'storeItem'])->name('items.store');
     Route::post('/items/{item}', [AdminController::class, 'updateItem'])->name('items.update');
     Route::patch('/items/{item}/toggle', [AdminController::class, 'toggleAvailability'])->name('items.toggle');

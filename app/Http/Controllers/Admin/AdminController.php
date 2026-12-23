@@ -18,26 +18,44 @@ class AdminController extends Controller
 {
     public function dashboard(): Response
     {
-        $items = Item::query()->with('category')->orderByDesc('id')->get();
-        $categories = Category::query()->orderBy('sort_order')->get();
-        $inquiries = RentalInquiry::query()->with('items')->orderByDesc('id')->take(50)->get();
+        return Inertia::render('Admin/Items', [
+            'items' => Item::query()->with('category')->orderByDesc('id')->get(),
+            'categories' => Category::query()->orderBy('sort_order')->get(),
+            'stats' => $this->stats(),
+        ]);
+    }
 
-        return Inertia::render('Admin/Dashboard', [
-            'items' => $items,
-            'categories' => $categories,
-            'inquiries' => $inquiries,
-            'stats' => [
-                'total_items' => $items->count(),
-                'available_items' => $items->where('is_available', true)->count(),
-                'rented_items' => $items->where('is_available', false)->count(),
-                'total_inquiries' => RentalInquiry::query()->count(),
-            ],
+    public function inquiries(): Response
+    {
+        return Inertia::render('Admin/Inquiries', [
+            'inquiries' => RentalInquiry::query()->with('items')->orderByDesc('id')->take(100)->get(),
+            'stats' => $this->stats(),
+        ]);
+    }
+
+    public function settings(): Response
+    {
+        return Inertia::render('Admin/Settings', [
+            'stats' => $this->stats(),
             'settings' => [
                 'whatsapp_number' => Setting::getValue('whatsapp_number', '628139498943'),
                 'business_name' => Setting::getValue('business_name', 'Alorent Camera & Equipment Rental'),
                 'business_address' => Setting::getValue('business_address', 'Studio Alorent Camera'),
             ],
         ]);
+    }
+
+    private function stats(): array
+    {
+        $totalItems = Item::query()->count();
+        $availableItems = Item::query()->where('is_available', true)->count();
+
+        return [
+            'total_items' => $totalItems,
+            'available_items' => $availableItems,
+            'rented_items' => $totalItems - $availableItems,
+            'total_inquiries' => RentalInquiry::query()->count(),
+        ];
     }
 
     public function storeItem(Request $request): RedirectResponse
