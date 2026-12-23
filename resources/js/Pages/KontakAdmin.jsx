@@ -5,7 +5,7 @@ import { normalizeWaPhone } from '../lib/format';
 
 export default function KontakAdmin() {
     const { props } = usePage();
-    const waNumber = normalizeWaPhone(props?.site?.whatsappNumber || '6281234567890');
+    const waNumber = normalizeWaPhone(props?.site?.whatsappNumber || '628139498943');
     const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(
         'Halo Admin Alorent, saya ingin konsultasi mengenai penyewaan alat.'
     )}`;

@@ -22,8 +22,8 @@ class AlorentSeeder extends Seeder
             ]
         );
 
-        Setting::setValue('whatsapp_number', '6281234567890');
-        Setting::setValue('business_name', 'Alorent Camera Rental');
+        Setting::setValue('whatsapp_number', '628139498943');
+        Setting::setValue('business_name', 'Alorent Camera & Equipment Rental');
         Setting::setValue('business_address', 'Studio Alorent Camera • Malang / Jakarta');
 
         $seedPath = base_path('docs/equipment_seed.json');

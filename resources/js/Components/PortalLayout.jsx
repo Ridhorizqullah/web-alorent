@@ -10,7 +10,7 @@ export default function PortalLayout({ children, initialSearch = '' }) {
     const [search, setSearch] = useState(initialSearch);
     const [mobileOpen, setMobileOpen] = useState(false);
 
-    const waNumber = normalizeWaPhone(props?.site?.whatsappNumber || '6281234567890');
+    const waNumber = normalizeWaPhone(props?.site?.whatsappNumber || '628139498943');
     const waDirectUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(
         'Halo Admin Alorent, saya ingin bertanya tentang ketersediaan alat sewa.'
     )}`;

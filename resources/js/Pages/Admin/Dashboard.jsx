@@ -24,8 +24,8 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
     });
 
     const settingsForm = useForm({
-        whatsapp_number: settings.whatsapp_number || '6281234567890',
-        business_name: settings.business_name || 'Alorent Camera Rental',
+        whatsapp_number: settings.whatsapp_number || '628139498943',
+        business_name: settings.business_name || 'Alorent Camera & Equipment Rental',
         business_address: settings.business_address || '',
     });
 

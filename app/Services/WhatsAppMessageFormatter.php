@@ -13,7 +13,7 @@ class WhatsAppMessageFormatter
     {
         $digits = preg_replace('/\D+/', '', $phone) ?? '';
         if ($digits === '') {
-            return '6281234567890';
+            return '628139498943';
         }
         if (str_starts_with($digits, '0')) {
             return '62'.substr($digits, 1);

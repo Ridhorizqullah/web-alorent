@@ -27,8 +27,8 @@ class HandleInertiaRequests extends Middleware
                 ] : null,
             ],
             'site' => [
-                'businessName' => fn () => Setting::getValue('business_name', 'Alorent Camera Rental'),
-                'whatsappNumber' => fn () => Setting::getValue('whatsapp_number', '6281234567890'),
+                'businessName' => fn () => Setting::getValue('business_name', 'Alorent Camera & Equipment Rental'),
+                'whatsappNumber' => fn () => Setting::getValue('whatsapp_number', '628139498943'),
                 'instagram' => '@alorentcamera',
             ],
             'flash' => [

@@ -33,8 +33,8 @@ class AdminController extends Controller
                 'total_inquiries' => RentalInquiry::query()->count(),
             ],
             'settings' => [
-                'whatsapp_number' => Setting::getValue('whatsapp_number', '6281234567890'),
-                'business_name' => Setting::getValue('business_name', 'Alorent Camera Rental'),
+                'whatsapp_number' => Setting::getValue('whatsapp_number', '628139498943'),
+                'business_name' => Setting::getValue('business_name', 'Alorent Camera & Equipment Rental'),
                 'business_address' => Setting::getValue('business_address', 'Studio Alorent Camera'),
             ],
         ]);

@@ -81,7 +81,7 @@ class InquiryController extends Controller
             return $inquiry;
         });
 
-        $businessNumber = Setting::getValue('whatsapp_number', '6281234567890');
+        $businessNumber = Setting::getValue('whatsapp_number', '628139498943');
         $message = WhatsAppMessageFormatter::formatInquiryMessage($inquiry);
         $whatsappUrl = WhatsAppMessageFormatter::buildWhatsAppUrl($businessNumber, $message);
 
