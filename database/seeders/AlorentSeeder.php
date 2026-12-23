@@ -19,6 +19,8 @@ class AlorentSeeder extends Seeder
             [
                 'name' => 'Admin Alorent',
                 'password' => Hash::make('alorent123'),
+                'role' => 'admin',
+                'is_verified' => true,
             ]
         );
 

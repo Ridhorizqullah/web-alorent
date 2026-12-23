@@ -27,43 +27,45 @@ class InquiryController extends Controller
         $durationDays = (int) $validated['duration_days'];
 
         $requestedItems = collect($validated['items']);
-        $dbItems = Item::query()
-            ->whereIn('id', $requestedItems->pluck('item_id'))
-            ->get()
-            ->keyBy('id');
 
-        $inquiryItemsPayload = [];
-        $estimatedTotal = 0;
+        $inquiry = DB::transaction(function () use ($validated, $durationDays, $requestedItems) {
+            $dbItems = Item::query()
+                ->whereIn('id', $requestedItems->pluck('item_id'))
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
 
-        foreach ($requestedItems as $entry) {
-            $item = $dbItems->get($entry['item_id']);
-            if (! $item || ! $item->is_available) {
-                throw ValidationException::withMessages([
-                    'items' => ["Unit '{$item?->name}' sedang tidak tersedia untuk disewa."],
-                ]);
+            $inquiryItemsPayload = [];
+            $estimatedTotal = 0;
+
+            foreach ($requestedItems as $entry) {
+                $item = $dbItems->get($entry['item_id']);
+                if (! $item || ! $item->is_available) {
+                    throw ValidationException::withMessages([
+                        'items' => ["Unit '{$item?->name}' sedang tidak tersedia untuk disewa."],
+                    ]);
+                }
+
+                $qty = (int) $entry['quantity'];
+                if ($qty > $item->stock_qty) {
+                    throw ValidationException::withMessages([
+                        'items' => ["Jumlah '{$item->name}' melebihi stok tersedia ({$item->stock_qty} {$item->unit})."],
+                    ]);
+                }
+
+                $subtotal = $item->daily_price * $qty * $durationDays;
+                $estimatedTotal += $subtotal;
+
+                $inquiryItemsPayload[] = [
+                    'item_id' => $item->id,
+                    'item_name_snapshot' => $item->name,
+                    'daily_price_snapshot' => $item->daily_price,
+                    'quantity' => $qty,
+                    'subtotal' => $subtotal,
+                ];
             }
 
-            $qty = (int) $entry['quantity'];
-            if ($qty > $item->stock_qty) {
-                throw ValidationException::withMessages([
-                    'items' => ["Jumlah '{$item->name}' melebihi stok tersedia ({$item->stock_qty} {$item->unit})."],
-                ]);
-            }
-
-            $subtotal = $item->daily_price * $qty * $durationDays;
-            $estimatedTotal += $subtotal;
-
-            $inquiryItemsPayload[] = [
-                'item_id' => $item->id,
-                'item_name_snapshot' => $item->name,
-                'daily_price_snapshot' => $item->daily_price,
-                'quantity' => $qty,
-                'subtotal' => $subtotal,
-            ];
-        }
-
-        $inquiry = DB::transaction(function () use ($validated, $durationDays, $estimatedTotal, $inquiryItemsPayload) {
-            $code = 'ALR-'.now()->format('Ymd').'-'.strtoupper(Str::random(4));
+            $code = 'ALR-'.now()->format('Ymd').'-'.strtoupper(Str::random(8));
 
             $inquiry = RentalInquiry::query()->create([
                 'inquiry_code' => $code,

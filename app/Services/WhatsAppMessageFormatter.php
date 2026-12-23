@@ -13,7 +13,7 @@ class WhatsAppMessageFormatter
     {
         $digits = preg_replace('/\D+/', '', $phone) ?? '';
         if ($digits === '') {
-            return '628139498943';
+            throw new \InvalidArgumentException('Nomor WhatsApp tidak valid.');
         }
         if (str_starts_with($digits, '0')) {
             return '62'.substr($digits, 1);
@@ -32,13 +32,19 @@ class WhatsAppMessageFormatter
         $startDateText = $inquiry->start_date
             ? $inquiry->start_date->format('d M Y')
             : 'Fleksibel (konfirmasi admin)';
+        $endDateText = $inquiry->start_date
+            ? $inquiry->start_date->copy()->addDays($inquiry->duration_days)->format('d M Y')
+            : null;
+        $dateRangeText = $endDateText
+            ? "Mulai: {$startDateText} · Selesai: {$endDateText}"
+            : "Mulai: {$startDateText}";
 
         $lines = [
             'Halo Admin Alorent, saya ingin melakukan pemesanan sewa:',
             "Kode: {$inquiry->inquiry_code}",
             "Nama: {$inquiry->customer_name}",
             "No. WA: {$inquiry->customer_phone}",
-            "Durasi Sewa: {$inquiry->duration_days} hari (Mulai: {$startDateText})",
+            "Durasi Sewa: {$inquiry->duration_days} hari ({$dateRangeText})",
             '',
             'Daftar Barang:',
         ];

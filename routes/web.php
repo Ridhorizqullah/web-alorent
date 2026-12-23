@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\InquiryController;
+use App\Http\Controllers\PortalAuthController;
+use App\Http\Middleware\EnsureAdmin;
 use Illuminate\Support\Facades\Route;
 
 // Public Customer Portal
@@ -13,17 +15,32 @@ Route::get('/items/{slug}', [CatalogController::class, 'show'])->name('items.sho
 Route::get('/syarat-sewa', [CatalogController::class, 'terms'])->name('terms');
 Route::get('/kontak-admin', [CatalogController::class, 'contact'])->name('contact');
 
+// Customer Portal Auth
+Route::prefix('portal')->name('portal.')->group(function () {
+    Route::get('/login', [PortalAuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [PortalAuthController::class, 'login'])->middleware('throttle:5,1')->name('login.attempt');
+    Route::get('/register', [PortalAuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [PortalAuthController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
+    Route::get('/forgot-password', [PortalAuthController::class, 'showForgotPassword'])->name('password.request');
+    Route::post('/forgot-password', [PortalAuthController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::post('/reset-password', [PortalAuthController::class, 'resetPassword'])->middleware('throttle:5,1')->name('password.update');
+    Route::post('/logout', [PortalAuthController::class, 'logout'])->name('logout');
+});
+
+// Named 'password.reset' so Laravel's built-in ResetPassword notification resolves to the portal UI.
+Route::get('/portal/reset-password/{token}', [PortalAuthController::class, 'showResetPassword'])->name('password.reset');
+
 // Cart & WhatsApp Checkout
 Route::get('/checkout', [InquiryController::class, 'checkout'])->name('checkout');
-Route::post('/inquiries', [InquiryController::class, 'store'])->name('inquiries.store');
+Route::post('/inquiries', [InquiryController::class, 'store'])->middleware('throttle:10,1')->name('inquiries.store');
 
 // Admin Auth
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.attempt');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Protected Admin Panel
-Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::post('/items', [AdminController::class, 'storeItem'])->name('items.store');
     Route::post('/items/{item}', [AdminController::class, 'updateItem'])->name('items.update');

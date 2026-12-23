@@ -3,7 +3,7 @@ import { Camera, CheckCircle2, Copy, ExternalLink, MessageCircle, Minus, Plus, T
 import { useState } from 'react';
 import PortalLayout from '../Components/PortalLayout';
 import { useCart } from '../context/CartContext';
-import { buildPreviewWaMessage, formatRupiah } from '../lib/format';
+import { addDaysToIso, buildPreviewWaMessage, diffDaysIso, formatRupiah } from '../lib/format';
 
 export default function CartCheckout() {
     const {
@@ -26,10 +26,33 @@ export default function CartCheckout() {
     const [submittedResult, setSubmittedResult] = useState(null);
     const [copied, setCopied] = useState(false);
 
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const endDate = startDate ? addDaysToIso(startDate, durationDays) : '';
+
+    const handleStartDateChange = (nextStart) => {
+        setStartDate(nextStart);
+    };
+
+    const handleEndDateChange = (nextEnd) => {
+        if (!nextEnd) {
+            setStartDate('');
+            return;
+        }
+        const baseStart = startDate || todayIso;
+        if (!startDate) {
+            setStartDate(baseStart);
+        }
+        const diff = diffDaysIso(baseStart, nextEnd);
+        if (diff !== null) {
+            setDurationDays(Math.min(90, Math.max(1, diff)));
+        }
+    };
+
     const previewMessage = buildPreviewWaMessage({
         customerName,
         customerPhone,
         startDate,
+        endDate,
         durationDays,
         notes,
         items,
@@ -213,8 +236,8 @@ export default function CartCheckout() {
                                             </div>
 
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-[11px] font-medium text-[#3A4950]/65 tabular-nums">
-                                                    {it.category} {it.item_code ? `· ${it.item_code}` : ''}
+                                                <p className="text-[11px] font-medium text-[#3A4950]/65">
+                                                    {it.category}
                                                 </p>
                                                 <Link
                                                     href={`/items/${it.slug}`}
@@ -298,25 +321,53 @@ export default function CartCheckout() {
                                         </label>
                                         <input
                                             type="tel"
+                                            inputMode="tel"
                                             required
+                                            minLength={8}
+                                            maxLength={16}
+                                            pattern="^(\+?62|0)\d{7,14}$"
+                                            title="Masukkan nomor telepon/WhatsApp yang valid (hanya angka, contoh: 081234567890)"
                                             value={customerPhone}
-                                            onChange={(e) => setCustomerPhone(e.target.value)}
+                                            onChange={(e) => setCustomerPhone(e.target.value.replace(/(?!^\+)[^\d]/g, ''))}
                                             placeholder="0812xxxxxxxx"
-                                            className="w-full h-10 px-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded-md focus:outline-none focus:border-[#CA4C12]"
+                                            className="w-full h-10 px-3 text-sm tabular-nums bg-[#FAFAF9] border border-[#E1DAD0] rounded-md focus:outline-none focus:border-[#CA4C12]"
                                         />
                                     </div>
                                 </div>
 
-                                <div>
-                                    <label className="block text-xs font-semibold text-[#3A4950] mb-1.5">
-                                        Tanggal Mulai Sewa (Opsional)
-                                    </label>
-                                    <input
-                                        type="date"
-                                        value={startDate}
-                                        onChange={(e) => setStartDate(e.target.value)}
-                                        className="w-full h-10 px-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded-md focus:outline-none focus:border-[#CA4C12]"
-                                    />
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label
+                                            htmlFor="rental-start-date"
+                                            className="block text-xs font-semibold text-[#3A4950] mb-1.5"
+                                        >
+                                            Tanggal Mulai Sewa (Opsional)
+                                        </label>
+                                        <input
+                                            id="rental-start-date"
+                                            type="date"
+                                            min={todayIso}
+                                            value={startDate}
+                                            onChange={(e) => handleStartDateChange(e.target.value)}
+                                            className="w-full h-10 px-3 text-sm tabular-nums bg-[#FAFAF9] border border-[#E1DAD0] rounded-md focus:outline-none focus:border-[#CA4C12]"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label
+                                            htmlFor="rental-end-date"
+                                            className="block text-xs font-semibold text-[#3A4950] mb-1.5"
+                                        >
+                                            Tanggal Akhir Sewa (Opsional)
+                                        </label>
+                                        <input
+                                            id="rental-end-date"
+                                            type="date"
+                                            min={startDate ? addDaysToIso(startDate, 1) : addDaysToIso(todayIso, 1)}
+                                            value={endDate}
+                                            onChange={(e) => handleEndDateChange(e.target.value)}
+                                            className="w-full h-10 px-3 text-sm tabular-nums bg-[#FAFAF9] border border-[#E1DAD0] rounded-md focus:outline-none focus:border-[#CA4C12]"
+                                        />
+                                    </div>
                                 </div>
 
                                 <div>

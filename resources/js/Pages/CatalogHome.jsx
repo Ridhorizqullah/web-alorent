@@ -84,9 +84,6 @@ export default function CatalogHome({ categories = [], items = [], filters = {} 
 
                         <div className="relative z-20 h-full flex flex-col justify-end p-6 sm:pl-14 max-w-xl gap-2.5">
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[#E1DAD0] tabular-nums">
-                                    SKU {activeSlide.item_code || 'ALORENT'}
-                                </span>
                                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#059669]/20 text-[#34D399] text-[11px] font-semibold tabular-nums">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
                                     Ready {activeSlide.stock_qty} {activeSlide.unit}
@@ -194,7 +191,7 @@ export default function CatalogHome({ categories = [], items = [], filters = {} 
                         </div>
 
                         {items.length === 0 ? (
-                            <div className="bg-white border border-[#E1DAD0] rounded-lg p-12 text-center">
+                            <div className="bg-white border border-[#E1DAD0] rounded-2xl p-12 text-center">
                                 <p className="text-sm font-semibold text-[#3A4950]">Alat tidak ditemukan.</p>
                                 <p className="text-xs text-[#3A4950]/65 mt-1">
                                     Coba kata kunci lain atau pilih kategori lainnya.

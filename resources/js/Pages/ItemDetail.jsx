@@ -39,7 +39,6 @@ export default function ItemDetail({ item, relatedItems = [] }) {
 
     const baseSpecRows = [
         { label: 'Category', value: item.category?.name || '-' },
-        { label: 'Kode Unit', value: item.item_code || '-' },
         { label: 'Rental Type', value: item.unit === 'Set' || item.unit === 'Pack' ? 'Paket / Set' : 'Satuan' },
         { label: 'Stok Tersedia', value: `${item.stock_qty} ${item.unit}` },
         ...keyValueSpecs,
@@ -94,9 +93,6 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                 ) : (
                                     <div className="flex flex-col items-center gap-2 text-[#3A4950]/35">
                                         <Camera className="w-16 h-16" />
-                                        <span className="text-xs font-semibold tabular-nums">
-                                            {item.item_code || 'ALORENT'}
-                                        </span>
                                     </div>
                                 )}
                             </div>
@@ -109,11 +105,6 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                 <span className="px-2.5 py-1 rounded text-xs font-semibold bg-[#E1DAD0]/50 text-[#3A4950]">
                                     {item.category?.name}
                                 </span>
-                                {item.item_code && (
-                                    <span className="px-2.5 py-1 rounded text-xs font-mono font-semibold border border-[#E1DAD0] text-[#3A4950]/75 tabular-nums">
-                                        {item.item_code}
-                                    </span>
-                                )}
                                 <span
                                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold ${
                                         item.is_available

@@ -42,27 +42,10 @@ class AdminController extends Controller
 
     public function storeItem(Request $request): RedirectResponse
     {
-        $data = $request->validate([
-            'category_id' => ['required', 'integer', 'exists:categories,id'],
-            'item_code' => ['nullable', 'string', 'max:50'],
-            'name' => ['required', 'string', 'max:180'],
-            'unit' => ['required', 'string', 'max:24'],
-            'daily_price' => ['required', 'integer', 'min:1000'],
-            'stock_qty' => ['required', 'integer', 'min:1'],
-            'description' => ['nullable', 'string'],
-            'specifications' => ['nullable', 'string'],
-            'is_available' => ['boolean'],
-            'image' => ['nullable', 'image', 'max:4096'],
-        ]);
+        $data = $this->validateItem($request);
+        $imagePath = $this->storeItemImage($request, $data['name']);
 
-        $imagePath = null;
-        if ($request->hasFile('image')) {
-            $filename = time().'_'.Str::slug($data['name']).'.'.$request->file('image')->getClientOriginalExtension();
-            $request->file('image')->move(public_path('images/equipment'), $filename);
-            $imagePath = '/images/equipment/'.$filename;
-        }
-
-        $baseSlug = Str::slug($data['name']);
+        $baseSlug = Str::slug($data['name']) ?: 'item';
         $slug = $baseSlug;
         $i = 2;
         while (Item::query()->where('slug', $slug)->exists()) {
@@ -89,23 +72,10 @@ class AdminController extends Controller
 
     public function updateItem(Request $request, Item $item): RedirectResponse
     {
-        $data = $request->validate([
-            'category_id' => ['required', 'integer', 'exists:categories,id'],
-            'item_code' => ['nullable', 'string', 'max:50'],
-            'name' => ['required', 'string', 'max:180'],
-            'unit' => ['required', 'string', 'max:24'],
-            'daily_price' => ['required', 'integer', 'min:1000'],
-            'stock_qty' => ['required', 'integer', 'min:1'],
-            'description' => ['nullable', 'string'],
-            'specifications' => ['nullable', 'string'],
-            'is_available' => ['boolean'],
-            'image' => ['nullable', 'image', 'max:4096'],
-        ]);
+        $data = $this->validateItem($request);
 
         if ($request->hasFile('image')) {
-            $filename = time().'_'.Str::slug($data['name']).'.'.$request->file('image')->getClientOriginalExtension();
-            $request->file('image')->move(public_path('images/equipment'), $filename);
-            $data['image_path'] = '/images/equipment/'.$filename;
+            $data['image_path'] = $this->storeItemImage($request, $data['name'], $item->image_path);
         }
 
         unset($data['image']);
@@ -123,9 +93,53 @@ class AdminController extends Controller
 
     public function destroyItem(Item $item): RedirectResponse
     {
+        $this->deleteLocalEquipmentImage($item->image_path);
         $item->delete();
 
         return back()->with('success', 'Alat dihapus dari katalog.');
+    }
+
+    private function validateItem(Request $request): array
+    {
+        return $request->validate([
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'item_code' => ['nullable', 'string', 'max:50'],
+            'name' => ['required', 'string', 'max:180'],
+            'unit' => ['required', 'string', 'max:24'],
+            'daily_price' => ['required', 'integer', 'min:1000'],
+            'stock_qty' => ['required', 'integer', 'min:1'],
+            'description' => ['nullable', 'string'],
+            'specifications' => ['nullable', 'string'],
+            'is_available' => ['boolean'],
+            'image' => ['nullable', 'image', 'max:4096'],
+        ]);
+    }
+
+    private function storeItemImage(Request $request, string $name, ?string $previousPath = null): ?string
+    {
+        if (! $request->hasFile('image')) {
+            return null;
+        }
+
+        $file = $request->file('image');
+        $slug = Str::slug($name) ?: 'item';
+        $filename = time().'_'.Str::lower(Str::random(8)).'_'.$slug.'.'.$file->extension();
+        $file->move(public_path('images/equipment'), $filename);
+        $this->deleteLocalEquipmentImage($previousPath);
+
+        return '/images/equipment/'.$filename;
+    }
+
+    private function deleteLocalEquipmentImage(?string $imagePath): void
+    {
+        if (! $imagePath || ! str_starts_with($imagePath, '/images/equipment/')) {
+            return;
+        }
+
+        $fullPath = public_path(ltrim($imagePath, '/'));
+        if (is_file($fullPath)) {
+            @unlink($fullPath);
+        }
     }
 
     public function updateInquiryStatus(Request $request, RentalInquiry $inquiry): RedirectResponse

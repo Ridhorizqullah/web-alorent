@@ -11,13 +11,50 @@ export function normalizeWaPhone(phone) {
     return digits;
 }
 
-export function buildPreviewWaMessage({ customerName, customerPhone, startDate, durationDays, notes, items, total }) {
-    const startText = startDate || 'Fleksibel (konfirmasi admin)';
+export function addDaysToIso(isoDate, days) {
+    if (!isoDate) return '';
+    const [y, m, d] = isoDate.split('-').map(Number);
+    if (!y || !m || !d) return '';
+    const dt = new Date(Date.UTC(y, m - 1, d + Number(days || 0)));
+    return dt.toISOString().slice(0, 10);
+}
+
+export function diffDaysIso(startIso, endIso) {
+    if (!startIso || !endIso) return null;
+    const [sy, sm, sd] = startIso.split('-').map(Number);
+    const [ey, em, ed] = endIso.split('-').map(Number);
+    if (!sy || !sm || !sd || !ey || !em || !ed) return null;
+    const startUtc = Date.UTC(sy, sm - 1, sd);
+    const endUtc = Date.UTC(ey, em - 1, ed);
+    return Math.round((endUtc - startUtc) / 86400000);
+}
+
+export function formatShortDateId(isoDate) {
+    if (!isoDate) return '';
+    const [y, m, d] = isoDate.split('-').map(Number);
+    if (!y || !m || !d) return isoDate;
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    return `${String(d).padStart(2, '0')} ${months[m - 1]} ${y}`;
+}
+
+export function buildPreviewWaMessage({
+    customerName,
+    customerPhone,
+    startDate,
+    endDate,
+    durationDays,
+    notes,
+    items,
+    total,
+}) {
+    const startText = startDate ? formatShortDateId(startDate) : 'Fleksibel (konfirmasi admin)';
+    const resolvedEnd = endDate || (startDate ? addDaysToIso(startDate, durationDays) : '');
+    const endText = resolvedEnd ? ` · Selesai: ${formatShortDateId(resolvedEnd)}` : '';
     const lines = [
         'Halo Admin Alorent, saya ingin melakukan pemesanan sewa:',
         `Nama: ${customerName || '-'}`,
         `No. WA: ${customerPhone || '-'}`,
-        `Durasi Sewa: ${durationDays} hari (Mulai: ${startText})`,
+        `Durasi Sewa: ${durationDays} hari (Mulai: ${startText}${endText})`,
         '',
         'Daftar Barang:',
         ...items.map(
