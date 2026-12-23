@@ -7,6 +7,10 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
     const { props } = usePage();
     const [tab, setTab] = useState('items');
     const [search, setSearch] = useState('');
+    const [categoryFilter, setCategoryFilter] = useState('all');
+    const [statusFilter, setStatusFilter] = useState('all');
+    const [inquirySearch, setInquirySearch] = useState('');
+    const [inquiryStatusFilter, setInquiryStatusFilter] = useState('all');
     const [modalOpen, setModalOpen] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
 
@@ -30,9 +34,31 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
     });
 
     const filteredItems = items.filter((it) => {
+        if (categoryFilter !== 'all' && String(it.category_id) !== String(categoryFilter)) {
+            return false;
+        }
+        if (statusFilter === 'available' && !it.is_available) return false;
+        if (statusFilter === 'rented' && it.is_available) return false;
         if (!search.trim()) return true;
         const q = search.toLowerCase();
-        return it.name.toLowerCase().includes(q) || (it.item_code || '').toLowerCase().includes(q);
+        return (
+            it.name.toLowerCase().includes(q) ||
+            (it.item_code || '').toLowerCase().includes(q) ||
+            (it.category?.name || '').toLowerCase().includes(q)
+        );
+    });
+
+    const filteredInquiries = inquiries.filter((inq) => {
+        if (inquiryStatusFilter !== 'all' && inq.status !== inquiryStatusFilter) {
+            return false;
+        }
+        if (!inquirySearch.trim()) return true;
+        const q = inquirySearch.toLowerCase();
+        return (
+            (inq.inquiry_code || '').toLowerCase().includes(q) ||
+            (inq.customer_name || '').toLowerCase().includes(q) ||
+            (inq.customer_phone || '').toLowerCase().includes(q)
+        );
     });
 
     const openCreateModal = () => {
@@ -173,13 +199,52 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                 {tab === 'items' && (
                     <div className="space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                            <input
-                                type="text"
-                                value={search}
-                                onChange={(e) => setSearch(e.target.value)}
-                                placeholder="Cari nama atau kode barang..."
-                                className="h-10 px-3 text-sm bg-white border border-brand-pastel rounded-md w-72 focus:outline-none focus:border-brand-orange"
-                            />
+                            <div className="flex flex-wrap items-center gap-2.5">
+                                <input
+                                    type="text"
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                    placeholder="Cari nama atau kode barang..."
+                                    className="h-10 px-3 text-sm bg-white border border-brand-pastel rounded-md w-64 focus:outline-none focus:border-brand-orange"
+                                />
+                                <select
+                                    value={categoryFilter}
+                                    onChange={(e) => setCategoryFilter(e.target.value)}
+                                    className="h-10 px-3 text-xs font-semibold bg-white border border-brand-pastel rounded-md text-brand-black focus:outline-none focus:border-brand-orange cursor-pointer"
+                                >
+                                    <option value="all">Semua Kategori</option>
+                                    {categories.map((cat) => (
+                                        <option key={cat.id} value={cat.id}>
+                                            {cat.name}
+                                        </option>
+                                    ))}
+                                </select>
+                                <select
+                                    value={statusFilter}
+                                    onChange={(e) => setStatusFilter(e.target.value)}
+                                    className="h-10 px-3 text-xs font-semibold bg-white border border-brand-pastel rounded-md text-brand-black focus:outline-none focus:border-brand-orange cursor-pointer"
+                                >
+                                    <option value="all">Semua Status</option>
+                                    <option value="available">Tersedia</option>
+                                    <option value="rented">Sedang Disewa</option>
+                                </select>
+                                {(search || categoryFilter !== 'all' || statusFilter !== 'all') && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setSearch('');
+                                            setCategoryFilter('all');
+                                            setStatusFilter('all');
+                                        }}
+                                        className="h-10 px-3 rounded-md border border-brand-pastel bg-white text-xs font-semibold text-brand-orange hover:border-brand-orange cursor-pointer"
+                                    >
+                                        Reset
+                                    </button>
+                                )}
+                                <span className="text-xs text-brand-black/65 tabular-nums">
+                                    {filteredItems.length} / {items.length} unit
+                                </span>
+                            </div>
                             <button
                                 type="button"
                                 onClick={openCreateModal}
@@ -275,7 +340,47 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
 
                 {/* TAB 2: INQUIRIES */}
                 {tab === 'inquiries' && (
-                    <div className="bg-white border border-brand-pastel rounded-lg overflow-x-auto">
+                    <div className="space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div className="flex flex-wrap items-center gap-2.5">
+                                <input
+                                    type="text"
+                                    value={inquirySearch}
+                                    onChange={(e) => setInquirySearch(e.target.value)}
+                                    placeholder="Cari kode, nama, atau no. WA..."
+                                    className="h-10 px-3 text-sm bg-white border border-brand-pastel rounded-md w-64 focus:outline-none focus:border-brand-orange"
+                                />
+                                <select
+                                    value={inquiryStatusFilter}
+                                    onChange={(e) => setInquiryStatusFilter(e.target.value)}
+                                    className="h-10 px-3 text-xs font-semibold bg-white border border-brand-pastel rounded-md text-brand-black focus:outline-none focus:border-brand-orange cursor-pointer"
+                                >
+                                    <option value="all">Semua Status</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="contacted">Contacted</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                                {(inquirySearch || inquiryStatusFilter !== 'all') && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setInquirySearch('');
+                                            setInquiryStatusFilter('all');
+                                        }}
+                                        className="h-10 px-3 rounded-md border border-brand-pastel bg-white text-xs font-semibold text-brand-orange hover:border-brand-orange cursor-pointer"
+                                    >
+                                        Reset
+                                    </button>
+                                )}
+                            </div>
+                            <span className="text-xs text-brand-black/65 tabular-nums">
+                                {filteredInquiries.length} / {inquiries.length} pesanan
+                            </span>
+                        </div>
+
+                        <div className="bg-white border border-brand-pastel rounded-lg overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-brand-white border-b border-brand-pastel text-[11px] font-bold uppercase tracking-wider text-brand-black/70">
@@ -288,14 +393,14 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-brand-pastel text-sm">
-                                {inquiries.length === 0 ? (
+                                {filteredInquiries.length === 0 ? (
                                     <tr>
                                         <td colSpan={6} className="py-10 text-center text-xs text-brand-black/65">
-                                            Belum ada pesanan WhatsApp yang masuk.
+                                            Belum ada pesanan WhatsApp yang sesuai filter.
                                         </td>
                                     </tr>
                                 ) : (
-                                    inquiries.map((inq) => (
+                                    filteredInquiries.map((inq) => (
                                         <tr key={inq.id}>
                                             <td className="py-3 px-4 font-semibold text-xs tabular-nums">
                                                 {inq.inquiry_code}
@@ -351,6 +456,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 )}
                             </tbody>
                         </table>
+                        </div>
                     </div>
                 )}
 
