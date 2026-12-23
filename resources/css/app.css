@@ -24,3 +24,82 @@
 .tabular-nums {
     font-variant-numeric: tabular-nums;
 }
+
+@keyframes kenburns-pan {
+    0% {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+    50% {
+        transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+    }
+    100% {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+}
+
+.animate-kenburns {
+    animation: kenburns-pan 12s ease-in-out infinite;
+}
+
+/* Dark theme overrides across portal pages without duplicating classes per component */
+html.dark {
+    color-scheme: dark;
+}
+
+html.dark body {
+    background-color: #0F1419;
+    color: #E5E7EB;
+}
+
+html.dark header,
+html.dark .bg-white {
+    background-color: #161D24;
+}
+
+html.dark .bg-\[\#FAFAF9\],
+html.dark .bg-\[\#F9FAFB\],
+html.dark .bg-\[\#F3F4F6\] {
+    background-color: #0F1419;
+}
+
+html.dark .border-\[\#E1DAD0\],
+html.dark .border-\[\#E5E7EB\] {
+    border-color: #2A3441;
+}
+
+html.dark .divide-\[\#E1DAD0\] > :not(:last-child),
+html.dark .divide-\[\#E5E7EB\] > :not(:last-child) {
+    border-color: #2A3441;
+}
+
+html.dark .text-\[\#3A4950\],
+html.dark .text-\[\#111827\],
+html.dark .text-\[\#1F2937\] {
+    color: #F3F4F6;
+}
+
+html.dark .text-\[\#374151\],
+html.dark .text-\[\#4B5563\],
+html.dark .text-\[\#3A4950\]\/80,
+html.dark .text-\[\#3A4950\]\/75,
+html.dark .text-\[\#3A4950\]\/70,
+html.dark .text-\[\#3A4950\]\/65 {
+    color: #9CA3AF;
+}
+
+html.dark .text-\[\#C23B00\] {
+    color: #FB923C;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+    background-color: #0F1419;
+    color: #F3F4F6;
+    border-color: #2A3441;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #6B7280;
+}

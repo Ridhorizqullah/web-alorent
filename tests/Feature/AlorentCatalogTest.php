@@ -118,7 +118,7 @@ class AlorentCatalogTest extends TestCase
     {
         $this->get('/admin')->assertRedirect('/login');
 
-        $admin = User::factory()->create();
+        $admin = User::factory()->create(['role' => 'admin']);
         $cat = Category::create(['name' => 'Kamera', 'slug' => 'kamera', 'sort_order' => 1]);
         $item = Item::create([
             'category_id' => $cat->id,
@@ -135,5 +135,52 @@ class AlorentCatalogTest extends TestCase
             ->assertRedirect();
 
         $this->assertFalse($item->fresh()->is_available);
+    }
+
+    public function test_inquiry_rejects_duplicate_item_ids_and_non_digit_phone(): void
+    {
+        $cat = Category::create(['name' => 'Kamera', 'slug' => 'kamera', 'sort_order' => 1]);
+        $item = Item::create([
+            'category_id' => $cat->id,
+            'name' => 'Sony A7 IV',
+            'slug' => 'sony-a7-iv',
+            'unit' => 'Pcs',
+            'daily_price' => 350000,
+            'stock_qty' => 2,
+            'is_available' => true,
+        ]);
+
+        $this->postJson('/inquiries', [
+            'customer_name' => 'Raka',
+            'customer_phone' => '08123456789',
+            'duration_days' => 1,
+            'items' => [
+                ['item_id' => $item->id, 'quantity' => 2],
+                ['item_id' => $item->id, 'quantity' => 2],
+            ],
+        ])->assertStatus(422);
+
+        $this->postJson('/inquiries', [
+            'customer_name' => 'Raka',
+            'customer_phone' => '--------',
+            'duration_days' => 1,
+            'items' => [['item_id' => $item->id, 'quantity' => 1]],
+        ])->assertStatus(422);
+    }
+
+    public function test_login_is_throttled_and_security_headers_are_present(): void
+    {
+        $this->get('/')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/login', ['email' => 'admin@example.com', 'password' => 'wrong'])
+                ->assertStatus(302);
+        }
+
+        $this->post('/login', ['email' => 'admin@example.com', 'password' => 'wrong'])
+            ->assertStatus(429);
     }
 }

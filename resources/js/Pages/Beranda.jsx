@@ -1,90 +1,166 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight, Calendar, ChevronRight } from 'lucide-react';
+import { ArrowRight, Calendar, ChevronRight, Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import PortalLayout from '../Components/PortalLayout';
 import { formatRupiah } from '../lib/format';
 
 export default function Beranda({ categories = [], featuredItems = [] }) {
-    const heroItem = featuredItems.find((i) => i.name.includes('A6700')) || featuredItems[0];
+    const slides = featuredItems.filter((i) => i.image_path).slice(0, 8);
+    const [activeIdx, setActiveIdx] = useState(0);
+    const [muted, setMuted] = useState(true);
+    const [hasVideo, setHasVideo] = useState(false);
+    const videoRef = useRef(null);
+
+    useEffect(() => {
+        if (hasVideo || slides.length <= 1) return;
+        const timer = setInterval(() => {
+            setActiveIdx((prev) => (prev + 1) % slides.length);
+        }, 4200);
+        return () => clearInterval(timer);
+    }, [hasVideo, slides.length]);
+
+    const toggleMute = () => {
+        const next = !muted;
+        setMuted(next);
+        if (videoRef.current) {
+            videoRef.current.muted = next;
+        }
+    };
+
+    const activeSlide = slides[activeIdx] || featuredItems[0];
 
     return (
         <PortalLayout>
             <Head title="Beranda" />
 
-            {/* Full-Bleed Studio Hero (360px height so Peralatan Populer peeks above the fold on 1440px) */}
-            <section className="relative w-full h-[340px] sm:h-[370px] bg-[#0F1115] overflow-hidden">
-                {/* Transparent Studio Camera Cutout floating seamlessly on right */}
-                <div className="absolute inset-y-0 right-0 w-full md:w-[55%] flex items-center justify-center md:justify-end md:pr-16 pointer-events-none">
+            {/* BSM-style Rounded Video / Animated Studio Showcase */}
+            <section className="max-w-[1280px] mx-auto px-6 pt-5">
+                <div className="relative w-full h-[320px] sm:h-[380px] rounded-xl bg-[#0F1115] overflow-hidden border border-[#E1DAD0]">
+                    {/* Optional MP4 Hero Video (drop public/videos/alorent-hero.mp4 to activate automatically) */}
+                    <video
+                        ref={videoRef}
+                        src="/videos/alorent-hero.mp4"
+                        autoPlay
+                        muted={muted}
+                        loop
+                        playsInline
+                        onCanPlay={() => setHasVideo(true)}
+                        onError={() => setHasVideo(false)}
+                        className={`absolute inset-0 w-full h-full object-cover ${hasVideo ? 'block' : 'hidden'}`}
+                    />
+
+                    {/* Animated Studio Gear Reel Fallback (smooth Ken Burns motion across real Alorent gear) */}
+                    {!hasVideo && activeSlide && (
+                        <div className="absolute inset-0 flex items-center justify-end pr-6 sm:pr-16 pointer-events-none">
+                            <div
+                                className="absolute inset-0"
+                                style={{
+                                    background:
+                                        'radial-gradient(circle at 68% 50%, rgba(202, 76, 18, 0.22) 0%, rgba(15, 17, 21, 0) 68%)',
+                                }}
+                            />
+                            <img
+                                key={activeSlide.id}
+                                src={activeIdx === 0 ? '/images/hero-camera.png' : activeSlide.image_path}
+                                alt={activeSlide.name}
+                                className="relative z-10 h-[210px] sm:h-[290px] w-auto object-contain animate-kenburns opacity-95 transition-opacity duration-700"
+                            />
+                        </div>
+                    )}
+
+                    {/* Left-to-right subtle studio vignette */}
                     <div
-                        className="absolute inset-0 pointer-events-none"
+                        className="absolute inset-0 pointer-events-none z-10"
                         style={{
                             background:
-                                'radial-gradient(circle at 65% 50%, rgba(202, 76, 18, 0.16) 0%, rgba(15, 17, 21, 0) 68%)',
+                                'linear-gradient(90deg, rgba(15,17,21,0.92) 0%, rgba(15,17,21,0.48) 52%, rgba(15,17,21,0.12) 100%)',
                         }}
                     />
-                    <img
-                        src="/images/hero-camera.png"
-                        alt={heroItem?.name || 'Sony A6700 Cinema Hybrid'}
-                        className="relative z-10 h-[220px] sm:h-[290px] w-auto object-contain opacity-95"
-                    />
-                </div>
 
-                {/* Left-to-right editorial vignette */}
-                <div
-                    className="absolute inset-0 pointer-events-none z-10"
-                    style={{
-                        background:
-                            'linear-gradient(90deg, rgba(15,17,21,0.94) 0%, rgba(15,17,21,0.58) 55%, rgba(15,17,21,0.12) 100%)',
-                    }}
-                />
+                    {/* Top-right Audio Toggle Pill (matching BSM Rental) */}
+                    <button
+                        type="button"
+                        onClick={toggleMute}
+                        className="absolute top-4 right-4 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/75 border border-white/15 text-[11px] font-semibold text-[#FAFAF9] transition-colors cursor-pointer"
+                    >
+                        {muted ? (
+                            <>
+                                <VolumeX className="w-3.5 h-3.5 text-[#E1DAD0]" />
+                                <span>Audio Bisu</span>
+                            </>
+                        ) : (
+                            <>
+                                <Volume2 className="w-3.5 h-3.5 text-[#CA4C12]" />
+                                <span>Audio Aktif</span>
+                            </>
+                        )}
+                    </button>
 
-                <div className="relative z-20 max-w-[1280px] mx-auto h-full px-6 flex items-center pb-6">
-                    <div className="max-w-xl flex flex-col items-start gap-3">
-                        {/* Clean Monospaced SKU + Ready Chip */}
-                        <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[#E1DAD0] tabular-nums">
-                                SKU {heroItem?.item_code || 'ALRINV002'}
-                            </span>
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#059669]/20 border border-[#059669]/30 text-[#34D399] text-[11px] font-semibold tabular-nums">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
-                                Ready {heroItem?.stock_qty || 1} {heroItem?.unit || 'unit'}
-                            </span>
+                    {/* Left Editorial Info + Bottom-Left Progress Dots */}
+                    <div className="relative z-20 h-full flex flex-col justify-between p-6 sm:p-8 max-w-xl">
+                        <div className="pt-2 space-y-2.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[#E1DAD0] tabular-nums">
+                                    {activeSlide?.item_code || 'ALORENT'}
+                                </span>
+                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#059669]/20 text-[#34D399] text-[11px] font-semibold">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+                                    Ready {activeSlide?.stock_qty || 1} {activeSlide?.unit || 'unit'}
+                                </span>
+                            </div>
+
+                            {activeSlide && (
+                                <Link href={`/items/${activeSlide.slug}`} className="block group">
+                                    <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-[#E1DAD0] transition-colors">
+                                        {activeSlide.name}
+                                    </h1>
+                                </Link>
+                            )}
+
+                            <p className="text-sm sm:text-base text-[#E1DAD0]/90 tabular-nums">
+                                <strong className="text-white">{formatRupiah(activeSlide?.daily_price || 250000)}</strong>{' '}
+                                / hari · Studio Alorent Camera Rental
+                            </p>
                         </div>
 
-                        <h1 className="text-3xl sm:text-[38px] leading-[1.12] font-bold tracking-tight text-white">
-                            {heroItem?.name || 'Sony A6700 ILCE-6700'}
-                        </h1>
-
-                        <div className="flex items-baseline gap-2">
-                            <span className="text-xl font-bold text-[#FAFAF9] tabular-nums">
-                                {formatRupiah(heroItem?.daily_price || 250000)}
-                            </span>
-                            <span className="text-sm text-[#E1DAD0]/80">/ hari · Siap produksi hari ini</span>
-                        </div>
-
-                        <div className="flex items-center gap-3 pt-1">
-                            <Link
-                                href={heroItem ? `/items/${heroItem.slug}` : '/catalog'}
-                                className="inline-flex items-center gap-2 rounded bg-[#CA4C12] hover:bg-[#B03F0D] text-white px-5 py-2.5 text-[13px] font-semibold transition-colors"
-                            >
-                                <span>Lihat Detail Unit</span>
-                                <ArrowRight className="w-3.5 h-3.5" />
-                            </Link>
-                            <Link
-                                href="/catalog"
-                                className="inline-flex items-center rounded border border-white/20 hover:border-white/45 text-[#FAFAF9] px-4 py-2.5 text-[13px] font-medium transition-colors"
-                            >
-                                Semua Katalog
-                            </Link>
+                        {/* Bottom-Left Brand Label + Progress Dots (matching BSM Rental) */}
+                        <div className="space-y-2.5">
+                            <div className="flex items-center gap-3">
+                                <span className="text-sm font-bold text-white tracking-tight">Alorent Rental</span>
+                                <Link
+                                    href={activeSlide ? `/items/${activeSlide.slug}` : '/catalog'}
+                                    className="text-xs font-semibold text-[#CA4C12] hover:underline"
+                                >
+                                    Lihat Unit →
+                                </Link>
+                            </div>
+                            {slides.length > 1 && (
+                                <div className="flex items-center gap-1.5">
+                                    {slides.map((s, idx) => (
+                                        <button
+                                            key={s.id}
+                                            type="button"
+                                            onClick={() => setActiveIdx(idx)}
+                                            aria-label={`Slide ${idx + 1}`}
+                                            className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                                                idx === activeIdx
+                                                    ? 'w-5 bg-[#CA4C12]'
+                                                    : 'w-1.5 bg-white/35 hover:bg-white/60'
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* Sleek Anchored Rental Period Bar (52px, -mt-5) */}
-            <div className="max-w-[1280px] mx-auto px-6 -mt-5 relative z-30">
+            {/* Anchored Rental Period Bar */}
+            <div className="max-w-[1280px] mx-auto px-6 pt-4">
                 <Link
                     href="/catalog"
-                    className="w-full h-[52px] rounded bg-[#CA4C12] hover:bg-[#B03F0D] border border-[#B03F0D] text-white px-5 flex items-center justify-between transition-colors"
+                    className="w-full h-[52px] rounded-lg bg-[#CA4C12] hover:bg-[#B03F0D] text-white px-5 flex items-center justify-between transition-colors"
                 >
                     <div className="flex items-center gap-3.5">
                         <Calendar className="w-4 h-4 text-white shrink-0" />
@@ -99,7 +175,7 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
                 </Link>
             </div>
 
-            {/* Section 1: Peralatan Populer (Visible above the fold on 1440px!) */}
+            {/* Section 1: Peralatan Populer */}
             <section className="max-w-[1280px] mx-auto px-6 pt-8 pb-12 flex flex-col gap-5">
                 <div className="flex items-end justify-between">
                     <div className="flex flex-col gap-0.5">
@@ -120,7 +196,7 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
                         <Link
                             key={item.id}
                             href={`/items/${item.slug}`}
-                            className="group rounded bg-white border border-[#E1DAD0] hover:border-[#3A4950]/50 overflow-hidden flex flex-col transition-colors"
+                            className="group rounded-2xl bg-white border border-[#E1DAD0] hover:border-[#3A4950]/50 overflow-hidden flex flex-col transition-colors"
                         >
                             <div className="aspect-[4/3] w-full bg-white p-5 flex items-center justify-center border-b border-[#E1DAD0]">
                                 {item.image_path ? (
@@ -165,7 +241,7 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
                         <Link
                             key={cat.id}
                             href={`/catalog?category=${cat.slug}`}
-                            className="bg-white border border-[#E1DAD0] hover:border-[#CA4C12] rounded px-4 py-3 flex items-center justify-between transition-colors"
+                            className="bg-white border border-[#E1DAD0] hover:border-[#CA4C12] rounded-xl px-4 py-3 flex items-center justify-between transition-colors"
                         >
                             <span className="text-[13px] font-semibold text-[#3A4950] truncate">{cat.name}</span>
                             <span className="text-xs font-semibold tabular-nums text-[#3A4950]/55 ml-2">
