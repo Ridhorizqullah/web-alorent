@@ -326,6 +326,12 @@ export default function Items({ items = [], categories = [], stats = {} }) {
                             </button>
                         </div>
 
+                        {Object.keys(itemForm.errors).length > 0 && (
+                            <div className="p-2.5 rounded bg-[#FEF2F2] border border-[#FECACA] text-xs font-medium text-[#DC2626]">
+                                {Object.values(itemForm.errors)[0]}
+                            </div>
+                        )}
+
                         <div className="grid grid-cols-2 gap-3">
                             <div>
                                 <label className="block text-xs font-semibold mb-1">Kategori</label>

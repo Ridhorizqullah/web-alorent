@@ -14,15 +14,13 @@ class AlorentSeeder extends Seeder
 {
     public function run(): void
     {
-        User::query()->updateOrCreate(
-            ['email' => 'admin@alorent.store'],
-            [
-                'name' => 'Admin Alorent',
-                'password' => Hash::make('alorent123'),
-                'role' => 'admin',
-                'is_verified' => true,
-            ]
-        );
+        $admin = User::query()->firstOrNew(['email' => 'admin@alorent.store']);
+        $admin->forceFill([
+            'name' => 'Admin Alorent',
+            'password' => Hash::make('alorent123'),
+            'role' => 'admin',
+            'is_verified' => true,
+        ])->save();
 
         Setting::setValue('whatsapp_number', '628139498943');
         Setting::setValue('business_name', 'Alorent Camera & Equipment Rental');

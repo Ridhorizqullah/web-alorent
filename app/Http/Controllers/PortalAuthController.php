@@ -60,17 +60,18 @@ class PortalAuthController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'string', 'email', 'max:160', 'unique:users,email'],
-            'phone' => ['nullable', 'string', 'min:8', 'max:25'],
+            'phone' => ['nullable', 'string', 'min:8', 'max:25', 'regex:/^(?=.*\d)[0-9+\-\s()]{8,25}$/'],
             'social_media' => ['nullable', 'string', 'max:120'],
             'password' => ['required', 'string', 'min:6', 'max:100'],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Email wajib diisi.',
             'email.unique' => 'Email ini sudah terdaftar.',
+            'phone.regex' => 'Format nomor telepon tidak valid.',
             'password.min' => 'Password minimal 6 karakter.',
         ]);
 
-        $user = User::query()->create([
+        $user = User::query()->forceCreate([
             'name' => strip_tags($data['name']),
             'email' => strtolower(trim($data['email'])),
             'phone' => ! empty($data['phone']) ? WhatsAppMessageFormatter::normalizePhone($data['phone']) : null,

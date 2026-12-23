@@ -253,4 +253,16 @@ class AlorentCatalogTest extends TestCase
         $this->assertStringContainsString('Sigma%2018-50mm', $waUrl);
         $this->assertStringContainsString('1.800.000', $waUrl);
     }
+
+    public function test_admin_settings_rejects_non_digit_whatsapp_number(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->post('/admin/settings', [
+                'whatsapp_number' => '--------',
+                'business_name' => 'Alorent',
+            ])
+            ->assertSessionHasErrors('whatsapp_number');
+    }
 }

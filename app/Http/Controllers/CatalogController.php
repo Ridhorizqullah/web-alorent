@@ -64,6 +64,7 @@ class CatalogController extends Controller
             default => $query->orderByDesc('is_available')->orderBy('id'),
         };
 
+        // shortcut: unpaginated items array (<1000 rows); paginate when catalog exceeds ~500 items
         $items = $query->get();
 
         return Inertia::render('CatalogHome', [

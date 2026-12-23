@@ -8,6 +8,7 @@ use App\Models\Item;
 use App\Models\RentalInquiry;
 use App\Models\Setting;
 use App\Services\WhatsAppMessageFormatter;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -18,6 +19,7 @@ class AdminController extends Controller
 {
     public function dashboard(): Response
     {
+        // shortcut: unpaginated items array (<1000 rows); paginate when catalog exceeds ~500 items
         return Inertia::render('Admin/Items', [
             'items' => Item::query()->with('category')->orderByDesc('id')->get(),
             'categories' => Category::query()->orderBy('sort_order')->get(),
@@ -71,7 +73,7 @@ class AdminController extends Controller
             $i++;
         }
 
-        Item::query()->create([
+        $payload = [
             'category_id' => $data['category_id'],
             'item_code' => $data['item_code'] ?? null,
             'name' => $data['name'],
@@ -83,7 +85,14 @@ class AdminController extends Controller
             'specifications' => $data['specifications'] ?? null,
             'is_available' => $data['is_available'] ?? true,
             'image_path' => $imagePath,
-        ]);
+        ];
+
+        try {
+            Item::query()->create($payload);
+        } catch (UniqueConstraintViolationException) {
+            $payload['slug'] = "{$baseSlug}-".Str::lower(Str::random(4));
+            Item::query()->create($payload);
+        }
 
         return back()->with('success', 'Alat baru berhasil ditambahkan.');
     }
@@ -174,7 +183,7 @@ class AdminController extends Controller
     public function updateSettings(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'whatsapp_number' => ['required', 'string', 'min:8', 'max:25'],
+            'whatsapp_number' => ['required', 'string', 'min:8', 'max:25', 'regex:/(?:\D*\d){8,}/'],
             'business_name' => ['required', 'string', 'max:120'],
             'business_address' => ['nullable', 'string', 'max:255'],
         ]);

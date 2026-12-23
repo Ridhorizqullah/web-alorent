@@ -39,7 +39,7 @@ class PortalAuthTest extends TestCase
 
     public function test_customer_can_login_and_logout(): void
     {
-        User::query()->create([
+        User::query()->forceCreate([
             'name' => 'Siti Aminah',
             'email' => 'siti@example.com',
             'role' => 'customer',
@@ -61,6 +61,24 @@ class PortalAuthTest extends TestCase
         $this->assertAuthenticated();
 
         $this->post('/portal/logout')->assertRedirect('/catalog');
+        $this->assertGuest();
+
+        // Non-admin user cannot log in via admin /login
+        $this->post('/login', [
+            'email' => 'siti@example.com',
+            'password' => 'rahasia123',
+        ])->assertSessionHasErrors('email');
+        $this->assertGuest();
+    }
+
+    public function test_register_rejects_non_digit_phone(): void
+    {
+        $this->post('/portal/register', [
+            'name' => 'Andi',
+            'email' => 'andi@example.com',
+            'phone' => '--------',
+            'password' => 'rahasia123',
+        ])->assertSessionHasErrors('phone');
         $this->assertGuest();
     }
 }
