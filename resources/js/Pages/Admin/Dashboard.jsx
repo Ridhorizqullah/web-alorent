@@ -1,0 +1,543 @@
+import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
+import { Camera, LogOut, MessageCircle, Package, Plus, Settings, Trash2, X } from 'lucide-react';
+import { useState } from 'react';
+import { formatRupiah, normalizeWaPhone } from '../../lib/format';
+
+export default function Dashboard({ items = [], categories = [], inquiries = [], stats = {}, settings = {} }) {
+    const { props } = usePage();
+    const [tab, setTab] = useState('items');
+    const [search, setSearch] = useState('');
+    const [modalOpen, setModalOpen] = useState(false);
+    const [editingItem, setEditingItem] = useState(null);
+
+    const itemForm = useForm({
+        category_id: categories[0]?.id || '',
+        item_code: '',
+        name: '',
+        unit: 'Pcs',
+        daily_price: 50000,
+        stock_qty: 1,
+        description: '',
+        specifications: '',
+        is_available: true,
+        image: null,
+    });
+
+    const settingsForm = useForm({
+        whatsapp_number: settings.whatsapp_number || '6281234567890',
+        business_name: settings.business_name || 'Alorent Camera Rental',
+        business_address: settings.business_address || '',
+    });
+
+    const filteredItems = items.filter((it) => {
+        if (!search.trim()) return true;
+        const q = search.toLowerCase();
+        return it.name.toLowerCase().includes(q) || (it.item_code || '').toLowerCase().includes(q);
+    });
+
+    const openCreateModal = () => {
+        setEditingItem(null);
+        itemForm.setData({
+            category_id: categories[0]?.id || '',
+            item_code: '',
+            name: '',
+            unit: 'Pcs',
+            daily_price: 50000,
+            stock_qty: 1,
+            description: '',
+            specifications: '',
+            is_available: true,
+            image: null,
+        });
+        setModalOpen(true);
+    };
+
+    const openEditModal = (it) => {
+        setEditingItem(it);
+        itemForm.setData({
+            category_id: it.category_id,
+            item_code: it.item_code || '',
+            name: it.name,
+            unit: it.unit || 'Pcs',
+            daily_price: it.daily_price,
+            stock_qty: it.stock_qty,
+            description: it.description || '',
+            specifications: it.specifications || '',
+            is_available: Boolean(it.is_available),
+            image: null,
+        });
+        setModalOpen(true);
+    };
+
+    const submitItem = (e) => {
+        e.preventDefault();
+        const url = editingItem ? `/admin/items/${editingItem.id}` : '/admin/items';
+        itemForm.post(url, {
+            forceFormData: true,
+            onSuccess: () => setModalOpen(false),
+        });
+    };
+
+    return (
+        <div className="min-h-screen bg-[#FAFAF9] text-[#3A4950] flex flex-col lg:flex-row">
+            <Head title="Panel Admin" />
+
+            {/* Sidebar */}
+            <aside className="lg:w-64 bg-[#3A4950] text-[#FAFAF9] p-5 flex flex-col justify-between shrink-0">
+                <div className="space-y-6">
+                    <div className="flex items-center justify-between">
+                        <Link href="/" className="flex items-center gap-2">
+                            <img src="/images/logo/alorent-white.png" alt="Alorent" className="h-8 w-auto" />
+                        </Link>
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#CA4C12] text-white">ADMIN</span>
+                    </div>
+
+                    <nav className="space-y-1.5">
+                        <button
+                            type="button"
+                            onClick={() => setTab('items')}
+                            className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-semibold cursor-pointer ${
+                                tab === 'items' ? 'bg-[#CA4C12] text-white' : 'text-[#E1DAD0] hover:bg-white/10'
+                            }`}
+                        >
+                            <Package className="w-4 h-4" /> Katalog Alat
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setTab('inquiries')}
+                            className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-semibold cursor-pointer ${
+                                tab === 'inquiries' ? 'bg-[#CA4C12] text-white' : 'text-[#E1DAD0] hover:bg-white/10'
+                            }`}
+                        >
+                            <MessageCircle className="w-4 h-4" /> Riwayat Pesanan WA
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setTab('settings')}
+                            className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-semibold cursor-pointer ${
+                                tab === 'settings' ? 'bg-[#CA4C12] text-white' : 'text-[#E1DAD0] hover:bg-white/10'
+                            }`}
+                        >
+                            <Settings className="w-4 h-4" /> Pengaturan WA
+                        </button>
+                    </nav>
+                </div>
+
+                <div className="pt-6 border-t border-white/10 space-y-2">
+                    <Link href="/catalog" className="block text-xs text-[#E1DAD0] hover:text-white">
+                        Lihat Katalog Publik →
+                    </Link>
+                    <button
+                        type="button"
+                        onClick={() => router.post('/logout')}
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-[#E1DAD0] hover:text-white cursor-pointer"
+                    >
+                        <LogOut className="w-3.5 h-3.5" /> Keluar
+                    </button>
+                </div>
+            </aside>
+
+            {/* Main Content */}
+            <main className="flex-1 p-6 lg:p-8 space-y-6">
+                {props?.flash?.success && (
+                    <div className="p-3.5 rounded-md bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-semibold text-[#059669]">
+                        {props.flash.success}
+                    </div>
+                )}
+
+                {/* KPI Strip */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="bg-white border border-[#E1DAD0] rounded-lg p-4">
+                        <div className="text-xs font-medium text-[#3A4950]/70">Total Unit Katalog</div>
+                        <div className="text-2xl font-bold tabular-nums mt-1">{stats.total_items}</div>
+                    </div>
+                    <div className="bg-white border border-[#E1DAD0] rounded-lg p-4">
+                        <div className="text-xs font-medium text-[#3A4950]/70">Tersedia</div>
+                        <div className="text-2xl font-bold tabular-nums text-[#059669] mt-1">
+                            {stats.available_items}
+                        </div>
+                    </div>
+                    <div className="bg-white border border-[#E1DAD0] rounded-lg p-4">
+                        <div className="text-xs font-medium text-[#3A4950]/70">Sedang Disewa</div>
+                        <div className="text-2xl font-bold tabular-nums text-[#DC2626] mt-1">{stats.rented_items}</div>
+                    </div>
+                    <div className="bg-white border border-[#E1DAD0] rounded-lg p-4">
+                        <div className="text-xs font-medium text-[#3A4950]/70">Total Pesanan WA</div>
+                        <div className="text-2xl font-bold tabular-nums text-[#CA4C12] mt-1">
+                            {stats.total_inquiries}
+                        </div>
+                    </div>
+                </div>
+
+                {/* TAB 1: ITEMS */}
+                {tab === 'items' && (
+                    <div className="space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <input
+                                type="text"
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                placeholder="Cari nama atau kode barang..."
+                                className="h-10 px-3 text-sm bg-white border border-[#E1DAD0] rounded-md w-72 focus:outline-none focus:border-[#CA4C12]"
+                            />
+                            <button
+                                type="button"
+                                onClick={openCreateModal}
+                                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md bg-[#CA4C12] hover:bg-[#B03F0D] text-white text-xs font-semibold cursor-pointer"
+                            >
+                                <Plus className="w-4 h-4" /> Tambah Alat Baru
+                            </button>
+                        </div>
+
+                        <div className="bg-white border border-[#E1DAD0] rounded-lg overflow-x-auto">
+                            <table className="w-full text-left border-collapse">
+                                <thead>
+                                    <tr className="bg-[#FAFAF9] border-b border-[#E1DAD0] text-[11px] font-bold uppercase tracking-wider text-[#3A4950]/70">
+                                        <th className="py-3 px-4">Alat</th>
+                                        <th className="py-3 px-4">Kategori</th>
+                                        <th className="py-3 px-4">Tarif/Hari</th>
+                                        <th className="py-3 px-4">Stok</th>
+                                        <th className="py-3 px-4">Status</th>
+                                        <th className="py-3 px-4 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-[#E1DAD0] text-sm">
+                                    {filteredItems.map((it) => (
+                                        <tr key={it.id} className="hover:bg-[#FAFAF9]/70">
+                                            <td className="py-3 px-4">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="w-10 h-10 rounded bg-[#FAFAF9] border border-[#E1DAD0] flex items-center justify-center shrink-0 overflow-hidden">
+                                                        {it.image_path ? (
+                                                            <img
+                                                                src={it.image_path}
+                                                                alt={it.name}
+                                                                className="w-full h-full object-contain p-1"
+                                                            />
+                                                        ) : (
+                                                            <Camera className="w-4 h-4 text-[#3A4950]/35" />
+                                                        )}
+                                                    </div>
+                                                    <div>
+                                                        <div className="font-semibold text-[#3A4950]">{it.name}</div>
+                                                        <div className="text-xs text-[#3A4950]/60 tabular-nums">
+                                                            {it.item_code || '-'}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td className="py-3 px-4 text-xs">{it.category?.name}</td>
+                                            <td className="py-3 px-4 font-semibold tabular-nums">
+                                                {formatRupiah(it.daily_price)}
+                                            </td>
+                                            <td className="py-3 px-4 text-xs tabular-nums">
+                                                {it.stock_qty} {it.unit}
+                                            </td>
+                                            <td className="py-3 px-4">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => router.patch(`/admin/items/${it.id}/toggle`)}
+                                                    className={`px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                                                        it.is_available
+                                                            ? 'bg-[#ECFDF5] text-[#059669]'
+                                                            : 'bg-[#FEF2F2] text-[#DC2626]'
+                                                    }`}
+                                                >
+                                                    {it.is_available ? 'Tersedia' : 'Disewa'}
+                                                </button>
+                                            </td>
+                                            <td className="py-3 px-4 text-right space-x-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => openEditModal(it)}
+                                                    className="px-2.5 py-1 rounded border border-[#E1DAD0] text-xs font-semibold hover:border-[#CA4C12] cursor-pointer"
+                                                >
+                                                    Edit
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        if (confirm(`Hapus ${it.name}?`)) {
+                                                            router.delete(`/admin/items/${it.id}`);
+                                                        }
+                                                    }}
+                                                    className="p-1.5 rounded text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer align-middle"
+                                                >
+                                                    <Trash2 className="w-3.5 h-3.5" />
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                )}
+
+                {/* TAB 2: INQUIRIES */}
+                {tab === 'inquiries' && (
+                    <div className="bg-white border border-[#E1DAD0] rounded-lg overflow-x-auto">
+                        <table className="w-full text-left border-collapse">
+                            <thead>
+                                <tr className="bg-[#FAFAF9] border-b border-[#E1DAD0] text-[11px] font-bold uppercase tracking-wider text-[#3A4950]/70">
+                                    <th className="py-3 px-4">Kode</th>
+                                    <th className="py-3 px-4">Pelanggan</th>
+                                    <th className="py-3 px-4">Alat &amp; Durasi</th>
+                                    <th className="py-3 px-4">Estimasi</th>
+                                    <th className="py-3 px-4">Status</th>
+                                    <th className="py-3 px-4 text-right">Follow Up</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#E1DAD0] text-sm">
+                                {inquiries.length === 0 ? (
+                                    <tr>
+                                        <td colSpan={6} className="py-10 text-center text-xs text-[#3A4950]/65">
+                                            Belum ada pesanan WhatsApp yang masuk.
+                                        </td>
+                                    </tr>
+                                ) : (
+                                    inquiries.map((inq) => (
+                                        <tr key={inq.id}>
+                                            <td className="py-3 px-4 font-semibold text-xs tabular-nums">
+                                                {inq.inquiry_code}
+                                            </td>
+                                            <td className="py-3 px-4">
+                                                <div className="font-semibold text-xs">{inq.customer_name}</div>
+                                                <div className="text-xs text-[#3A4950]/65 tabular-nums">
+                                                    +{inq.customer_phone}
+                                                </div>
+                                            </td>
+                                            <td className="py-3 px-4 text-xs">
+                                                <div className="font-medium">
+                                                    {inq.items?.map((i) => `${i.item_name_snapshot} (x${i.quantity})`).join(', ')}
+                                                </div>
+                                                <div className="text-[#3A4950]/65 tabular-nums">
+                                                    {inq.duration_days} hari
+                                                </div>
+                                            </td>
+                                            <td className="py-3 px-4 font-bold tabular-nums text-xs">
+                                                {formatRupiah(inq.estimated_total)}
+                                            </td>
+                                            <td className="py-3 px-4">
+                                                <select
+                                                    value={inq.status}
+                                                    onChange={(e) =>
+                                                        router.patch(`/admin/inquiries/${inq.id}/status`, {
+                                                            status: e.target.value,
+                                                        })
+                                                    }
+                                                    className="h-8 px-2 text-xs font-semibold border border-[#E1DAD0] rounded bg-[#FAFAF9]"
+                                                >
+                                                    <option value="pending">Pending</option>
+                                                    <option value="contacted">Contacted</option>
+                                                    <option value="confirmed">Confirmed</option>
+                                                    <option value="completed">Completed</option>
+                                                    <option value="cancelled">Cancelled</option>
+                                                </select>
+                                            </td>
+                                            <td className="py-3 px-4 text-right">
+                                                <a
+                                                    href={`https://wa.me/${normalizeWaPhone(inq.customer_phone)}?text=${encodeURIComponent(
+                                                        `Halo ${inq.customer_name}, kami dari Admin Alorent menindaklanjuti pesanan ${inq.inquiry_code}.`
+                                                    )}`}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#16A34A] text-white text-xs font-semibold"
+                                                >
+                                                    <MessageCircle className="w-3.5 h-3.5" /> Chat WA
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    ))
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+
+                {/* TAB 3: SETTINGS */}
+                {tab === 'settings' && (
+                    <form
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            settingsForm.post('/admin/settings');
+                        }}
+                        className="bg-white border border-[#E1DAD0] rounded-lg p-6 max-w-xl space-y-4"
+                    >
+                        <h2 className="text-base font-bold text-[#3A4950]">Pengaturan WhatsApp Business</h2>
+                        <div>
+                            <label className="block text-xs font-semibold mb-1">Nomor WA Admin (Format 628...)</label>
+                            <input
+                                type="text"
+                                required
+                                value={settingsForm.data.whatsapp_number}
+                                onChange={(e) => settingsForm.setData('whatsapp_number', e.target.value)}
+                                className="w-full h-10 px-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded-md"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold mb-1">Nama Bisnis</label>
+                            <input
+                                type="text"
+                                required
+                                value={settingsForm.data.business_name}
+                                onChange={(e) => settingsForm.setData('business_name', e.target.value)}
+                                className="w-full h-10 px-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded-md"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-semibold mb-1">Alamat Studio</label>
+                            <input
+                                type="text"
+                                value={settingsForm.data.business_address}
+                                onChange={(e) => settingsForm.setData('business_address', e.target.value)}
+                                className="w-full h-10 px-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded-md"
+                            />
+                        </div>
+                        <button
+                            type="submit"
+                            disabled={settingsForm.processing}
+                            className="h-10 px-5 rounded-md bg-[#CA4C12] hover:bg-[#B03F0D] text-white text-sm font-semibold cursor-pointer"
+                        >
+                            Simpan Pengaturan
+                        </button>
+                    </form>
+                )}
+            </main>
+
+            {/* Modal Add/Edit Item */}
+            {modalOpen && (
+                <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+                    <form
+                        onSubmit={submitItem}
+                        className="bg-white border border-[#E1DAD0] rounded-lg w-full max-w-lg p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+                    >
+                        <div className="flex items-center justify-between">
+                            <h3 className="text-base font-bold">{editingItem ? 'Edit Alat' : 'Tambah Alat Baru'}</h3>
+                            <button type="button" onClick={() => setModalOpen(false)} className="cursor-pointer">
+                                <X className="w-5 h-5" />
+                            </button>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3">
+                            <div>
+                                <label className="block text-xs font-semibold mb-1">Kategori</label>
+                                <select
+                                    value={itemForm.data.category_id}
+                                    onChange={(e) => itemForm.setData('category_id', e.target.value)}
+                                    className="w-full h-9 px-2 text-sm border border-[#E1DAD0] rounded"
+                                >
+                                    {categories.map((c) => (
+                                        <option key={c.id} value={c.id}>
+                                            {c.name}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold mb-1">Kode Barang</label>
+                                <input
+                                    type="text"
+                                    value={itemForm.data.item_code}
+                                    onChange={(e) => itemForm.setData('item_code', e.target.value)}
+                                    className="w-full h-9 px-2.5 text-sm border border-[#E1DAD0] rounded"
+                                />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label className="block text-xs font-semibold mb-1">Nama Alat *</label>
+                            <input
+                                type="text"
+                                required
+                                value={itemForm.data.name}
+                                onChange={(e) => itemForm.setData('name', e.target.value)}
+                                className="w-full h-9 px-2.5 text-sm border border-[#E1DAD0] rounded"
+                            />
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-3">
+                            <div>
+                                <label className="block text-xs font-semibold mb-1">Tarif/Hari *</label>
+                                <input
+                                    type="number"
+                                    required
+                                    value={itemForm.data.daily_price}
+                                    onChange={(e) => itemForm.setData('daily_price', e.target.value)}
+                                    className="w-full h-9 px-2.5 text-sm border border-[#E1DAD0] rounded"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold mb-1">Stok *</label>
+                                <input
+                                    type="number"
+                                    required
+                                    min={1}
+                                    value={itemForm.data.stock_qty}
+                                    onChange={(e) => itemForm.setData('stock_qty', e.target.value)}
+                                    className="w-full h-9 px-2.5 text-sm border border-[#E1DAD0] rounded"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold mb-1">Satuan</label>
+                                <input
+                                    type="text"
+                                    required
+                                    value={itemForm.data.unit}
+                                    onChange={(e) => itemForm.setData('unit', e.target.value)}
+                                    className="w-full h-9 px-2.5 text-sm border border-[#E1DAD0] rounded"
+                                />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label className="block text-xs font-semibold mb-1">Foto Alat</label>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                onChange={(e) => itemForm.setData('image', e.target.files[0])}
+                                className="text-xs"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-xs font-semibold mb-1">Deskripsi</label>
+                            <textarea
+                                rows={2}
+                                value={itemForm.data.description}
+                                onChange={(e) => itemForm.setData('description', e.target.value)}
+                                className="w-full p-2 text-sm border border-[#E1DAD0] rounded"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-xs font-semibold mb-1">Spesifikasi (per baris)</label>
+                            <textarea
+                                rows={3}
+                                value={itemForm.data.specifications}
+                                onChange={(e) => itemForm.setData('specifications', e.target.value)}
+                                className="w-full p-2 text-sm border border-[#E1DAD0] rounded"
+                            />
+                        </div>
+
+                        <div className="flex justify-end gap-2 pt-2">
+                            <button
+                                type="button"
+                                onClick={() => setModalOpen(false)}
+                                className="h-9 px-4 rounded border border-[#E1DAD0] text-xs font-semibold cursor-pointer"
+                            >
+                                Batal
+                            </button>
+                            <button
+                                type="submit"
+                                disabled={itemForm.processing}
+                                className="h-9 px-4 rounded bg-[#CA4C12] text-white text-xs font-semibold cursor-pointer"
+                            >
+                                {itemForm.processing ? 'Menyimpan...' : 'Simpan'}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            )}
+        </div>
+    );
+}

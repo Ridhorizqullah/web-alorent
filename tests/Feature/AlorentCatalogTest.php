@@ -1,0 +1,139 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Category;
+use App\Models\Item;
+use App\Models\Setting;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class AlorentCatalogTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_public_pages_render_successfully(): void
+    {
+        $cat = Category::create(['name' => 'Kamera', 'slug' => 'kamera', 'sort_order' => 1]);
+        $item = Item::create([
+            'category_id' => $cat->id,
+            'item_code' => 'ALRINV002',
+            'name' => 'Sony A6700 ILCE-6700',
+            'slug' => 'sony-a6700-ilce-6700',
+            'unit' => 'Pcs',
+            'daily_price' => 250000,
+            'stock_qty' => 2,
+            'is_available' => true,
+        ]);
+
+        $this->get('/')->assertStatus(200);
+        $this->get('/catalog')->assertStatus(200);
+        $this->get("/items/{$item->slug}")->assertStatus(200);
+        $this->get('/checkout')->assertStatus(200);
+        $this->get('/syarat-sewa')->assertStatus(200);
+        $this->get('/kontak-admin')->assertStatus(200);
+    }
+
+    public function test_inquiry_calculates_total_server_side_and_returns_whatsapp_url(): void
+    {
+        Setting::setValue('whatsapp_number', '081234567890');
+        $cat = Category::create(['name' => 'Kamera', 'slug' => 'kamera', 'sort_order' => 1]);
+        $item = Item::create([
+            'category_id' => $cat->id,
+            'item_code' => 'ALRINV002',
+            'name' => 'Sony A6700 ILCE-6700',
+            'slug' => 'sony-a6700-ilce-6700',
+            'unit' => 'Pcs',
+            'daily_price' => 250000,
+            'stock_qty' => 2,
+            'is_available' => true,
+        ]);
+
+        $response = $this->postJson('/inquiries', [
+            'customer_name' => 'Budi Santoso',
+            'customer_phone' => '085712345678',
+            'duration_days' => 3,
+            'notes' => 'Ambil pagi jam 09.00',
+            'items' => [
+                ['item_id' => $item->id, 'quantity' => 2],
+            ],
+        ]);
+
+        $response->assertStatus(201)
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('data.estimated_total', 1500000);
+
+        $waUrl = $response->json('data.whatsapp_url');
+        $this->assertStringStartsWith('https://wa.me/6281234567890?text=', $waUrl);
+        $this->assertStringContainsString('Sony%20A6700', $waUrl);
+        $this->assertStringContainsString('3%20hari', $waUrl);
+
+        $this->assertDatabaseHas('rental_inquiries', [
+            'customer_name' => 'Budi Santoso',
+            'duration_days' => 3,
+            'estimated_total' => 1500000,
+        ]);
+    }
+
+    public function test_inquiry_rejects_unavailable_or_over_stock_items(): void
+    {
+        $cat = Category::create(['name' => 'Rig', 'slug' => 'rig', 'sort_order' => 1]);
+        $unavailable = Item::create([
+            'category_id' => $cat->id,
+            'name' => 'DJI RS 4 Basic',
+            'slug' => 'dji-rs-4-basic',
+            'unit' => 'Set',
+            'daily_price' => 275000,
+            'stock_qty' => 1,
+            'is_available' => false,
+        ]);
+
+        $this->postJson('/inquiries', [
+            'customer_name' => 'Raka',
+            'customer_phone' => '0812000000',
+            'duration_days' => 2,
+            'items' => [['item_id' => $unavailable->id, 'quantity' => 1]],
+        ])->assertStatus(422);
+
+        $limited = Item::create([
+            'category_id' => $cat->id,
+            'name' => 'Sony 18-105mm',
+            'slug' => 'sony-18-105mm',
+            'unit' => 'Pcs',
+            'daily_price' => 70000,
+            'stock_qty' => 1,
+            'is_available' => true,
+        ]);
+
+        $this->postJson('/inquiries', [
+            'customer_name' => 'Raka',
+            'customer_phone' => '0812000000',
+            'duration_days' => 2,
+            'items' => [['item_id' => $limited->id, 'quantity' => 2]],
+        ])->assertStatus(422);
+    }
+
+    public function test_admin_panel_requires_auth_and_can_toggle_item(): void
+    {
+        $this->get('/admin')->assertRedirect('/login');
+
+        $admin = User::factory()->create();
+        $cat = Category::create(['name' => 'Kamera', 'slug' => 'kamera', 'sort_order' => 1]);
+        $item = Item::create([
+            'category_id' => $cat->id,
+            'name' => 'Sony A6500',
+            'slug' => 'sony-a6500',
+            'unit' => 'Pcs',
+            'daily_price' => 170000,
+            'stock_qty' => 1,
+            'is_available' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->patch("/admin/items/{$item->id}/toggle")
+            ->assertRedirect();
+
+        $this->assertFalse($item->fresh()->is_available);
+    }
+}

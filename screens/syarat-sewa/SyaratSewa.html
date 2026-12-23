@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syarat Sewa — Alorent Camera &amp; Equipment Rental</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Announcement Bar (32px, solid orange) -->
+    <div class="h-8 w-full bg-alorent-orange-text text-white">
+      <div class="max-w-[1200px] mx-auto h-full px-6 flex items-center justify-between text-[12px] font-medium">
+        <span>Cek unit &amp; QC sensor sebelum pickup · Studio Kemang</span>
+        <span class="hidden sm:inline">Sewa 3 hari, bayar 2 hari — Hubungi WA Admin</span>
+      </div>
+    </div>
+
+    <!-- Header Row 1 (68px) + Row 2 (44px) -->
+    <header class="sticky top-0 z-30 bg-surface">
+      <div class="h-[68px] bg-surface">
+        <div class="max-w-[1200px] mx-auto h-full px-6 flex items-center justify-between gap-6">
+          <a href="#" class="flex items-center shrink-0" aria-label="Alorent Camera & Equipment Rental">
+            <img src="../../uploads/logo_alorent-6a70e1.png" alt="ALORENT" class="h-7 w-auto object-contain">
+          </a>
+
+          <div class="flex-1 max-w-xl">
+            <div class="relative flex items-center w-full">
+              <span aria-hidden="true" class="absolute left-3.5 text-on-surface-variant flex items-center pointer-events-none">
+                <span class="material-symbols-outlined text-[18px]">search</span>
+              </span>
+              <input type="search" placeholder="Cari kamera, lensa, atau merek..." aria-label="Cari kamera, lensa, atau merek..." class="w-full rounded-sm bg-surface border border-outline pl-10 pr-4 py-2 font-body text-[13px] text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-alorent-orange/20 transition-colors">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" aria-label="Lihat Keranjang Sewa" class="relative w-9 h-9 rounded-sm bg-surface hover:bg-surface-container-low border border-outline-variant text-on-surface flex items-center justify-center transition-colors">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shopping_bag</span>
+              <span class="absolute -top-1.5 -right-1.5 min-w-4 h-4 rounded-full bg-alorent-orange-text text-white text-[10px] font-bold tabular-nums flex items-center justify-center px-1">2</span>
+            </button>
+            <button type="button" aria-label="Chat WhatsApp Admin" class="w-9 h-9 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp flex items-center justify-center transition-colors">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">chat</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="h-11 bg-surface border-b border-outline-variant">
+        <nav class="max-w-[1200px] mx-auto h-full px-6 flex items-center gap-6 overflow-x-auto" aria-label="Navigasi Utama">
+          <a href="#" class="font-label text-[13px] text-on-surface-variant hover:text-on-surface transition-colors py-2.5 whitespace-nowrap">Beranda</a>
+          <a href="#" class="font-label text-[13px] text-on-surface-variant hover:text-on-surface transition-colors py-2.5 whitespace-nowrap">Katalog Alat</a>
+          <a href="#" class="font-label text-[13px] font-semibold text-on-surface border-b-2 border-alorent-orange py-2.5 whitespace-nowrap">Syarat Sewa</a>
+          <a href="#" class="font-label text-[13px] text-on-surface-variant hover:text-on-surface transition-colors py-2.5 whitespace-nowrap">Kontak Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-6 py-8 flex flex-col gap-6">
+
+      <!-- Compact Page Header -->
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-outline-variant pb-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Syarat, Ketentuan &amp; Verifikasi Sewa</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Indeks ketentuan operasional penyewaan peralatan produksi Alorent Studio.
+          </p>
+        </div>
+        <span class="font-label text-label-md text-on-surface-variant tabular-nums">Pembaruan: Des 2026</span>
+      </div>
+
+      <!-- Structured Legal/Operational Index: Sticky Left Anchor TOC + Right Hairline-Divided Clauses -->
+      <div class="grid grid-cols-12 gap-8 items-start">
+
+        <!-- Sticky Left Anchor TOC (3/12) -->
+        <aside class="col-span-12 lg:col-span-3 lg:sticky lg:top-[96px] flex flex-col gap-4">
+          <nav aria-label="Daftar Isi Syarat Sewa" class="rounded border border-outline-variant bg-surface divide-y divide-outline-variant">
+            <div class="px-4 py-2.5 bg-surface-container-low">
+              <span class="font-label text-label-md text-on-surface">Indeks Ketentuan</span>
+            </div>
+            <a href="#persyaratan-identitas" class="px-4 py-2.5 block font-label text-label-md text-alorent-orange-text bg-surface hover:bg-surface-container-low">01. Persyaratan Identitas</a>
+            <a href="#durasi-denda" class="px-4 py-2.5 block font-label text-label-md text-on-surface hover:bg-surface-container-low">02. Durasi &amp; Denda</a>
+            <a href="#pembatalan" class="px-4 py-2.5 block font-label text-label-md text-on-surface hover:bg-surface-container-low">03. Pembatalan &amp; Reschedule</a>
+            <a href="#tanggung-jawab" class="px-4 py-2.5 block font-label text-label-md text-on-surface hover:bg-surface-container-low">04. Tanggung Jawab Kerusakan</a>
+            <a href="#perbandingan-paket" class="px-4 py-2.5 block font-label text-label-md text-on-surface hover:bg-surface-container-low">05. Sewa Harian vs Paket</a>
+          </nav>
+
+          <div class="rounded border border-outline-variant bg-surface p-4 flex flex-col gap-2">
+            <span class="font-title text-title-sm text-on-surface">Butuh Klarifikasi Cepat?</span>
+            <p class="font-body text-body-sm text-on-surface-variant">Hubungi Admin untuk verifikasi dokumen corporate atau sewa multi-hari.</p>
+            <button type="button" class="mt-1 w-full rounded-sm bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp px-3 py-2 font-label text-label-lg font-semibold transition-colors">
+              Chat Admin WhatsApp
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right Hairline-Divided Numbered Clauses + Comparison Table (9/12) -->
+        <div class="col-span-12 lg:col-span-9 flex flex-col gap-6">
+
+          <div class="rounded border border-outline-variant bg-surface divide-y divide-outline-variant">
+            <!-- Clause 01 -->
+            <section id="persyaratan-identitas" class="p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-4">
+                <h2 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">01. Persyaratan Identitas &amp; Verifikasi</h2>
+                <span class="font-label text-label-sm text-status-available bg-status-available-bg px-2 py-0.5 rounded-sm">Wajib Saat Pick-Up</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                <div class="rounded-sm bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-1">
+                  <span class="font-title text-title-sm text-on-surface">Penyewa Perorangan</span>
+                  <p class="font-body text-body-sm text-on-surface-variant">Menyerahkan e-KTP asli yang masih berlaku + 1 dokumen pendukung (SIM A/C, Paspor, atau KTM) serta verifikasi akun media sosial aktif.</p>
+                </div>
+                <div class="rounded-sm bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-1">
+                  <span class="font-title text-title-sm text-on-surface">Corporate / Production House</span>
+                  <p class="font-body text-body-sm text-on-surface-variant">Surat Tugas resmi perusahaan, NPWP badan usaha, dan e-KTP asli penanggung jawab pengambilan unit di studio.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Clause 02 -->
+            <section id="durasi-denda" class="p-6 flex flex-col gap-2">
+              <h2 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">02. Durasi Sewa &amp; Keterlambatan (Denda)</h2>
+              <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface">
+                <li class="tabular-nums">• 1 hari sewa dihitung penuh <strong>24 jam</strong> sejak jam serah terima unit di studio Kemang.</li>
+                <li class="tabular-nums">• Toleransi keterlambatan pengembalian maksimal <strong>2 jam</strong> dengan konfirmasi terlebih dahulu kepada Admin.</li>
+                <li class="tabular-nums">• Keterlambatan melebihi 2 jam akan dikenakan tarif sewa tambahan sebesar <strong>1 hari penuh</strong> per unit.</li>
+              </ul>
+            </section>
+
+            <!-- Clause 03 -->
+            <section id="pembatalan" class="p-6 flex flex-col gap-2">
+              <h2 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">03. Pembatalan &amp; Perubahan Jadwal (Reschedule)</h2>
+              <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface">
+                <li class="tabular-nums">• Kunci jadwal booking dilakukan dengan Down Payment (DP) minimal <strong>30%</strong> dari total estimasi sewa.</li>
+                <li class="tabular-nums">• Reschedule jadwal dapat dilakukan gratis maksimal <strong>H-2</strong> sebelum tanggal mulai selama unit masih tersedia.</li>
+                <li class="tabular-nums">• Pembatalan pada <strong>H-1 atau hari-H</strong> mengakibatkan DP tidak dapat dikembalikan (hangus).</li>
+              </ul>
+            </section>
+
+            <!-- Clause 04 -->
+            <section id="tanggung-jawab" class="p-6 flex flex-col gap-2">
+              <h2 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">04. Tanggung Jawab Kerusakan &amp; Kehilangan</h2>
+              <p class="font-body text-body-md text-on-surface">
+                Penyewa wajib melakukan pengecekan fisik dan fungsi unit bersama staf Alorent saat pengambilan. Kerusakan akibat kelalaian pemakaian (terjatuh, terkena cairan, sensor tergores) atau kehilangan menjadi tanggung jawab penuh penyewa sesuai biaya perbaikan resmi atau penggantian unit.
+              </p>
+            </section>
+          </div>
+
+          <!-- Compact Comparison Table: Sewa Harian vs Paket -->
+          <section id="perbandingan-paket" class="flex flex-col gap-3">
+            <h2 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">05. Perbandingan Sewa Harian vs Paket Produksi</h2>
+            <div class="rounded border border-outline-variant bg-surface overflow-hidden">
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Aspek</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Sewa Harian (Satuan)</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface font-semibold">Paket Produksi (Multi-Hari)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                  <tr>
+                    <td class="px-4 py-3 text-on-surface-variant">Durasi Minimum</td>
+                    <td class="px-4 py-3 text-on-surface tabular-nums">1 Hari (24 Jam)</td>
+                    <td class="px-4 py-3 text-on-surface tabular-nums">3 Hari atau lebih</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-on-surface-variant">Skema Tarif</td>
+                    <td class="px-4 py-3 text-on-surface">Tarif katalog standar per unit</td>
+                    <td class="px-4 py-3 text-on-surface tabular-nums">Diskon paket 10%–15% via Admin</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-on-surface-variant">Cadangan Baterai</td>
+                    <td class="px-4 py-3 text-on-surface tabular-nums">2x Baterai standar per body</td>
+                    <td class="px-4 py-3 text-on-surface tabular-nums">3x Baterai + Dual Charger</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 text-on-surface-variant">Prioritas Pick-Up</td>
+                    <td class="px-4 py-3 text-on-surface">Sesuai jam operasional (09.00–21.00)</td>
+                    <td class="px-4 py-3 text-on-surface">Bisa H-1 sore (opsional konfirmasi)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

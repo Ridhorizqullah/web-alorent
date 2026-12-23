@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Alorent Camera &amp; Equipment Rental</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Announcement Bar (32px, solid orange) -->
+    <div class="h-8 w-full bg-alorent-orange-text text-white">
+      <div class="max-w-[1200px] mx-auto h-full px-6 flex items-center justify-between text-[12px] font-medium">
+        <span>Cek unit &amp; QC sensor sebelum pickup · Studio Kemang</span>
+        <span class="hidden sm:inline">Sewa 3 hari, bayar 2 hari — Hubungi WA Admin</span>
+      </div>
+    </div>
+
+    <!-- Header Row 1 (68px) + Row 2 (44px) -->
+    <header class="sticky top-0 z-30 bg-surface">
+      <!-- Row 1: Logo, Rectangular Search Input, Cart Icon -->
+      <div class="h-[68px] bg-surface">
+        <div class="max-w-[1200px] mx-auto h-full px-6 flex items-center justify-between gap-6">
+          <a href="#" class="flex items-center shrink-0" aria-label="Alorent Camera & Equipment Rental">
+            <img src="../../uploads/logo_alorent-6a70e1.png" alt="ALORENT" class="h-7 w-auto object-contain">
+          </a>
+
+          <div class="flex-1 max-w-xl">
+            <div class="relative flex items-center w-full">
+              <span aria-hidden="true" class="absolute left-3.5 text-on-surface-variant flex items-center pointer-events-none">
+                <span class="material-symbols-outlined text-[18px]">search</span>
+              </span>
+              <input
+                type="search"
+                placeholder="Cari kamera, lensa, atau merek..."
+                aria-label="Cari kamera, lensa, atau merek..."
+                class="w-full rounded-sm bg-surface border border-outline pl-10 pr-4 py-2 font-body text-[13px] text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-alorent-orange/20 transition-colors"
+              >
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              aria-label="Lihat Keranjang Sewa"
+              class="relative w-9 h-9 rounded-sm bg-surface hover:bg-surface-container-low border border-outline-variant text-on-surface flex items-center justify-center transition-colors"
+            >
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shopping_bag</span>
+              <span class="absolute -top-1.5 -right-1.5 min-w-4 h-4 rounded-full bg-alorent-orange-text text-white text-[10px] font-bold tabular-nums flex items-center justify-center px-1">2</span>
+            </button>
+            <button
+              type="button"
+              aria-label="Chat WhatsApp Admin"
+              class="w-9 h-9 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp flex items-center justify-center transition-colors"
+            >
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">chat</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Category Navigation (44px) -->
+      <div class="h-11 bg-surface border-b border-outline-variant">
+        <nav class="max-w-[1200px] mx-auto h-full px-6 flex items-center gap-6 overflow-x-auto" aria-label="Navigasi Utama">
+          <a href="#" class="font-label text-[13px] font-semibold text-on-surface border-b-2 border-alorent-orange py-2.5 whitespace-nowrap">Beranda</a>
+          <a href="#" class="font-label text-[13px] text-on-surface-variant hover:text-on-surface transition-colors py-2.5 whitespace-nowrap">Katalog Alat</a>
+          <a href="#" class="font-label text-[13px] text-on-surface-variant hover:text-on-surface transition-colors py-2.5 whitespace-nowrap">Syarat Sewa</a>
+          <a href="#" class="font-label text-[13px] text-on-surface-variant hover:text-on-surface transition-colors py-2.5 whitespace-nowrap">Kontak Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Full-Bleed Cinematic Hero Banner (~480px) -->
+      <section aria-label="Sorotan Kamera Utama" class="relative w-full h-[480px] bg-neutral-950 overflow-hidden">
+        <img
+          src="../../images/hero_fx3_studio.jpg"
+          alt="Sony FX3 Cinema Line"
+          class="absolute inset-0 w-full h-full object-cover object-right"
+        >
+        <div class="absolute inset-0 bg-gradient-to-r from-neutral-950/90 via-neutral-950/45 to-transparent pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-[1200px] mx-auto h-full px-6 flex items-end pb-16">
+          <div class="max-w-lg flex flex-col items-start gap-3">
+            <h1 class="font-headline text-[40px] leading-tight font-bold tracking-tight text-white">Sony FX3 Cinema Line</h1>
+            <p class="font-body text-[15px] text-gray-200">Tersedia untuk disewa hari ini.</p>
+            <a
+              href="#"
+              class="mt-1 inline-flex items-center justify-center rounded-sm bg-alorent-orange-text hover:bg-alorent-orange-hover text-white px-5 py-2.5 font-label text-[13px] font-semibold transition-colors"
+            >
+              Lihat Detail
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating-Edge Rental Period Action Bar (overlaps bottom of hero by 24px) -->
+      <div class="max-w-[1200px] mx-auto px-6 -mt-6 relative z-20">
+        <button
+          type="button"
+          class="w-full h-[60px] rounded-sm bg-alorent-orange-text hover:bg-alorent-orange-hover text-white px-6 flex items-center justify-between transition-colors text-left"
+        >
+          <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-[22px] text-white" aria-hidden="true">calendar_today</span>
+            <div class="flex flex-col">
+              <span class="font-label text-[14px] font-semibold leading-tight text-white">Pilih periode sewa</span>
+              <span class="font-body text-[12px] text-white leading-tight mt-0.5">Lihat harga &amp; ketersediaan unit</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[22px] text-white" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
+      <!-- Section 1: Featured Popular Cameras -->
+      <section class="max-w-[1200px] mx-auto px-6 py-14 flex flex-col gap-6" aria-label="Kamera Populer">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-[11px] font-semibold uppercase tracking-wider text-alorent-orange-text">Pilihan</span>
+          <h2 class="font-headline text-headline-lg font-bold text-on-surface">Kamera Populer</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          <a href="#" class="group rounded-sm bg-surface border border-outline-variant hover:border-outline overflow-hidden flex flex-col transition-colors">
+            <div class="aspect-[4/3] w-full bg-surface p-6 flex items-center justify-center border-b border-outline-variant">
+              <img src="../../images/prod_a6700.jpg" alt="Sony Alpha A6700 Body" class="w-full h-full object-contain">
+            </div>
+            <div class="p-4 bg-surface flex-1 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-[14px] font-semibold text-on-surface">Sony Alpha A6700 Body</h3>
+                <p class="font-body text-[12px] text-on-surface-variant line-clamp-2">Sensor APS-C 26MP, 4K 120p 10-bit 4:2:2, E-Mount dengan IBIS 5-axis.</p>
+              </div>
+              <p class="font-title text-[14px] font-bold text-alorent-orange-text tabular-nums">
+                Rp 250.000 <span class="font-normal text-[12px] text-on-surface-variant">/ hari</span>
+              </p>
+            </div>
+          </a>
+
+          <a href="#" class="group rounded-sm bg-surface border border-outline-variant hover:border-outline overflow-hidden flex flex-col transition-colors">
+            <div class="aspect-[4/3] w-full bg-surface p-6 flex items-center justify-center border-b border-outline-variant">
+              <img src="../../images/prod_s5ii.jpg" alt="Panasonic S5 II" class="w-full h-full object-contain">
+            </div>
+            <div class="p-4 bg-surface flex-1 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-[14px] font-semibold text-on-surface">Panasonic S5 II</h3>
+                <p class="font-body text-[12px] text-on-surface-variant line-clamp-2">Full-Frame 24.2MP, 6K Open Gate, Phase Hybrid AF, L-Mount.</p>
+              </div>
+              <p class="font-title text-[14px] font-bold text-alorent-orange-text tabular-nums">
+                Rp 350.000 <span class="font-normal text-[12px] text-on-surface-variant">/ hari</span>
+              </p>
+            </div>
+          </a>
+
+          <a href="#" class="group rounded-sm bg-surface border border-outline-variant hover:border-outline overflow-hidden flex flex-col transition-colors">
+            <div class="aspect-[4/3] w-full bg-surface p-6 flex items-center justify-center border-b border-outline-variant">
+              <img src="../../images/prod_alexa_mini.jpg" alt="ARRI Alexa Mini" class="w-full h-full object-contain">
+            </div>
+            <div class="p-4 bg-surface flex-1 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-[14px] font-semibold text-on-surface">ARRI Alexa Mini</h3>
+                <p class="font-body text-[12px] text-on-surface-variant line-clamp-2">Super 35 ALEV III, ARRIRAW &amp; ProRes 4444, PL Mount untuk produksi komersial.</p>
+              </div>
+              <p class="font-title text-[14px] font-bold text-alorent-orange-text tabular-nums">
+                Rp 4.500.000 <span class="font-normal text-[12px] text-on-surface-variant">/ hari</span>
+              </p>
+            </div>
+          </a>
+
+          <a href="#" class="group rounded-sm bg-surface border border-outline-variant hover:border-outline overflow-hidden flex flex-col transition-colors">
+            <div class="aspect-[4/3] w-full bg-surface p-6 flex items-center justify-center border-b border-outline-variant">
+              <img src="../../images/prod_fx3.jpg" alt="Sony FX3 Cinema Line" class="w-full h-full object-contain">
+            </div>
+            <div class="p-4 bg-surface flex-1 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-[14px] font-semibold text-on-surface">Sony FX3 Cinema Line</h3>
+                <p class="font-body text-[12px] text-on-surface-variant line-clamp-2">Full-Frame 10.2MP Dual Base ISO, S-Cinetone, XLR Top Handle lengkap.</p>
+              </div>
+              <p class="font-title text-[14px] font-bold text-alorent-orange-text tabular-nums">
+                Rp 650.000 <span class="font-normal text-[12px] text-on-surface-variant">/ hari</span>
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 2: New Equipment -->
+      <section class="max-w-[1200px] mx-auto px-6 pb-16 flex flex-col gap-6" aria-label="Peralatan Terbaru">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-[11px] font-semibold uppercase tracking-wider text-alorent-orange-text">Terbaru</span>
+          <h2 class="font-headline text-headline-lg font-bold text-on-surface">Peralatan Terbaru</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          <a href="#" class="group rounded-sm bg-surface border border-outline-variant hover:border-outline overflow-hidden flex flex-col transition-colors">
+            <div class="aspect-[4/3] w-full bg-surface p-6 flex items-center justify-center border-b border-outline-variant">
+              <img src="../../images/prod_2470gm2.jpg" alt="Sony FE 24-70mm f/2.8 GM II" class="w-full h-full object-contain">
+            </div>
+            <div class="p-4 bg-surface flex-1 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-[14px] font-semibold text-on-surface">Sony FE 24-70mm f/2.8 GM II</h3>
+                <p class="font-body text-[12px] text-on-surface-variant line-clamp-2">Lensa zoom standar E-Mount, 4 XD Linear Motor, filter 82mm termasuk.</p>
+              </div>
+              <p class="font-title text-[14px] font-bold text-alorent-orange-text tabular-nums">
+                Rp 320.000 <span class="font-normal text-[12px] text-on-surface-variant">/ hari</span>
+              </p>
+            </div>
+          </a>
+
+          <a href="#" class="group rounded-sm bg-surface border border-outline-variant hover:border-outline overflow-hidden flex flex-col transition-colors">
+            <div class="aspect-[4/3] w-full bg-surface p-6 flex items-center justify-center border-b border-outline-variant">
+              <img src="../../images/prod_600d.jpg" alt="Aputure LS 600d Pro" class="w-full h-full object-contain">
+            </div>
+            <div class="p-4 bg-surface flex-1 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-[14px] font-semibold text-on-surface">Aputure LS 600d Pro</h3>
+                <p class="font-body text-[12px] text-on-surface-variant line-clamp-2">600W Daylight COB LED 5600K, Weather-Resistant, Bowens Mount.</p>
+              </div>
+              <p class="font-title text-[14px] font-bold text-alorent-orange-text tabular-nums">
+                Rp 450.000 <span class="font-normal text-[12px] text-on-surface-variant">/ hari</span>
+              </p>
+            </div>
+          </a>
+
+          <a href="#" class="group rounded-sm bg-surface border border-outline-variant hover:border-outline overflow-hidden flex flex-col transition-colors">
+            <div class="aspect-[4/3] w-full bg-surface p-6 flex items-center justify-center border-b border-outline-variant">
+              <img src="../../images/prod_osmo_action.jpg" alt="DJI Osmo Action 5 Pro" class="w-full h-full object-contain">
+            </div>
+            <div class="p-4 bg-surface flex-1 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-[14px] font-semibold text-on-surface">DJI Osmo Action 5 Pro</h3>
+                <p class="font-body text-[12px] text-on-surface-variant line-clamp-2">Sensor 1/1.3 inci, 4K 120fps D-Log M, RockSteady 3.0 dan mount kit.</p>
+              </div>
+              <p class="font-title text-[14px] font-bold text-alorent-orange-text tabular-nums">
+                Rp 150.000 <span class="font-normal text-[12px] text-on-surface-variant">/ hari</span>
+              </p>
+            </div>
+          </a>
+
+          <a href="#" class="group rounded-sm bg-surface border border-outline-variant hover:border-outline overflow-hidden flex flex-col transition-colors">
+            <div class="aspect-[4/3] w-full bg-surface p-6 flex items-center justify-center border-b border-outline-variant">
+              <img src="../../images/prod_mkh416.jpg" alt="Sennheiser MKH 416 Kit" class="w-full h-full object-contain">
+            </div>
+            <div class="p-4 bg-surface flex-1 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-[14px] font-semibold text-on-surface">Sennheiser MKH 416 Kit</h3>
+                <p class="font-body text-[12px] text-on-surface-variant line-clamp-2">Shotgun condenser super-cardioid, blimp windshield, boompole &amp; XLR.</p>
+              </div>
+              <p class="font-title text-[14px] font-bold text-alorent-orange-text tabular-nums">
+                Rp 185.000 <span class="font-normal text-[12px] text-on-surface-variant">/ hari</span>
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang Sewa &amp; Checkout WhatsApp — Alorent Camera &amp; Equipment Rental</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Announcement Bar (32px, solid orange) -->
+    <div class="h-8 w-full bg-alorent-orange-text text-white">
+      <div class="max-w-[1200px] mx-auto h-full px-6 flex items-center justify-between text-[12px] font-medium">
+        <span>Cek unit &amp; QC sensor sebelum pickup · Studio Kemang</span>
+        <span class="hidden sm:inline">Sewa 3 hari, bayar 2 hari — Hubungi WA Admin</span>
+      </div>
+    </div>
+
+    <!-- Header Row 1 (68px) + Row 2 (44px) -->
+    <header class="sticky top-0 z-30 bg-surface">
+      <div class="h-[68px] bg-surface">
+        <div class="max-w-[1200px] mx-auto h-full px-6 flex items-center justify-between gap-6">
+          <a href="#" class="flex items-center shrink-0" aria-label="Alorent Camera & Equipment Rental">
+            <img src="../../uploads/logo_alorent-6a70e1.png" alt="ALORENT" class="h-7 w-auto object-contain">
+          </a>
+
+          <div class="flex-1 max-w-xl">
+            <div class="relative flex items-center w-full">
+              <span aria-hidden="true" class="absolute left-3.5 text-on-surface-variant flex items-center pointer-events-none">
+                <span class="material-symbols-outlined text-[18px]">search</span>
+              </span>
+              <input type="search" placeholder="Cari kamera, lensa, atau merek..." aria-label="Cari kamera, lensa, atau merek..." class="w-full rounded-sm bg-surface border border-outline pl-10 pr-4 py-2 font-body text-[13px] text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-alorent-orange/20 transition-colors">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" aria-label="Lihat Keranjang Sewa" class="relative w-9 h-9 rounded-sm bg-surface hover:bg-surface-container-low border border-outline-variant text-on-surface flex items-center justify-center transition-colors">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shopping_bag</span>
+              <span id="nav-cart-count" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 rounded-full bg-alorent-orange-text text-white text-[10px] font-bold tabular-nums flex items-center justify-center px-1">2</span>
+            </button>
+            <button type="button" aria-label="Chat WhatsApp Admin" class="w-9 h-9 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp flex items-center justify-center transition-colors">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">chat</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="h-11 bg-surface border-b border-outline-variant">
+        <nav class="max-w-[1200px] mx-auto h-full px-6 flex items-center gap-6 overflow-x-auto" aria-label="Navigasi Utama">
+          <a href="#" class="font-label text-[13px] text-on-surface-variant hover:text-on-surface transition-colors py-2.5 whitespace-nowrap">Beranda</a>
+          <a href="#" class="font-label text-[13px] font-semibold text-on-surface border-b-2 border-alorent-orange py-2.5 whitespace-nowrap">Katalog Alat</a>
+          <a href="#" class="font-label text-[13px] text-on-surface-variant hover:text-on-surface transition-colors py-2.5 whitespace-nowrap">Syarat Sewa</a>
+          <a href="#" class="font-label text-[13px] text-on-surface-variant hover:text-on-surface transition-colors py-2.5 whitespace-nowrap">Kontak Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-6 py-8 flex flex-col gap-gutter-xl">
+
+      <!-- Page Title -->
+      <div class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-lg">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Keranjang Sewa &amp; Checkout WhatsApp</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Periksa daftar alat, lengkapi data penyewa, dan kirim rincian pesanan langsung ke WhatsApp Admin.
+        </p>
+      </div>
+
+      <!-- 2-Column Split (7/5 Ratio) -->
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column (7/12): Daftar Alat Disewa + Data Penyewa -->
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-xl">
+
+          <!-- Daftar Alat Disewa -->
+          <section class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Daftar Alat Disewa</h2>
+
+            <div class="rounded border border-outline-variant bg-surface divide-y divide-outline-variant" id="cart-items-list">
+
+              <!-- Item 1 -->
+              <div class="cart-row p-4 flex items-center justify-between gap-gutter-md" data-sku="ALRVN001" data-title="Sony Alpha A6700 Mirrorless Body" data-rate="250000" data-qty="1">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <div class="w-20 h-16 shrink-0 rounded-sm bg-surface-container-low border border-outline-variant flex items-center justify-center">
+                    <svg class="w-12 h-10 text-on-surface-variant" viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <rect x="12" y="18" width="72" height="44" rx="4"/>
+                      <path d="M28 18l5-8h22l5 8"/>
+                      <circle cx="48" cy="40" r="14"/>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span class="font-label text-label-md text-on-surface-variant tabular-nums">Sony · ALRVN001</span>
+                    <h3 class="font-title text-title-sm text-on-surface">Sony Alpha A6700 Mirrorless Body</h3>
+                    <span class="font-body text-body-sm text-alorent-orange-text tabular-nums">Rp 250.000 / hari</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-gutter-md shrink-0">
+                  <div class="flex items-center rounded-sm border border-outline-variant bg-surface h-9 px-1">
+                    <button type="button" class="qty-dec w-7 h-7 rounded-sm hover:bg-surface-container-low text-on-surface flex items-center justify-center" aria-label="Kurangi unit">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                    </button>
+                    <span class="qty-val w-8 text-center font-label text-label-lg text-on-surface tabular-nums">1</span>
+                    <button type="button" class="qty-inc w-7 h-7 rounded-sm hover:bg-surface-container-low text-on-surface flex items-center justify-center" aria-label="Tambah unit">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+
+                  <button
+                    data-component-id="button-icon"
+                    data-component-type="button"
+                    data-component-variant="icon"
+                    type="button"
+                    aria-label="Hapus Sony Alpha A6700"
+                    class="remove-row inline-flex items-center justify-center w-9 h-9 rounded-sm bg-surface hover:bg-surface-container-low text-on-surface-variant hover:text-error border border-outline-variant transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="cart-row p-4 flex items-center justify-between gap-gutter-md" data-sku="ALRLN014" data-title="Sony FE 24-70mm f/2.8 GM II" data-rate="320000" data-qty="1">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <div class="w-20 h-16 shrink-0 rounded-sm bg-surface-container-low border border-outline-variant flex items-center justify-center">
+                    <svg class="w-12 h-10 text-on-surface-variant" viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <rect x="20" y="18" width="56" height="36" rx="3"/>
+                      <line x1="36" y1="18" x2="36" y2="54"/>
+                      <line x1="58" y1="18" x2="58" y2="54"/>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span class="font-label text-label-md text-on-surface-variant tabular-nums">Sony · ALRLN014</span>
+                    <h3 class="font-title text-title-sm text-on-surface">Sony FE 24-70mm f/2.8 GM II</h3>
+                    <span class="font-body text-body-sm text-alorent-orange-text tabular-nums">Rp 320.000 / hari</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-gutter-md shrink-0">
+                  <div class="flex items-center rounded-sm border border-outline-variant bg-surface h-9 px-1">
+                    <button type="button" class="qty-dec w-7 h-7 rounded-sm hover:bg-surface-container-low text-on-surface flex items-center justify-center" aria-label="Kurangi unit">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                    </button>
+                    <span class="qty-val w-8 text-center font-label text-label-lg text-on-surface tabular-nums">1</span>
+                    <button type="button" class="qty-inc w-7 h-7 rounded-sm hover:bg-surface-container-low text-on-surface flex items-center justify-center" aria-label="Tambah unit">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+
+                  <button
+                    data-component-id="button-icon"
+                    data-component-type="button"
+                    data-component-variant="icon"
+                    type="button"
+                    aria-label="Hapus Sony FE 24-70mm GM II"
+                    class="remove-row inline-flex items-center justify-center w-9 h-9 rounded-sm bg-surface hover:bg-surface-container-low text-on-surface-variant hover:text-error border border-outline-variant transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- Data Penyewa Form -->
+          <section class="rounded border border-outline-variant bg-surface p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Data Penyewa</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Nama Lengkap</span>
+                <input id="input-name" type="text" value="Bagas Pratama" placeholder="Sesuai e-KTP penanggung jawab" aria-describedby="err-name" class="w-full rounded-sm bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-alorent-orange focus:ring-2 focus:ring-alorent-orange/20 focus:ring-offset-1">
+                <span id="err-name" class="font-body text-label-md text-on-surface-variant">Wajib sesuai e-KTP saat pengambilan unit</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Nomor WhatsApp</span>
+                <input id="input-wa" type="tel" value="0812-3456-7890" placeholder="08xx-xxxx-xxxx" aria-describedby="err-wa" class="w-full rounded-sm bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface tabular-nums placeholder:text-on-surface-variant focus:outline-none focus:border-alorent-orange focus:ring-2 focus:ring-alorent-orange/20 focus:ring-offset-1">
+                <span id="err-wa" class="font-body text-label-md text-on-surface-variant">Nomor aktif untuk konfirmasi stok Admin</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Tanggal Mulai</span>
+                <input id="input-date" type="date" value="2026-12-26" aria-describedby="err-date" class="w-full rounded-sm bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:outline-none focus:border-alorent-orange focus:ring-2 focus:ring-alorent-orange/20 focus:ring-offset-1">
+                <span id="err-date" class="font-body text-label-md text-on-surface-variant">Pick-up mulai pukul 09.00 WIB</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Durasi Sewa (Hari)</span>
+                <input id="input-days" type="number" min="1" value="3" aria-describedby="err-days" class="w-full rounded-sm bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:outline-none focus:border-alorent-orange focus:ring-2 focus:ring-alorent-orange/20 focus:ring-offset-1">
+                <span id="err-days" class="font-body text-label-md text-on-surface-variant tabular-nums">1 hari = 24 jam penuh</span>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Catatan Opsional</span>
+              <textarea id="input-notes" rows="2" class="w-full rounded-sm bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">Ambil unit pukul 09.00 WIB di studio Kemang</textarea>
+            </label>
+          </section>
+
+        </div>
+
+        <!-- Right Column (5/12): Ringkasan Pesanan + Live Preview Pesan WhatsApp -->
+        <aside class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-xl">
+
+          <div class="rounded border border-outline-variant bg-surface p-gutter-xl flex flex-col gap-gutter-lg">
+            <h2 class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-gutter-md" data-design-text-token="headline-md">Ringkasan Pesanan</h2>
+
+            <!-- Itemized Subtotals -->
+            <div id="summary-lines" class="flex flex-col gap-2.5 text-body-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-on-surface-variant">Sony Alpha A6700 (1×3 hr)</span>
+                <span class="text-on-surface tabular-nums">Rp 750.000</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-on-surface-variant">Sony FE 24-70mm GM II (1×3 hr)</span>
+                <span class="text-on-surface tabular-nums">Rp 960.000</span>
+              </div>
+            </div>
+
+            <!-- Total -->
+            <div class="border-t border-outline-variant pt-gutter-md flex items-center justify-between gap-4">
+              <span class="font-title text-title-md text-on-surface">Total Estimasi</span>
+              <span id="summary-total" class="font-headline text-headline-lg text-alorent-orange-text tabular-nums">Rp 1.710.000</span>
+            </div>
+
+            <!-- Primary WhatsApp Checkout CTA -->
+            <button
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              type="button"
+              class="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp px-4 py-3 font-label text-label-lg font-semibold transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Kirim Pesanan ke WhatsApp Admin</span>
+            </button>
+
+            <!-- Live Preview Pesan WhatsApp -->
+            <div class="flex flex-col gap-2 pt-1">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Live Preview Pesan WhatsApp</span>
+                <button type="button" id="copy-wa-btn" class="inline-flex items-center gap-1 font-label text-label-md text-alorent-orange-text hover:underline">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                  <span>Salin Teks</span>
+                </button>
+              </div>
+              <pre id="wa-preview" class="rounded-sm bg-surface-container-low border border-outline-variant p-3.5 font-body text-body-sm text-on-surface whitespace-pre-wrap leading-relaxed tabular-nums"></pre>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const nameInput = document.getElementById('input-name');
+      const waInput = document.getElementById('input-wa');
+      const dateInput = document.getElementById('input-date');
+      const daysInput = document.getElementById('input-days');
+      const notesInput = document.getElementById('input-notes');
+      const summaryLines = document.getElementById('summary-lines');
+      const summaryTotal = document.getElementById('summary-total');
+      const waPreview = document.getElementById('wa-preview');
+      const navCartCount = document.getElementById('nav-cart-count');
+      const copyBtn = document.getElementById('copy-wa-btn');
+
+      function formatRp(num) {
+        return 'Rp ' + num.toLocaleString('id-ID');
+      }
+
+      function syncAll() {
+        const days = Math.max(1, Number(daysInput.value) || 1);
+        const rows = Array.from(document.querySelectorAll('.cart-row'));
+        let total = 0;
+        let totalUnits = 0;
+        const lineHtml = [];
+        const waItems = [];
+
+        rows.forEach((row) => {
+          const qty = Number(row.dataset.qty) || 1;
+          const rate = Number(row.dataset.rate) || 0;
+          const title = row.dataset.title;
+          const sku = row.dataset.sku;
+          const sub = qty * days * rate;
+          total += sub;
+          totalUnits += qty;
+          lineHtml.push(
+            '<div class="flex items-center justify-between gap-2">' +
+            '<span class="text-on-surface-variant">' + title + ' (' + qty + '×' + days + ' hr)</span>' +
+            '<span class="text-on-surface tabular-nums">' + formatRp(sub) + '</span>' +
+            '</div>'
+          );
+          waItems.push('- ' + title + ' (' + sku + ') × ' + qty + ' unit = ' + formatRp(sub));
+        });
+
+        summaryLines.innerHTML = lineHtml.join('') || '<p class="text-on-surface-variant">Keranjang kosong.</p>';
+        summaryTotal.textContent = formatRp(total);
+        navCartCount.textContent = String(totalUnits);
+
+        const waText = [
+          'Halo Admin Alorent, saya ingin mengajukan sewa alat:',
+          '',
+          'Nama: ' + (nameInput.value || '-'),
+          'No. WA: ' + (waInput.value || '-'),
+          'Tanggal Mulai: ' + (dateInput.value || '-') + ' (' + days + ' hari)',
+          '',
+          'Daftar Alat:',
+          ...(waItems.length ? waItems : ['- (Belum ada alat)']),
+          '',
+          'Total Estimasi: ' + formatRp(total),
+          'Catatan: ' + (notesInput.value || '-')
+        ].join('\n');
+
+        waPreview.textContent = waText;
+      }
+
+      document.querySelectorAll('.cart-row').forEach((row) => {
+        const qtyVal = row.querySelector('.qty-val');
+        row.querySelector('.qty-dec').addEventListener('click', () => {
+          const q = Number(row.dataset.qty);
+          if (q > 1) { row.dataset.qty = String(q - 1); qtyVal.textContent = String(q - 1); syncAll(); }
+        });
+        row.querySelector('.qty-inc').addEventListener('click', () => {
+          const q = Number(row.dataset.qty);
+          row.dataset.qty = String(q + 1); qtyVal.textContent = String(q + 1); syncAll();
+        });
+        row.querySelector('.remove-row').addEventListener('click', () => {
+          row.remove();
+          syncAll();
+        });
+      });
+
+      [nameInput, waInput, dateInput, daysInput, notesInput].forEach((el) => {
+        el.addEventListener('input', syncAll);
+      });
+
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(waPreview.textContent).catch(() => {});
+        }
+        copyBtn.querySelector('span:last-child').textContent = 'Tersalin';
+        setTimeout(() => { copyBtn.querySelector('span:last-child').textContent = 'Salin Teks'; }, 1200);
+      });
+
+      syncAll();
+    })();
+  </script>
+</body>
+</html>
