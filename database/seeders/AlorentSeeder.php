@@ -116,6 +116,63 @@ class AlorentSeeder extends Seeder
                 'image_path' => $imagePath,
             ]);
         }
+
+        // Additional equipment from uploaded Equipment List folder not yet in Excel
+        $extraEquipment = [
+            ['name' => 'Nikon ZR Cinema Camera 6K (Body Only)', 'category' => 'Kamera', 'price' => 450000, 'unit' => 'Pcs', 'file' => 'Nikon ZR Cinema Camera 6K (Body Only).jpg'],
+            ['name' => 'Sony ZV-E10 II (Body Only)', 'category' => 'Kamera', 'price' => 185000, 'unit' => 'Pcs', 'file' => 'ZV-E10 II.jpg'],
+            ['name' => 'Sony FE 24-240mm F3.5-6.3 OSS', 'category' => 'Lensa', 'price' => 95000, 'unit' => 'Pcs', 'file' => '24-240.avif'],
+            ['name' => 'Canon FD 24mm f/2.8 S.S.C. (1973)', 'category' => 'Lensa', 'price' => 65000, 'unit' => 'Pcs', 'file' => 'Canon FD 24mm f_2.8 S.S.C. (1973).jpg'],
+            ['name' => 'Canon FD 50mm f/1.4 S.S.C.', 'category' => 'Lensa', 'price' => 65000, 'unit' => 'Pcs', 'file' => 'Canon FD 50mm f_1.4  S.S.C..jpg'],
+            ['name' => 'DJI Mini 2 SE', 'category' => 'Drone', 'price' => 225000, 'unit' => 'Set', 'file' => 'DJI Mini 2 SE.jpeg'],
+            ['name' => 'DJI Mic Mini 2 (2 TX 1 RX)', 'category' => 'Audio', 'price' => 95000, 'unit' => 'Set', 'file' => 'DJI Mic Mini 2 (2 TX 1 RX).png'],
+            ['name' => 'DJI RS 4 Mini Combo', 'category' => 'Rig & Stabilizer', 'price' => 200000, 'unit' => 'Set', 'file' => 'DJI RS 4 Mini Combo.jpg'],
+            ['name' => 'Monitor Feelworld LUT6S 6 Inch', 'category' => 'Camera Support', 'price' => 110000, 'unit' => 'Pcs', 'file' => 'Monitor Feelword Lut 6S.jpg'],
+            ['name' => 'Tripod Manfrotto 290 + Ballhead', 'category' => 'Tripod', 'price' => 75000, 'unit' => 'Pcs', 'file' => 'Tripod Manfrotto 290 + Ballhead.jpeg'],
+            ['name' => 'SmallRig HawkLock Cage Kit for Sony A6700', 'category' => 'Camera Support', 'price' => 45000, 'unit' => 'Set', 'file' => 'New_ SMALLRIG Hawklock Cage Kit for Sony A6700.jpeg'],
+            ['name' => 'Oaktree C-3 Cooler for Camera', 'category' => 'Camera Support', 'price' => 35000, 'unit' => 'Pcs', 'file' => 'New_ Oaktree C-3 Cooler for Camera.jpeg'],
+            ['name' => 'Megadap Z-Mount to E-Mount Adapter', 'category' => 'Camera Support', 'price' => 50000, 'unit' => 'Pcs', 'file' => 'Megadap Z - Mount to E - Mount.avif'],
+            ['name' => 'K&F Concept C-Series ND2-ND2000 Lens Filter', 'category' => 'Camera Support', 'price' => 25000, 'unit' => 'Pcs', 'file' => 'K&F Concept C-Series ND2-ND2000 Lens Filter.jpeg'],
+            ['name' => 'Step Up Ring 37mm - 82mm', 'category' => 'Camera Support', 'price' => 10000, 'unit' => 'Pcs', 'file' => 'Step Up Ring 37mm - 82mm.jpeg'],
+            ['name' => 'Novachips CFExpress Type-B 512GB', 'category' => 'Memory Card', 'price' => 150000, 'unit' => 'Pcs', 'file' => 'Novachips CFExpress Type - B 512gb .avif'],
+            ['name' => 'Novachips CFExpress Type-B Card Reader', 'category' => 'Memory Card', 'price' => 35000, 'unit' => 'Pcs', 'file' => 'Novachips CFExpress Type - B reader .avif'],
+            ['name' => 'Lexar Professional 1667x SDXC UHS-II V60 128GB', 'category' => 'Memory Card', 'price' => 75000, 'unit' => 'Pcs', 'file' => 'Lexar Professional 1667x SDXC UHS-II V60 128GB.jpg'],
+            ['name' => 'Lexar Professional SDXC 800x PRO V30 32GB', 'category' => 'Memory Card', 'price' => 30000, 'unit' => 'Pcs', 'file' => 'Lexar Professional SDXC 800X PRO V30 32GB.webp'],
+            ['name' => 'Nikon EN-EL15C Rechargeable Li-ion Battery', 'category' => 'Camera Support', 'price' => 25000, 'unit' => 'Pcs', 'file' => 'Nikon EN-EL15C Rechargeable Li-ion Battery.png'],
+            ['name' => 'K&F EN-EL15C Dual Slot USB-C Charger', 'category' => 'Camera Support', 'price' => 20000, 'unit' => 'Pcs', 'file' => 'K&F EN-EL15C charger dual slot USB_Type C.jpg'],
+            ['name' => 'ENELOOP Battery (2 Battery Kit)', 'category' => 'Lighting Support', 'price' => 12000, 'unit' => 'Pack', 'file' => 'ENELOOP Battery (2 Battery Kit).jpg'],
+            ['name' => 'CABLETIME HDMI to HDMI Cable 1M', 'category' => 'Utilities', 'price' => 15000, 'unit' => 'Pcs', 'file' => 'New_ CABLETIME HDMI to HDMI Cable 1M.jpg'],
+            ['name' => 'VENTION HDMI to HDMI Cable Ultra Thin 2M', 'category' => 'Utilities', 'price' => 20000, 'unit' => 'Pcs', 'file' => 'New_ VENTION HDMI to HDMI Cable Ultra Thin 2M.jpg'],
+        ];
+
+        foreach ($extraEquipment as $extra) {
+            $baseSlug = Str::slug($extra['name']);
+            if (Item::query()->where('slug', $baseSlug)->exists()) {
+                continue;
+            }
+            $catName = $extra['category'];
+            $category = Category::query()->firstOrCreate(
+                ['slug' => Str::slug($catName)],
+                ['name' => $catName, 'sort_order' => $categoryOrder[$catName] ?? 99]
+            );
+            $imgPath = file_exists(public_path('images/equipment/'.$extra['file']))
+                ? '/images/equipment/'.rawurlencode($extra['file'])
+                : null;
+
+            Item::query()->create([
+                'category_id' => $category->id,
+                'item_code' => null,
+                'name' => $extra['name'],
+                'slug' => $baseSlug,
+                'unit' => $extra['unit'],
+                'description' => "{$extra['name']} tersedia untuk disewa di Alorent Camera & Equipment Rental.",
+                'specifications' => null,
+                'daily_price' => $extra['price'],
+                'stock_qty' => 1,
+                'is_available' => true,
+                'image_path' => $imgPath,
+            ]);
+        }
     }
 
     private function normalizeForMatch(string $text): string
@@ -138,6 +195,11 @@ class AlorentSeeder extends Seeder
             'np fz100' => 'npfz100',
             'npfz100' => 'npfz100',
             'np fw50' => 'np fw50',
+            'clapper' => 'clapper',
+            'zoom h8' => 'zoom h8',
+            't mark' => 't mark 4 pcs kit',
+            'lightstand' => 'lightstand matvel steel s28',
+            'perleng' => 'perleng 30 meter',
         ];
 
         $normName = $this->normalizeForMatch($itemName);
