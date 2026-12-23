@@ -12,14 +12,38 @@ export default function ItemDetail({ item, relatedItems = [] }) {
     const [days, setDays] = useState(1);
     const [startDate, setStartDate] = useState('');
     const [added, setAdded] = useState(false);
+    const [activeTab, setActiveTab] = useState('detail');
 
     const maxStock = Math.max(1, Number(item.stock_qty) || 1);
     const subtotal = item.daily_price * qty * days;
 
-    const specLines = (item.specifications || '')
+    const rawSpecLines = (item.specifications || '')
         .split('\n')
         .map((line) => line.replace(/^[-•]\s*/, '').trim())
         .filter(Boolean);
+
+    // Split "Key: Value" lines into structured spec table rows; keep plain lines for Description bullets
+    const keyValueSpecs = [];
+    const featureBullets = [];
+    for (const line of rawSpecLines) {
+        const colonIdx = line.indexOf(':');
+        if (colonIdx > 0 && colonIdx < 36) {
+            keyValueSpecs.push({
+                label: line.slice(0, colonIdx).trim(),
+                value: line.slice(colonIdx + 1).trim(),
+            });
+        } else {
+            featureBullets.push(line);
+        }
+    }
+
+    const baseSpecRows = [
+        { label: 'Category', value: item.category?.name || '-' },
+        { label: 'Kode Unit', value: item.item_code || '-' },
+        { label: 'Rental Type', value: item.unit === 'Set' || item.unit === 'Pack' ? 'Paket / Set' : 'Satuan' },
+        { label: 'Stok Tersedia', value: `${item.stock_qty} ${item.unit}` },
+        ...keyValueSpecs,
+    ];
 
     const handleAddToCart = () => {
         if (!item.is_available) return;
@@ -38,7 +62,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
         <PortalLayout>
             <Head title={item.name} />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            <div className="max-w-[1280px] mx-auto px-6 py-8 space-y-10">
                 {/* Breadcrumb */}
                 <nav className="flex items-center gap-2 text-xs font-medium text-[#3A4950]/70">
                     <Link href="/catalog" className="hover:text-[#CA4C12]">
@@ -56,12 +80,11 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                     <span className="text-[#3A4950] font-semibold truncate">{item.name}</span>
                 </nav>
 
-                {/* 2-Column Split */}
+                {/* Top Product Hero: Photo (7/12) + Calculator (5/12) */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    {/* Left: Image + Spec Sheet */}
-                    <div className="lg:col-span-7 space-y-6">
+                    <div className="lg:col-span-7">
                         <div className="bg-white border border-[#E1DAD0] rounded-lg p-6">
-                            <div className="aspect-[4/3] bg-[#FAFAF9] border border-[#E1DAD0] rounded-md flex items-center justify-center overflow-hidden">
+                            <div className="aspect-[4/3] bg-[#FAFAF9] border border-[#E1DAD0] rounded flex items-center justify-center overflow-hidden">
                                 {item.image_path ? (
                                     <img
                                         src={item.image_path}
@@ -78,41 +101,16 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                 )}
                             </div>
                         </div>
-
-                        {/* Deskripsi & Spesifikasi */}
-                        <div className="bg-white border border-[#E1DAD0] rounded-lg p-6 space-y-5">
-                            <div>
-                                <h2 className="text-base font-bold text-[#3A4950]">Deskripsi Unit</h2>
-                                <p className="text-sm text-[#3A4950]/80 mt-2 leading-relaxed">
-                                    {item.description ||
-                                        'Unit dirawat berkala di studio Alorent dan siap digunakan untuk kebutuhan produksi foto maupun video.'}
-                                </p>
-                            </div>
-
-                            {specLines.length > 0 && (
-                                <div className="pt-4 border-t border-[#E1DAD0]">
-                                    <h3 className="text-sm font-bold text-[#3A4950] mb-3">Spesifikasi Teknis</h3>
-                                    <div className="divide-y divide-[#E1DAD0] border-y border-[#E1DAD0]">
-                                        {specLines.map((line, i) => (
-                                            <div key={i} className="py-2.5 text-xs sm:text-sm text-[#3A4950]/85">
-                                                {line}
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-                        </div>
                     </div>
 
-                    {/* Right: Price & Rental Calculator */}
-                    <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+                    <div className="lg:col-span-5 space-y-4">
                         <div className="bg-white border border-[#E1DAD0] rounded-lg p-6 space-y-5">
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="px-2.5 py-1 rounded text-xs font-semibold bg-[#E1DAD0]/50 text-[#3A4950]">
                                     {item.category?.name}
                                 </span>
                                 {item.item_code && (
-                                    <span className="px-2.5 py-1 rounded text-xs font-semibold border border-[#E1DAD0] text-[#3A4950]/75 tabular-nums">
+                                    <span className="px-2.5 py-1 rounded text-xs font-mono font-semibold border border-[#E1DAD0] text-[#3A4950]/75 tabular-nums">
                                         {item.item_code}
                                     </span>
                                 )}
@@ -149,7 +147,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                         <label className="block text-xs font-semibold text-[#3A4950] mb-1.5">
                                             Jumlah ({item.unit})
                                         </label>
-                                        <div className="flex items-center justify-between h-10 px-2 bg-[#FAFAF9] border border-[#E1DAD0] rounded-md">
+                                        <div className="flex items-center justify-between h-10 px-2 bg-[#FAFAF9] border border-[#E1DAD0] rounded">
                                             <button
                                                 type="button"
                                                 onClick={() => setQty((q) => Math.max(1, q - 1))}
@@ -172,7 +170,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                         <label className="block text-xs font-semibold text-[#3A4950] mb-1.5">
                                             Durasi Sewa (Hari)
                                         </label>
-                                        <div className="flex items-center justify-between h-10 px-2 bg-[#FAFAF9] border border-[#E1DAD0] rounded-md">
+                                        <div className="flex items-center justify-between h-10 px-2 bg-[#FAFAF9] border border-[#E1DAD0] rounded">
                                             <button
                                                 type="button"
                                                 onClick={() => setDays((d) => Math.max(1, d - 1))}
@@ -202,13 +200,12 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                             type="date"
                                             value={startDate}
                                             onChange={(e) => setStartDate(e.target.value)}
-                                            className="w-full h-10 pl-10 pr-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded-md focus:outline-none focus:border-[#CA4C12]"
+                                            className="w-full h-10 pl-10 pr-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded focus:outline-none focus:border-[#CA4C12]"
                                         />
                                     </div>
                                 </div>
 
-                                {/* Subtotal Highlight */}
-                                <div className="p-4 rounded-md bg-[#E1DAD0]/35 border border-[#E1DAD0] flex items-center justify-between">
+                                <div className="p-4 rounded bg-[#E1DAD0]/35 border border-[#E1DAD0] flex items-center justify-between">
                                     <div>
                                         <div className="text-xs font-bold text-[#3A4950]">Estimasi Subtotal</div>
                                         <div className="text-[11px] text-[#3A4950]/70 tabular-nums">
@@ -220,13 +217,12 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                     </div>
                                 </div>
 
-                                {/* CTAs */}
                                 <div className="space-y-2.5 pt-1">
                                     <button
                                         type="button"
                                         disabled={!item.is_available}
                                         onClick={handleAddToCart}
-                                        className={`w-full h-11 rounded-md text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                                        className={`w-full h-11 rounded text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                                             !item.is_available
                                                 ? 'bg-[#E1DAD0] text-[#3A4950]/50 cursor-not-allowed'
                                                 : added
@@ -248,7 +244,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                         type="button"
                                         disabled={!item.is_available}
                                         onClick={handleDirectCheckout}
-                                        className="w-full h-11 rounded-md bg-[#16A34A] hover:bg-[#15803D] disabled:opacity-50 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                                        className="w-full h-11 rounded bg-[#16A34A] hover:bg-[#15803D] disabled:opacity-50 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                                     >
                                         <MessageCircle className="w-4 h-4" />
                                         <span>Sewa Langsung via WhatsApp</span>
@@ -267,10 +263,101 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                     </div>
                 </div>
 
+                {/* BSM Rental Style Tabs: Product detail | Kelengkapan */}
+                <section className="space-y-6">
+                    <div className="border-b border-[#E1DAD0] flex items-center gap-6">
+                        <button
+                            type="button"
+                            onClick={() => setActiveTab('detail')}
+                            className={`pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+                                activeTab === 'detail'
+                                    ? 'border-[#3A4950] text-[#3A4950]'
+                                    : 'border-transparent text-[#3A4950]/60 hover:text-[#3A4950]'
+                            }`}
+                        >
+                            Product detail
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setActiveTab('kelengkapan')}
+                            className={`pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+                                activeTab === 'kelengkapan'
+                                    ? 'border-[#3A4950] text-[#3A4950]'
+                                    : 'border-transparent text-[#3A4950]/60 hover:text-[#3A4950]'
+                            }`}
+                        >
+                            Kelengkapan (1)
+                        </button>
+                    </div>
+
+                    {activeTab === 'detail' ? (
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                            {/* Left: DESCRIPTION */}
+                            <div className="lg:col-span-7 space-y-3">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[#3A4950]">
+                                    DESCRIPTION
+                                </h2>
+                                <p className="text-sm text-[#3A4950]/85 leading-relaxed">
+                                    {item.description ||
+                                        `${item.name} tersedia untuk kebutuhan produksi foto dan video di Studio Alorent.`}
+                                </p>
+                                {featureBullets.length > 0 && (
+                                    <ul className="space-y-1.5 text-sm text-[#3A4950]/85 pt-1">
+                                        {featureBullets.map((line, i) => (
+                                            <li key={i} className="leading-relaxed">
+                                                - {line}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+
+                            {/* Right: SPECIFICATIONS Table */}
+                            <div className="lg:col-span-5 space-y-3">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[#3A4950]">
+                                    SPECIFICATIONS
+                                </h2>
+                                <div className="bg-white border border-[#E1DAD0] rounded-lg overflow-hidden divide-y divide-[#E1DAD0]">
+                                    {baseSpecRows.map((row, idx) => (
+                                        <div key={idx} className="grid grid-cols-12 px-4 py-3 text-xs sm:text-sm gap-3">
+                                            <div className="col-span-5 text-[#3A4950]/65 font-medium">{row.label}</div>
+                                            <div className="col-span-7 text-[#3A4950] font-semibold tabular-nums">
+                                                {row.value}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="bg-white border border-[#E1DAD0] rounded-lg p-6 max-w-2xl space-y-3">
+                            <h2 className="text-xs font-bold uppercase tracking-wider text-[#3A4950]">
+                                KELENGKAPAN PAKET SEWA
+                            </h2>
+                            <ul className="space-y-2 text-sm text-[#3A4950]/85">
+                                <li>- 1x {item.name} ({item.unit})</li>
+                                <li>- Baterai / Kabel daya standar bawaan unit</li>
+                                <li>- Tas / hardcase pelindung untuk pengiriman &amp; pickup aman</li>
+                                <li>- QC kebersihan sensor &amp; fungsi sebelum serah terima di studio</li>
+                            </ul>
+                        </div>
+                    )}
+                </section>
+
                 {/* Related Items */}
                 {relatedItems.length > 0 && (
                     <section className="pt-8 border-t border-[#E1DAD0]">
-                        <h2 className="text-lg font-bold tracking-tight mb-4">Unit Lain dalam Kategori Ini</h2>
+                        <div className="flex items-center justify-between mb-4">
+                            <h2 className="text-lg font-bold tracking-tight text-[#3A4950]">
+                                Produk Terkait di Kategori {item.category?.name}
+                            </h2>
+                            <Link
+                                href={item.category ? `/catalog?category=${item.category.slug}` : '/catalog'}
+                                className="text-xs font-semibold text-[#CA4C12] hover:underline"
+                            >
+                                Lihat Semua →
+                            </Link>
+                        </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                             {relatedItems.map((rel) => (
                                 <EquipmentCard key={rel.id} item={rel} />
