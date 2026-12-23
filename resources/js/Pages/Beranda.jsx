@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, Calendar, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import PortalLayout from '../Components/PortalLayout';
+import StockBadge from '../Components/StockBadge';
 import { formatRupiah } from '../lib/format';
 
 export default function Beranda({ categories = [], featuredItems = [] }) {
@@ -35,7 +36,7 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
 
             {/* BSM-style Rounded Video / Animated Studio Showcase */}
             <section className="max-w-[1280px] mx-auto px-6 pt-5">
-                <div className="relative w-full h-[320px] sm:h-[380px] rounded-xl bg-[#0F1115] overflow-hidden border border-brand-pastel">
+                <div className="relative w-full h-[320px] sm:h-[380px] rounded-[8px] bg-[#0F1115] overflow-hidden border border-brand-pastel">
                     {/* Optional MP4 Hero Video (drop public/videos/alorent-hero.mp4 to activate automatically) */}
                     <video
                         ref={videoRef}
@@ -100,10 +101,11 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
                     <div className="relative z-20 h-full flex flex-col justify-between p-6 sm:p-8 max-w-xl">
                         <div className="pt-2 space-y-2.5">
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#059669]/20 text-[#34D399] text-[11px] font-semibold">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
-                                    Ready {activeSlide?.stock_qty || 1} {activeSlide?.unit || 'unit'}
-                                </span>
+                                <StockBadge
+                                    available={activeSlide?.is_available ?? true}
+                                    variant="dark"
+                                    label={`Ready ${activeSlide?.stock_qty || 1} ${activeSlide?.unit || 'unit'}`}
+                                />
                             </div>
 
                             {activeSlide && (
@@ -193,7 +195,7 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
                         <Link
                             key={item.id}
                             href={`/items/${item.slug}`}
-                            className="group rounded-2xl bg-white border border-brand-pastel hover:border-brand-black/50 overflow-hidden flex flex-col transition-colors"
+                            className="group rounded-[8px] bg-white border border-brand-pastel hover:border-brand-black/50 overflow-hidden flex flex-col transition-colors"
                         >
                             <div className="aspect-[4/3] w-full bg-white p-5 flex items-center justify-center border-b border-brand-pastel">
                                 {item.image_path ? (
@@ -238,7 +240,7 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
                         <Link
                             key={cat.id}
                             href={`/catalog?category=${cat.slug}`}
-                            className="bg-white border border-brand-pastel hover:border-brand-orange rounded-xl px-4 py-3 flex items-center justify-between transition-colors"
+                            className="bg-white border border-brand-pastel hover:border-brand-orange rounded-[8px] px-4 py-3 flex items-center justify-between transition-colors"
                         >
                             <span className="text-[13px] font-semibold text-brand-black truncate">{cat.name}</span>
                             <span className="text-xs font-semibold tabular-nums text-brand-black/55 ml-2">

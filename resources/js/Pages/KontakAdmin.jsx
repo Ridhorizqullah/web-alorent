@@ -2,7 +2,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowRight, MessageCircle, ExternalLink } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import PortalLayout from '../Components/PortalLayout';
-import { normalizeWaPhone } from '../lib/format';
+import { buildContactWaMessage, buildWhatsAppUrl } from '../lib/format';
 
 const INQUIRY_PURPOSES = [
     'Cek Stok',
@@ -19,12 +19,11 @@ const BOOKING_STEPS = [
 
 export default function KontakAdmin() {
     const { props } = usePage();
-    const waNumber = normalizeWaPhone(props?.site?.whatsappNumber || '628139498943');
-    const waDisplay = `+${waNumber}`;
-    const waBaseUrl = `https://wa.me/${waNumber}`;
-    const waDirectUrl = `${waBaseUrl}?text=${encodeURIComponent(
+    const waNumber = props?.site?.whatsappNumber || '628139498943';
+    const waDirectUrl = buildWhatsAppUrl(
+        waNumber,
         'Halo Admin Alorent, saya ingin konsultasi mengenai penyewaan alat.'
-    )}`;
+    );
 
     const [senderName, setSenderName] = useState('');
     const [purpose, setPurpose] = useState(INQUIRY_PURPOSES[0]);
@@ -32,22 +31,12 @@ export default function KontakAdmin() {
     const [notes, setNotes] = useState('');
     const [formError, setFormError] = useState('');
 
-    const waPreviewMessage = useMemo(() => {
-        const lines = [
-            'Halo Admin Alorent,',
-            `Keperluan: ${purpose}`,
-            `Nama / PH: ${senderName.trim() || '-'}`,
-            `Tanggal & Durasi: ${schedule.trim() || '-'}`,
-        ];
+    const waPreviewMessage = useMemo(
+        () => buildContactWaMessage({ purpose, senderName, schedule, notes }),
+        [purpose, senderName, schedule, notes]
+    );
 
-        if (notes.trim()) {
-            lines.push(`Catatan: ${notes.trim()}`);
-        }
-
-        return lines.join('\n');
-    }, [purpose, senderName, schedule, notes]);
-
-    const waBuilderUrl = `${waBaseUrl}?text=${encodeURIComponent(waPreviewMessage)}`;
+    const waBuilderUrl = buildWhatsAppUrl(waNumber, waPreviewMessage);
 
     const handleSubmitInquiry = (e) => {
         e.preventDefault();
@@ -126,7 +115,7 @@ export default function KontakAdmin() {
 
                                 <Link
                                     href="/syarat-sewa"
-                                    className="inline-flex items-center justify-center gap-1 h-9 px-3 rounded-[6px] bg-white hover:bg-[#F9FAFB] border border-[#E5E7EB] text-[#1F2937] text-[12px] font-semibold transition-colors"
+                                    className="inline-flex items-center justify-center gap-1 h-9 px-3 rounded-[6px] bg-white hover:bg-[#F8F9FA] border border-[#E5E7EB] text-[#1F2937] text-[12px] font-semibold transition-colors"
                                 >
                                     <span>Syarat Sewa</span>
                                     <ArrowRight className="w-3.5 h-3.5 text-[#4B5563]" />
@@ -136,7 +125,7 @@ export default function KontakAdmin() {
 
                         {/* Structured Key-Value Operational Matrix */}
                         <div className="bg-white border border-[#E5E7EB] rounded-[8px] overflow-hidden">
-                            <div className="px-4 py-2.5 bg-[#F9FAFB] border-b border-[#E5E7EB] flex items-center justify-between">
+                            <div className="px-4 py-2.5 bg-[#F8F9FA] border-b border-[#E5E7EB] flex items-center justify-between">
                                 <h2 className="text-[12px] font-bold uppercase tracking-wider text-[#111827]">
                                     Matriks Layanan &amp; Operasional
                                 </h2>
@@ -155,7 +144,7 @@ export default function KontakAdmin() {
                                             {BOOKING_STEPS.map((item) => (
                                                 <span
                                                     key={item.step}
-                                                    className="inline-flex items-center gap-1.5 text-[12px] text-[#111827] bg-[#F9FAFB] border border-[#E5E7EB] px-2.5 py-1 rounded-[6px]"
+                                                    className="inline-flex items-center gap-1.5 text-[12px] text-[#111827] bg-[#F8F9FA] border border-[#E5E7EB] px-2.5 py-1 rounded-[6px]"
                                                 >
                                                     <span className="text-[11px] font-bold text-[#C23B00] tabular-nums">
                                                         {item.step}
@@ -267,7 +256,7 @@ export default function KontakAdmin() {
                                                 key={item}
                                                 type="button"
                                                 onClick={() => setPurpose(item)}
-                                                className={`h-8 px-2.5 rounded-[6px] text-[12px] font-semibold transition-colors cursor-pointer ${
+                                                className={`h-8 px-2.5 rounded-[6px] text-[12px] font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D00] ${
                                                     purpose === item
                                                         ? 'bg-brand-orange text-white'
                                                         : 'bg-white border border-[#E5E7EB] text-[#374151] hover:border-brand-orange'
@@ -347,7 +336,7 @@ export default function KontakAdmin() {
                                 <div className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                                     Pratinjau Pesan WhatsApp
                                 </div>
-                                <div className="border-l-2 border-[#16A34A] bg-[#F9FAFB] px-3 py-2 rounded-r-[6px] text-[12px] leading-relaxed text-[#1F2937] whitespace-pre-line tabular-nums">
+                                <div className="border-l-2 border-[#16A34A] bg-[#F8F9FA] px-3 py-2 rounded-r-[6px] text-[12px] leading-relaxed text-[#1F2937] whitespace-pre-line tabular-nums">
                                     {waPreviewMessage}
                                 </div>
                             </div>

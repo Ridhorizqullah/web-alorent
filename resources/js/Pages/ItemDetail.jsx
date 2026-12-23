@@ -3,8 +3,9 @@ import { Calendar, Camera, Check, ChevronRight, MessageCircle, Minus, Plus, Shie
 import { useState } from 'react';
 import EquipmentCard from '../Components/EquipmentCard';
 import PortalLayout from '../Components/PortalLayout';
+import StockBadge from '../Components/StockBadge';
 import { useCart } from '../context/CartContext';
-import { formatRupiah } from '../lib/format';
+import { calculateRentalSubtotal, formatRupiah } from '../lib/format';
 
 export default function ItemDetail({ item, relatedItems = [] }) {
     const { addItem } = useCart();
@@ -15,7 +16,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
     const [activeTab, setActiveTab] = useState('detail');
 
     const maxStock = Math.max(1, Number(item.stock_qty) || 1);
-    const subtotal = item.daily_price * qty * days;
+    const subtotal = calculateRentalSubtotal(item.daily_price, qty, days);
 
     const rawSpecLines = (item.specifications || '')
         .split('\n')
@@ -105,20 +106,11 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                 <span className="px-2.5 py-1 rounded text-xs font-semibold bg-brand-pastel/50 text-brand-black">
                                     {item.category?.name}
                                 </span>
-                                <span
-                                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold ${
-                                        item.is_available
-                                            ? 'bg-[#ECFDF5] text-[#059669]'
-                                            : 'bg-[#FEF2F2] text-[#DC2626]'
-                                    }`}
-                                >
-                                    <span
-                                        className={`w-1.5 h-1.5 rounded-full ${
-                                            item.is_available ? 'bg-[#059669]' : 'bg-[#DC2626]'
-                                        }`}
-                                    />
-                                    {item.is_available ? `Tersedia • ${item.stock_qty} ${item.unit}` : 'Sedang Disewa'}
-                                </span>
+                                <StockBadge
+                                    available={item.is_available}
+                                    label={item.is_available ? `Tersedia • ${item.stock_qty} ${item.unit}` : 'Sedang Disewa'}
+                                    className="px-2.5 py-1 text-xs"
+                                />
                             </div>
 
                             <div>

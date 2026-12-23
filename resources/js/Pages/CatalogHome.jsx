@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import EquipmentCard from '../Components/EquipmentCard';
 import PortalLayout from '../Components/PortalLayout';
+import StockBadge from '../Components/StockBadge';
 import { formatRupiah } from '../lib/format';
 
 export default function CatalogHome({ categories = [], items = [], filters = {} }) {
@@ -84,10 +85,11 @@ export default function CatalogHome({ categories = [], items = [], filters = {} 
 
                         <div className="relative z-20 h-full flex flex-col justify-end p-6 sm:pl-14 max-w-xl gap-2.5">
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#059669]/20 text-[#34D399] text-[11px] font-semibold tabular-nums">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
-                                    Ready {activeSlide.stock_qty} {activeSlide.unit}
-                                </span>
+                                <StockBadge
+                                    available={activeSlide.is_available}
+                                    variant="dark"
+                                    label={`Ready ${activeSlide.stock_qty} ${activeSlide.unit}`}
+                                />
                             </div>
 
                             <Link href={`/items/${activeSlide.slug}`}>
@@ -191,7 +193,7 @@ export default function CatalogHome({ categories = [], items = [], filters = {} 
                         </div>
 
                         {items.length === 0 ? (
-                            <div className="bg-white border border-brand-pastel rounded-2xl p-12 text-center">
+                            <div className="bg-white border border-brand-pastel rounded-[8px] p-12 text-center">
                                 <p className="text-sm font-semibold text-brand-black">Alat tidak ditemukan.</p>
                                 <p className="text-xs text-brand-black/65 mt-1">
                                     Coba kata kunci lain atau pilih kategori lainnya.

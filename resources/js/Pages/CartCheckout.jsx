@@ -3,7 +3,7 @@ import { Camera, CheckCircle2, Copy, ExternalLink, MessageCircle, Minus, Plus, T
 import { useState } from 'react';
 import PortalLayout from '../Components/PortalLayout';
 import { useCart } from '../context/CartContext';
-import { addDaysToIso, buildPreviewWaMessage, diffDaysIso, formatRupiah } from '../lib/format';
+import { addDaysToIso, buildPreviewWaMessage, calculateRentalSubtotal, diffDaysIso, formatRupiah } from '../lib/format';
 
 export default function CartCheckout() {
     const {
@@ -273,7 +273,7 @@ export default function CartCheckout() {
 
                                                 <div className="text-right min-w-[92px]">
                                                     <div className="text-sm font-bold text-brand-black tabular-nums">
-                                                        {formatRupiah(it.daily_price * it.quantity * durationDays)}
+                                                        {formatRupiah(calculateRentalSubtotal(it.daily_price, it.quantity, durationDays))}
                                                     </div>
                                                 </div>
 
@@ -396,7 +396,7 @@ export default function CartCheckout() {
                                                 {it.name} (x{it.quantity} • {durationDays} hr)
                                             </span>
                                             <span className="font-semibold tabular-nums shrink-0">
-                                                {formatRupiah(it.daily_price * it.quantity * durationDays)}
+                                                {formatRupiah(calculateRentalSubtotal(it.daily_price, it.quantity, durationDays))}
                                             </span>
                                         </div>
                                     ))}

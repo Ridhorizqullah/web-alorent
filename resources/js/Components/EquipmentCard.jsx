@@ -3,6 +3,7 @@ import { Camera, Check, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { formatRupiah } from '../lib/format';
+import StockBadge from './StockBadge';
 
 export default function EquipmentCard({ item }) {
     const { addItem } = useCart();
@@ -16,26 +17,16 @@ export default function EquipmentCard({ item }) {
     };
 
     return (
-        <div className="bg-white border border-brand-pastel rounded-2xl p-3.5 flex flex-col justify-between transition-colors hover:border-brand-black/45">
+        <div className="bg-white border border-brand-pastel rounded-[8px] p-3.5 flex flex-col justify-between transition-colors hover:border-brand-black/45">
             <div>
                 <Link
                     href={`/items/${item.slug}`}
-                    className="relative block aspect-[4/3] bg-white border border-brand-pastel/70 rounded-xl overflow-hidden mb-3"
+                    className="relative block aspect-[4/3] bg-white border border-brand-pastel rounded-[6px] overflow-hidden mb-3"
                 >
-                    <span
-                        className={`absolute top-2 left-2 z-10 inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold ${
-                            item.is_available
-                                ? 'bg-[#ECFDF5] text-[#059669]'
-                                : 'bg-[#FEF2F2] text-[#DC2626]'
-                        }`}
-                    >
-                        <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                                item.is_available ? 'bg-[#059669]' : 'bg-[#DC2626]'
-                            }`}
-                        />
-                        {item.is_available ? 'Tersedia' : 'Disewa'}
-                    </span>
+                    <StockBadge
+                        available={item.is_available}
+                        className="absolute top-2 left-2 z-10"
+                    />
 
                     {item.image_path ? (
                         <img

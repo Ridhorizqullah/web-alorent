@@ -1,14 +1,29 @@
+export const DEFAULT_WA_NUMBER = '628139498943';
+
 export function formatRupiah(amount) {
     const num = Number(amount) || 0;
     return 'Rp ' + num.toLocaleString('id-ID');
 }
 
+export function calculateRentalSubtotal(dailyPrice, quantity = 1, durationDays = 1) {
+    const price = Math.max(0, Number(dailyPrice) || 0);
+    const qty = Math.max(1, Number(quantity) || 1);
+    const days = Math.max(1, Number(durationDays) || 1);
+    return price * qty * days;
+}
+
 export function normalizeWaPhone(phone) {
     const digits = String(phone || '').replace(/\D+/g, '');
-    if (!digits) return '628139498943';
+    if (!digits) return DEFAULT_WA_NUMBER;
     if (digits.startsWith('0')) return '62' + digits.slice(1);
     if (!digits.startsWith('62')) return '62' + digits;
     return digits;
+}
+
+export function buildWhatsAppUrl(phone, message = '') {
+    const normalized = normalizeWaPhone(phone);
+    const base = `https://wa.me/${normalized}`;
+    return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
 export function addDaysToIso(isoDate, days) {
@@ -37,6 +52,21 @@ export function formatShortDateId(isoDate) {
     return `${String(d).padStart(2, '0')} ${months[m - 1]} ${y}`;
 }
 
+export function buildContactWaMessage({ purpose, senderName, schedule, notes }) {
+    const lines = [
+        'Halo Admin Alorent,',
+        `Keperluan: ${purpose || '-'}`,
+        `Nama / PH: ${senderName?.trim() || '-'}`,
+        `Tanggal & Durasi: ${schedule?.trim() || '-'}`,
+    ];
+
+    if (notes && notes.trim()) {
+        lines.push(`Catatan: ${notes.trim()}`);
+    }
+
+    return lines.join('\n');
+}
+
 export function buildPreviewWaMessage({
     customerName,
     customerPhone,
@@ -60,7 +90,7 @@ export function buildPreviewWaMessage({
         ...items.map(
             (it) =>
                 `- ${it.name} x${it.quantity} (${formatRupiah(it.daily_price)}/hari) = ${formatRupiah(
-                    it.daily_price * it.quantity * durationDays
+                    calculateRentalSubtotal(it.daily_price, it.quantity, durationDays)
                 )}`
         ),
         '',

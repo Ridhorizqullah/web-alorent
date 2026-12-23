@@ -195,4 +195,62 @@ class AlorentCatalogTest extends TestCase
         $this->post('/login', ['email' => 'admin@example.com', 'password' => 'wrong'])
             ->assertStatus(429);
     }
+
+    public function test_portal_auth_routes_and_authenticated_guard(): void
+    {
+        $this->get('/portal/login')->assertStatus(200);
+        $this->get('/portal/register')->assertStatus(200);
+        $this->get('/portal/forgot-password')->assertStatus(200);
+
+        $customer = User::factory()->create(['role' => 'customer']);
+
+        $this->actingAs($customer)->get('/portal/login')->assertRedirect();
+        $this->actingAs($customer)->get('/portal/register')->assertRedirect();
+        $this->actingAs($customer)->get('/admin')->assertStatus(403);
+    }
+
+    public function test_multi_item_calculator_math_and_whatsapp_payload_formatting(): void
+    {
+        Setting::setValue('whatsapp_number', '+62 813-9498-943');
+        $cat = Category::create(['name' => 'Kamera', 'slug' => 'kamera', 'sort_order' => 1]);
+        $cam = Item::create([
+            'category_id' => $cat->id,
+            'name' => 'Sony A6700',
+            'slug' => 'sony-a6700',
+            'unit' => 'Pcs',
+            'daily_price' => 250000,
+            'stock_qty' => 3,
+            'is_available' => true,
+        ]);
+        $lens = Item::create([
+            'category_id' => $cat->id,
+            'name' => 'Sigma 18-50mm',
+            'slug' => 'sigma-18-50mm',
+            'unit' => 'Pcs',
+            'daily_price' => 100000,
+            'stock_qty' => 2,
+            'is_available' => true,
+        ]);
+
+        $response = $this->postJson('/inquiries', [
+            'customer_name' => 'Andi Wijaya',
+            'customer_phone' => '081234567890',
+            'duration_days' => 3,
+            'notes' => 'Pickup jam 10',
+            'items' => [
+                ['item_id' => $cam->id, 'quantity' => 2],
+                ['item_id' => $lens->id, 'quantity' => 1],
+            ],
+        ]);
+
+        $response->assertStatus(201)
+            ->assertJsonPath('data.estimated_total', 1800000);
+
+        $waUrl = $response->json('data.whatsapp_url');
+        $this->assertStringStartsWith('https://wa.me/628139498943?text=', $waUrl);
+        $this->assertStringNotContainsString(' ', $waUrl);
+        $this->assertStringContainsString('Sony%20A6700', $waUrl);
+        $this->assertStringContainsString('Sigma%2018-50mm', $waUrl);
+        $this->assertStringContainsString('1.800.000', $waUrl);
+    }
 }

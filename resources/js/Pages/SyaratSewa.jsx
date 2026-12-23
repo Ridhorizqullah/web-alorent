@@ -86,14 +86,14 @@ export default function SyaratSewa() {
                     aria-label="Daftar Syarat dan Ketentuan Sewa"
                 >
                     {/* Card Top Filter Bar */}
-                    <div className="px-4 sm:px-5 py-3 bg-[#F9FAFB] border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
+                    <div className="px-4 sm:px-5 py-3 bg-[#F8F9FA] border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter bagian syarat sewa">
                             <button
                                 type="button"
                                 role="tab"
                                 aria-selected={activeFilter === 'all'}
                                 onClick={() => handleSelectFilter('all')}
-                                className={`h-8 px-3 rounded-[6px] text-[12px] font-semibold transition-all duration-150 cursor-pointer ${
+                                className={`h-8 px-3 rounded-[6px] text-[12px] font-semibold transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D00] ${
                                     activeFilter === 'all'
                                         ? 'bg-brand-orange text-white'
                                         : 'bg-white border border-[#E5E7EB] text-[#374151] hover:border-brand-orange'
@@ -108,7 +108,7 @@ export default function SyaratSewa() {
                                     role="tab"
                                     aria-selected={activeFilter === sec.id}
                                     onClick={() => handleSelectFilter(sec.id)}
-                                    className={`h-8 px-3 rounded-[6px] text-[12px] font-semibold tabular-nums transition-all duration-150 cursor-pointer ${
+                                    className={`h-8 px-3 rounded-[6px] text-[12px] font-semibold tabular-nums transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D00] ${
                                         activeFilter === sec.id
                                             ? 'bg-brand-orange text-white'
                                             : 'bg-white border border-[#E5E7EB] text-[#374151] hover:border-brand-orange'
@@ -135,14 +135,14 @@ export default function SyaratSewa() {
                                         type="button"
                                         onClick={() => toggleSection(section.id)}
                                         aria-expanded={isOpen}
-                                        className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4 text-left hover:bg-[#F9FAFB] transition-colors duration-150 cursor-pointer"
+                                        className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4 text-left hover:bg-[#F8F9FA] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF4D00]"
                                     >
                                         <div className="flex items-start sm:items-center gap-3.5 min-w-0">
                                             <span
                                                 className={`w-7 h-7 rounded-[6px] text-[12px] font-bold tabular-nums flex items-center justify-center shrink-0 transition-colors duration-150 ${
                                                     isOpen
                                                         ? 'bg-brand-orange text-white'
-                                                        : 'bg-[#F3F4F6] text-[#374151] border border-[#E5E7EB]'
+                                                        : 'bg-[#F8F9FA] text-[#374151] border border-[#E5E7EB]'
                                                 }`}
                                             >
                                                 {section.code}
@@ -188,7 +188,7 @@ export default function SyaratSewa() {
                     </div>
 
                     {/* Card Bottom CTA Strip (inside the 1 card) */}
-                    <div className="px-4 sm:px-5 py-3.5 bg-[#F9FAFB] border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="px-4 sm:px-5 py-3.5 bg-[#F8F9FA] border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h3 className="text-[13px] font-bold text-[#111827]">Siap memilih perlengkapan?</h3>
                             <p className="text-[12px] text-[#4B5563]">
@@ -197,7 +197,7 @@ export default function SyaratSewa() {
                         </div>
                         <Link
                             href="/catalog"
-                            className="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-[6px] bg-brand-orange hover:bg-brand-orange-hover text-white text-[13px] font-semibold transition-colors duration-150 shrink-0"
+                            className="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-[6px] bg-brand-orange hover:bg-brand-orange-hover text-white text-[13px] font-semibold transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D00]"
                         >
                             <span>Lihat Katalog Alat</span>
                             <ArrowRight className="w-4 h-4" />
