@@ -40,9 +40,9 @@ export default function PortalLayout({ children, initialSearch = '' }) {
     ];
 
     return (
-        <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-[#3A4950]">
+        <div className="min-h-screen flex flex-col bg-brand-white text-brand-black">
             {/* Top Announcement Bar (30px, solid #CA4C12) */}
-            <div className="h-[30px] w-full bg-[#CA4C12] text-[#FAFAF9]">
+            <div className="h-[30px] w-full bg-brand-orange text-brand-white">
                 <div className="max-w-[1280px] mx-auto h-full px-6 flex items-center justify-between text-[12px] font-medium">
                     <span>Cek unit &amp; QC sensor sebelum pickup · Studio Alorent</span>
                     <span className="hidden sm:inline">Sewa 3 hari, bayar 2 hari — Hubungi WA Admin</span>
@@ -72,20 +72,20 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                                     fill="#CA4C12"
                                 />
                             </svg>
-                            <span className="text-[19px] font-extrabold tracking-tight text-[#3A4950] leading-none">
-                                ALORENT<span className="text-[#CA4C12]">.</span>
+                            <span className="text-[19px] font-extrabold tracking-tight text-brand-black leading-none">
+                                ALORENT<span className="text-brand-orange">.</span>
                             </span>
                         </Link>
 
                         <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-xl">
                             <div className="relative flex items-center w-full">
-                                <Search className="w-4 h-4 text-[#3A4950]/50 absolute left-3.5 pointer-events-none" />
+                                <Search className="w-4 h-4 text-brand-black/50 absolute left-3.5 pointer-events-none" />
                                 <input
                                     type="search"
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
                                     placeholder="Cari kamera, lensa, atau merek..."
-                                    className="w-full h-9 rounded bg-[#FAFAF9] border border-[#E1DAD0] pl-10 pr-4 text-[13px] text-[#3A4950] placeholder:text-[#3A4950]/50 focus:outline-none focus:border-[#CA4C12]"
+                                    className="w-full h-9 rounded bg-brand-white border border-brand-pastel pl-10 pr-4 text-[13px] text-brand-black placeholder:text-brand-black/50 focus:outline-none focus:border-brand-orange"
                                 />
                             </div>
                         </form>
@@ -94,11 +94,11 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                             <Link
                                 href="/checkout"
                                 aria-label="Lihat Keranjang Sewa"
-                                className="relative h-9 px-3 rounded bg-white hover:bg-[#FAFAF9] border border-[#E1DAD0] text-[#3A4950] flex items-center gap-2 transition-colors"
+                                className="relative h-9 px-3 rounded bg-white hover:bg-brand-white border border-brand-pastel text-brand-black flex items-center gap-2 transition-colors"
                             >
                                 <ShoppingBag className="w-[17px] h-[17px]" />
                                 <span className="hidden sm:inline text-[12px] font-semibold">Keranjang</span>
-                                <span className="min-w-4 h-4 rounded-full bg-[#CA4C12] text-white text-[10px] font-bold tabular-nums flex items-center justify-center px-1">
+                                <span className="min-w-4 h-4 rounded-full bg-brand-orange text-white text-[10px] font-bold tabular-nums flex items-center justify-center px-1">
                                     {totalUnits}
                                 </span>
                             </Link>
@@ -116,7 +116,7 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                                 onClick={() => setIsDark((prev) => !prev)}
                                 aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
                                 title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-                                className="h-9 px-2.5 rounded-full bg-white hover:bg-[#FAFAF9] border border-[#E1DAD0] text-[#3A4950] flex items-center gap-1.5 transition-colors cursor-pointer"
+                                className="h-9 px-2.5 rounded-full bg-white hover:bg-brand-white border border-brand-pastel text-brand-black flex items-center gap-1.5 transition-colors cursor-pointer"
                             >
                                 {isDark ? <Sun className="w-4 h-4 text-[#F59E0B]" /> : <Moon className="w-4 h-4" />}
                                 <span className="hidden lg:inline text-[11px] font-semibold">
@@ -127,7 +127,7 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                                 <div className="hidden sm:flex items-center gap-1.5">
                                     <Link
                                         href={props.auth.user.role === 'admin' ? '/admin' : '/catalog'}
-                                        className="h-9 px-3 rounded bg-white hover:bg-[#FAFAF9] border border-[#E1DAD0] text-[#3A4950] flex items-center gap-1.5 text-[12px] font-semibold transition-colors"
+                                        className="h-9 px-3 rounded bg-white hover:bg-brand-white border border-brand-pastel text-brand-black flex items-center gap-1.5 text-[12px] font-semibold transition-colors"
                                     >
                                         <User className="w-3.5 h-3.5" />
                                         <span className="max-w-[110px] truncate">{props.auth.user.name}</span>
@@ -137,7 +137,7 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                                         onClick={() => router.post('/portal/logout')}
                                         title="Keluar"
                                         aria-label="Keluar"
-                                        className="w-9 h-9 rounded bg-white hover:bg-[#FAFAF9] border border-[#E1DAD0] text-[#3A4950] flex items-center justify-center transition-colors cursor-pointer"
+                                        className="w-9 h-9 rounded bg-white hover:bg-brand-white border border-brand-pastel text-brand-black flex items-center justify-center transition-colors cursor-pointer"
                                     >
                                         <LogOut className="w-3.5 h-3.5" />
                                     </button>
@@ -145,7 +145,7 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                             ) : (
                                 <Link
                                     href="/portal/login"
-                                    className="h-9 px-3 rounded bg-[#CA4C12] hover:bg-[#B03F0D] text-[#FAFAF9] text-[12px] font-semibold flex items-center gap-1.5 transition-colors"
+                                    className="h-9 px-3 rounded bg-brand-orange hover:bg-brand-orange-hover text-brand-white text-[12px] font-semibold flex items-center gap-1.5 transition-colors"
                                 >
                                     <User className="w-3.5 h-3.5" />
                                     <span>Masuk</span>
@@ -154,7 +154,7 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                             <button
                                 type="button"
                                 onClick={() => setMobileOpen(!mobileOpen)}
-                                className="md:hidden w-9 h-9 rounded border border-[#E1DAD0] bg-white text-[#3A4950] flex items-center justify-center"
+                                className="md:hidden w-9 h-9 rounded border border-brand-pastel bg-white text-brand-black flex items-center justify-center"
                                 aria-label="Toggle menu"
                             >
                                 {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -164,7 +164,7 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                 </div>
 
                 {/* Row 2 (40px): Category Navigation */}
-                <div className="h-10 bg-white border-b border-[#E1DAD0]">
+                <div className="h-10 bg-white border-b border-brand-pastel">
                     <nav className="max-w-[1280px] mx-auto h-full px-6 flex items-center gap-7 overflow-x-auto">
                         {navLinks.map((item) => (
                             <Link
@@ -172,8 +172,8 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                                 href={item.href}
                                 className={`text-[13px] h-full inline-flex items-center whitespace-nowrap transition-colors border-b-2 ${
                                     item.match
-                                        ? 'font-semibold text-[#3A4950] border-[#CA4C12]'
-                                        : 'text-[#3A4950]/70 border-transparent hover:text-[#3A4950]'
+                                        ? 'font-semibold text-brand-black border-brand-orange'
+                                        : 'text-brand-black/70 border-transparent hover:text-brand-black'
                                 }`}
                             >
                                 {item.label}
@@ -183,15 +183,15 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                 </div>
 
                 {mobileOpen && (
-                    <div className="md:hidden border-b border-[#E1DAD0] bg-white px-6 py-3">
+                    <div className="md:hidden border-b border-brand-pastel bg-white px-6 py-3">
                         <form onSubmit={handleSearch} className="relative">
-                            <Search className="w-4 h-4 text-[#3A4950]/50 absolute left-3 top-1/2 -translate-y-1/2" />
+                            <Search className="w-4 h-4 text-brand-black/50 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="search"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Cari kamera, lensa, atau merek..."
-                                className="w-full h-9 pl-9 pr-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded"
+                                className="w-full h-9 pl-9 pr-3 text-sm bg-brand-white border border-brand-pastel rounded"
                             />
                         </form>
                     </div>
@@ -201,7 +201,7 @@ export default function PortalLayout({ children, initialSearch = '' }) {
             <main key={url.split('?')[0]} className="flex-1 alorent-page-enter">{children}</main>
 
             {/* Footer */}
-            <footer className="bg-[#3A4950] text-[#FAFAF9] border-t border-[#E1DAD0] mt-14">
+            <footer className="bg-brand-black text-brand-white border-t border-brand-pastel mt-14">
                 <div className="max-w-[1280px] mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
                     <div className="md:col-span-2 space-y-3">
                         <img
@@ -209,14 +209,14 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                             alt="Alorent Camera Rental"
                             className="h-9 w-auto object-contain"
                         />
-                        <p className="text-sm text-[#E1DAD0]/85 max-w-md leading-relaxed">
+                        <p className="text-sm text-brand-pastel/85 max-w-md leading-relaxed">
                             Portal sewa peralatan kamera, lensa, lighting, dan rig produksi profesional. Pilih alat, atur
                             durasi hari, dan kirim rincian pesanan langsung ke WhatsApp Admin.
                         </p>
                     </div>
                     <div className="space-y-2.5">
-                        <h4 className="text-xs font-semibold uppercase tracking-wider text-[#E1DAD0]">Navigasi</h4>
-                        <ul className="space-y-2 text-sm text-[#FAFAF9]/85">
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-pastel">Navigasi</h4>
+                        <ul className="space-y-2 text-sm text-brand-white/85">
                             <li><Link href="/catalog" className="hover:text-white">Katalog Alat</Link></li>
                             <li><Link href="/checkout" className="hover:text-white">Keranjang &amp; Checkout</Link></li>
                             <li><Link href="/syarat-sewa" className="hover:text-white">Syarat &amp; Ketentuan</Link></li>
@@ -224,17 +224,17 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                         </ul>
                     </div>
                     <div className="space-y-2.5">
-                        <h4 className="text-xs font-semibold uppercase tracking-wider text-[#E1DAD0]">Kontak Cepat</h4>
-                        <p className="text-sm text-[#FAFAF9]/85">
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-pastel">Kontak Cepat</h4>
+                        <p className="text-sm text-brand-white/85">
                             <a href={waDirectUrl} target="_blank" rel="noreferrer" className="hover:text-white hover:underline">
                                 WhatsApp: {props?.site?.businessName || 'Alorent Camera & Equipment Rental'}
                             </a>
                         </p>
-                        <p className="text-sm text-[#FAFAF9]/85">Instagram: @alorentcamera</p>
-                        <p className="text-sm text-[#FAFAF9]/85">Domain: alorent.store</p>
+                        <p className="text-sm text-brand-white/85">Instagram: @alorentcamera</p>
+                        <p className="text-sm text-brand-white/85">Domain: alorent.store</p>
                     </div>
                 </div>
-                <div className="border-t border-white/10 py-4 px-6 text-center text-xs text-[#E1DAD0]/75">
+                <div className="border-t border-white/10 py-4 px-6 text-center text-xs text-brand-pastel/75">
                     © {new Date().getFullYear()} Alorent Camera Equipment Rental. All rights reserved.
                 </div>
             </footer>

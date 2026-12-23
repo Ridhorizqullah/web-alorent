@@ -24,7 +24,7 @@ export default function PortalAuthShell({ children }) {
         <div className="min-h-screen flex bg-white">
             {/* Left brand panel (#0F1419 with subtle dot-grid texture) */}
             <aside
-                className="hidden lg:flex lg:w-1/2 bg-[#0F1419] text-[#FAFAF9] flex-col justify-between p-10 xl:p-14"
+                className="hidden lg:flex lg:w-1/2 bg-[#0F1419] text-brand-white flex-col justify-between p-10 xl:p-14"
                 style={{
                     backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px)',
                     backgroundSize: '20px 20px',
@@ -45,7 +45,7 @@ export default function PortalAuthShell({ children }) {
                             />
                         </svg>
                         <span className="text-[19px] font-extrabold tracking-tight text-white leading-none">
-                            ALORENT<span className="text-[#CA4C12]">.</span>
+                            ALORENT<span className="text-brand-orange">.</span>
                         </span>
                     </Link>
                 </div>
@@ -63,7 +63,7 @@ export default function PortalAuthShell({ children }) {
                     <div className="space-y-5">
                         {HIGHLIGHTS.map(({ icon: Icon, title, description }) => (
                             <div key={title} className="flex items-start gap-3.5">
-                                <div className="w-9 h-9 rounded-lg bg-[#CA4C12] flex items-center justify-center shrink-0 mt-0.5">
+                                <div className="w-9 h-9 rounded-lg bg-brand-orange flex items-center justify-center shrink-0 mt-0.5">
                                     <Icon className="w-4 h-4 text-white" />
                                 </div>
                                 <div>
@@ -81,7 +81,7 @@ export default function PortalAuthShell({ children }) {
             </aside>
 
             {/* Right form panel (Crisp White #FFFFFF) */}
-            <main className="auth-light-panel flex-1 flex flex-col justify-between p-6 sm:p-10 bg-white text-[#3A4950]">
+            <main className="auth-light-panel flex-1 flex flex-col justify-between p-6 sm:p-10 bg-white text-brand-black">
                 <div className="flex items-center justify-between">
                     <Link
                         href="/catalog"

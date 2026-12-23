@@ -35,7 +35,7 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
 
             {/* BSM-style Rounded Video / Animated Studio Showcase */}
             <section className="max-w-[1280px] mx-auto px-6 pt-5">
-                <div className="relative w-full h-[320px] sm:h-[380px] rounded-xl bg-[#0F1115] overflow-hidden border border-[#E1DAD0]">
+                <div className="relative w-full h-[320px] sm:h-[380px] rounded-xl bg-[#0F1115] overflow-hidden border border-brand-pastel">
                     {/* Optional MP4 Hero Video (drop public/videos/alorent-hero.mp4 to activate automatically) */}
                     <video
                         ref={videoRef}
@@ -81,16 +81,16 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
                     <button
                         type="button"
                         onClick={toggleMute}
-                        className="absolute top-4 right-4 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/75 border border-white/15 text-[11px] font-semibold text-[#FAFAF9] transition-colors cursor-pointer"
+                        className="absolute top-4 right-4 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/75 border border-white/15 text-[11px] font-semibold text-brand-white transition-colors cursor-pointer"
                     >
                         {muted ? (
                             <>
-                                <VolumeX className="w-3.5 h-3.5 text-[#E1DAD0]" />
+                                <VolumeX className="w-3.5 h-3.5 text-brand-pastel" />
                                 <span>Audio Bisu</span>
                             </>
                         ) : (
                             <>
-                                <Volume2 className="w-3.5 h-3.5 text-[#CA4C12]" />
+                                <Volume2 className="w-3.5 h-3.5 text-brand-orange" />
                                 <span>Audio Aktif</span>
                             </>
                         )}
@@ -108,13 +108,13 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
 
                             {activeSlide && (
                                 <Link href={`/items/${activeSlide.slug}`} className="block group">
-                                    <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-[#E1DAD0] transition-colors">
+                                    <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-brand-pastel transition-colors">
                                         {activeSlide.name}
                                     </h1>
                                 </Link>
                             )}
 
-                            <p className="text-sm sm:text-base text-[#E1DAD0]/90 tabular-nums">
+                            <p className="text-sm sm:text-base text-brand-pastel/90 tabular-nums">
                                 <strong className="text-white">{formatRupiah(activeSlide?.daily_price || 250000)}</strong>{' '}
                                 / hari · Studio Alorent Camera Rental
                             </p>
@@ -126,7 +126,7 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
                                 <span className="text-sm font-bold text-white tracking-tight">Alorent Rental</span>
                                 <Link
                                     href={activeSlide ? `/items/${activeSlide.slug}` : '/catalog'}
-                                    className="text-xs font-semibold text-[#CA4C12] hover:underline"
+                                    className="text-xs font-semibold text-brand-orange hover:underline"
                                 >
                                     Lihat Unit →
                                 </Link>
@@ -141,7 +141,7 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
                                             aria-label={`Slide ${idx + 1}`}
                                             className={`h-1.5 rounded-full transition-all cursor-pointer ${
                                                 idx === activeIdx
-                                                    ? 'w-5 bg-[#CA4C12]'
+                                                    ? 'w-5 bg-brand-orange'
                                                     : 'w-1.5 bg-white/35 hover:bg-white/60'
                                             }`}
                                         />
@@ -157,7 +157,7 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
             <div className="max-w-[1280px] mx-auto px-6 pt-4">
                 <Link
                     href="/catalog"
-                    className="w-full h-[52px] rounded-lg bg-[#CA4C12] hover:bg-[#B03F0D] text-white px-5 flex items-center justify-between transition-colors"
+                    className="w-full h-[52px] rounded-lg bg-brand-orange hover:bg-brand-orange-hover text-white px-5 flex items-center justify-between transition-colors"
                 >
                     <div className="flex items-center gap-3.5">
                         <Calendar className="w-4 h-4 text-white shrink-0" />
@@ -176,12 +176,12 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
             <section className="max-w-[1280px] mx-auto px-6 pt-8 pb-12 flex flex-col gap-5">
                 <div className="flex items-end justify-between">
                     <div className="flex flex-col gap-0.5">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#CA4C12]">Pilihan</span>
-                        <h2 className="text-xl sm:text-2xl font-bold text-[#3A4950]">Peralatan Populer</h2>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-orange">Pilihan</span>
+                        <h2 className="text-xl sm:text-2xl font-bold text-brand-black">Peralatan Populer</h2>
                     </div>
                     <Link
                         href="/catalog"
-                        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#CA4C12] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-orange hover:underline"
                     >
                         <span>Semua Katalog ({featuredItems.length}+)</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -193,9 +193,9 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
                         <Link
                             key={item.id}
                             href={`/items/${item.slug}`}
-                            className="group rounded-2xl bg-white border border-[#E1DAD0] hover:border-[#3A4950]/50 overflow-hidden flex flex-col transition-colors"
+                            className="group rounded-2xl bg-white border border-brand-pastel hover:border-brand-black/50 overflow-hidden flex flex-col transition-colors"
                         >
-                            <div className="aspect-[4/3] w-full bg-white p-5 flex items-center justify-center border-b border-[#E1DAD0]">
+                            <div className="aspect-[4/3] w-full bg-white p-5 flex items-center justify-center border-b border-brand-pastel">
                                 {item.image_path ? (
                                     <img
                                         src={item.image_path}
@@ -203,23 +203,23 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
                                         className="w-full h-full object-contain"
                                     />
                                 ) : (
-                                    <span className="text-xs font-medium text-[#3A4950]/45">
+                                    <span className="text-xs font-medium text-brand-black/45">
                                         Foto belum tersedia
                                     </span>
                                 )}
                             </div>
                             <div className="p-4 bg-white flex-1 flex flex-col justify-between gap-2.5">
                                 <div className="flex flex-col gap-1">
-                                    <span className="text-[11px] text-[#3A4950]/60">
+                                    <span className="text-[11px] text-brand-black/60">
                                         {item.category?.name}
                                     </span>
-                                    <h3 className="text-[14px] font-semibold text-[#3A4950] group-hover:text-[#CA4C12] line-clamp-2">
+                                    <h3 className="text-[14px] font-semibold text-brand-black group-hover:text-brand-orange line-clamp-2">
                                         {item.name}
                                     </h3>
                                 </div>
-                                <p className="text-[14px] font-bold text-[#CA4C12] tabular-nums">
+                                <p className="text-[14px] font-bold text-brand-orange tabular-nums">
                                     {formatRupiah(item.daily_price)}{' '}
-                                    <span className="font-normal text-[12px] text-[#3A4950]/65">/ hari</span>
+                                    <span className="font-normal text-[12px] text-brand-black/65">/ hari</span>
                                 </p>
                             </div>
                         </Link>
@@ -230,18 +230,18 @@ export default function Beranda({ categories = [], featuredItems = [] }) {
             {/* Section 2: Kategori */}
             <section className="max-w-[1280px] mx-auto px-6 pb-12">
                 <div className="flex flex-col gap-0.5 mb-4">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#CA4C12]">Jelajahi</span>
-                    <h2 className="text-xl font-bold text-[#3A4950]">Kategori Peralatan</h2>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-orange">Jelajahi</span>
+                    <h2 className="text-xl font-bold text-brand-black">Kategori Peralatan</h2>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                     {categories.map((cat) => (
                         <Link
                             key={cat.id}
                             href={`/catalog?category=${cat.slug}`}
-                            className="bg-white border border-[#E1DAD0] hover:border-[#CA4C12] rounded-xl px-4 py-3 flex items-center justify-between transition-colors"
+                            className="bg-white border border-brand-pastel hover:border-brand-orange rounded-xl px-4 py-3 flex items-center justify-between transition-colors"
                         >
-                            <span className="text-[13px] font-semibold text-[#3A4950] truncate">{cat.name}</span>
-                            <span className="text-xs font-semibold tabular-nums text-[#3A4950]/55 ml-2">
+                            <span className="text-[13px] font-semibold text-brand-black truncate">{cat.name}</span>
+                            <span className="text-xs font-semibold tabular-nums text-brand-black/55 ml-2">
                                 {cat.items_count}
                             </span>
                         </Link>

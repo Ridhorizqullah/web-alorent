@@ -124,28 +124,28 @@ export default function CartCheckout() {
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-[#3A4950]">
+                    <h1 className="text-2xl font-bold tracking-tight text-brand-black">
                         Keranjang Sewa &amp; Checkout WhatsApp
                     </h1>
-                    <p className="text-sm text-[#3A4950]/75 mt-1">
+                    <p className="text-sm text-brand-black/75 mt-1">
                         Periksa daftar alat, isi data penyewa, lalu kirim format pesanan ke WhatsApp Admin.
                     </p>
                 </div>
 
                 {submittedResult ? (
-                    <div className="bg-white border border-[#E1DAD0] rounded-lg p-6 sm:p-8 max-w-2xl space-y-5">
+                    <div className="bg-white border border-brand-pastel rounded-lg p-6 sm:p-8 max-w-2xl space-y-5">
                         <div className="flex items-center gap-3 text-[#059669]">
                             <CheckCircle2 className="w-7 h-7" />
                             <div>
-                                <h2 className="text-lg font-bold text-[#3A4950]">Pesanan Tercatat &amp; Siap Dikirim</h2>
-                                <p className="text-xs text-[#3A4950]/70 tabular-nums">
+                                <h2 className="text-lg font-bold text-brand-black">Pesanan Tercatat &amp; Siap Dikirim</h2>
+                                <p className="text-xs text-brand-black/70 tabular-nums">
                                     Kode Pesanan: <strong>{submittedResult.inquiry_code}</strong> • Estimasi:{' '}
                                     <strong>{formatRupiah(submittedResult.estimated_total)}</strong>
                                 </p>
                             </div>
                         </div>
 
-                        <pre className="p-4 rounded-md bg-[#FAFAF9] border border-[#E1DAD0] text-xs text-[#3A4950] whitespace-pre-wrap font-sans leading-relaxed">
+                        <pre className="p-4 rounded-md bg-brand-white border border-brand-pastel text-xs text-brand-black whitespace-pre-wrap font-sans leading-relaxed">
                             {submittedResult.whatsapp_message}
                         </pre>
 
@@ -163,28 +163,28 @@ export default function CartCheckout() {
                             <button
                                 type="button"
                                 onClick={() => handleCopy(submittedResult.whatsapp_message)}
-                                className="inline-flex items-center gap-2 h-10 px-4 rounded-md border border-[#E1DAD0] bg-white text-sm font-semibold text-[#3A4950] cursor-pointer"
+                                className="inline-flex items-center gap-2 h-10 px-4 rounded-md border border-brand-pastel bg-white text-sm font-semibold text-brand-black cursor-pointer"
                             >
                                 <Copy className="w-4 h-4" />
                                 <span>{copied ? 'Tersalin!' : 'Salin Format Pesan'}</span>
                             </button>
                             <Link
                                 href="/catalog"
-                                className="inline-flex items-center h-10 px-4 rounded-md text-sm font-semibold text-[#CA4C12] hover:underline"
+                                className="inline-flex items-center h-10 px-4 rounded-md text-sm font-semibold text-brand-orange hover:underline"
                             >
                                 Kembali ke Katalog
                             </Link>
                         </div>
                     </div>
                 ) : items.length === 0 ? (
-                    <div className="bg-white border border-[#E1DAD0] rounded-lg p-12 text-center space-y-3">
-                        <p className="text-base font-bold text-[#3A4950]">Keranjang sewa masih kosong.</p>
-                        <p className="text-sm text-[#3A4950]/70">
+                    <div className="bg-white border border-brand-pastel rounded-lg p-12 text-center space-y-3">
+                        <p className="text-base font-bold text-brand-black">Keranjang sewa masih kosong.</p>
+                        <p className="text-sm text-brand-black/70">
                             Pilih kamera, lensa, atau lighting dari katalog terlebih dahulu.
                         </p>
                         <Link
                             href="/catalog"
-                            className="inline-flex items-center h-10 px-5 rounded-md bg-[#CA4C12] hover:bg-[#B03F0D] text-[#FAFAF9] text-sm font-semibold"
+                            className="inline-flex items-center h-10 px-5 rounded-md bg-brand-orange hover:bg-brand-orange-hover text-brand-white text-sm font-semibold"
                         >
                             Jelajahi Katalog Alat
                         </Link>
@@ -193,14 +193,14 @@ export default function CartCheckout() {
                     <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                         {/* Left: Cart Items + Customer Form */}
                         <div className="lg:col-span-7 space-y-6">
-                            <div className="bg-white border border-[#E1DAD0] rounded-lg p-5 space-y-4">
-                                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E1DAD0]">
-                                    <h2 className="text-base font-bold text-[#3A4950]">
+                            <div className="bg-white border border-brand-pastel rounded-lg p-5 space-y-4">
+                                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-brand-pastel">
+                                    <h2 className="text-base font-bold text-brand-black">
                                         Daftar Alat Disewa ({items.length} Jenis)
                                     </h2>
                                     <div className="flex items-center gap-2">
-                                        <span className="text-xs font-semibold text-[#3A4950]/75">Durasi Sewa:</span>
-                                        <div className="flex items-center gap-1.5 bg-[#FAFAF9] border border-[#E1DAD0] rounded-md px-2 h-8">
+                                        <span className="text-xs font-semibold text-brand-black/75">Durasi Sewa:</span>
+                                        <div className="flex items-center gap-1.5 bg-brand-white border border-brand-pastel rounded-md px-2 h-8">
                                             <button
                                                 type="button"
                                                 onClick={() => setDurationDays(durationDays - 1)}
@@ -212,7 +212,7 @@ export default function CartCheckout() {
                                             <button
                                                 type="button"
                                                 onClick={() => setDurationDays(durationDays + 1)}
-                                                className="p-1 text-[#CA4C12] cursor-pointer"
+                                                className="p-1 text-brand-orange cursor-pointer"
                                             >
                                                 <Plus className="w-3 h-3" />
                                             </button>
@@ -220,10 +220,10 @@ export default function CartCheckout() {
                                     </div>
                                 </div>
 
-                                <div className="divide-y divide-[#E1DAD0]">
+                                <div className="divide-y divide-brand-pastel">
                                     {items.map((it) => (
                                         <div key={it.id} className="py-4 flex items-center gap-4">
-                                            <div className="w-16 h-16 rounded-md bg-[#FAFAF9] border border-[#E1DAD0] flex items-center justify-center shrink-0 overflow-hidden">
+                                            <div className="w-16 h-16 rounded-md bg-brand-white border border-brand-pastel flex items-center justify-center shrink-0 overflow-hidden">
                                                 {it.image_path ? (
                                                     <img
                                                         src={it.image_path}
@@ -231,27 +231,27 @@ export default function CartCheckout() {
                                                         className="w-full h-full object-contain p-1.5"
                                                     />
                                                 ) : (
-                                                    <Camera className="w-6 h-6 text-[#3A4950]/35" />
+                                                    <Camera className="w-6 h-6 text-brand-black/35" />
                                                 )}
                                             </div>
 
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-[11px] font-medium text-[#3A4950]/65">
+                                                <p className="text-[11px] font-medium text-brand-black/65">
                                                     {it.category}
                                                 </p>
                                                 <Link
                                                     href={`/items/${it.slug}`}
-                                                    className="text-sm font-semibold text-[#3A4950] hover:text-[#CA4C12] block truncate"
+                                                    className="text-sm font-semibold text-brand-black hover:text-brand-orange block truncate"
                                                 >
                                                     {it.name}
                                                 </Link>
-                                                <p className="text-xs text-[#3A4950]/70 tabular-nums mt-0.5">
+                                                <p className="text-xs text-brand-black/70 tabular-nums mt-0.5">
                                                     {formatRupiah(it.daily_price)}/hari × {durationDays} hari
                                                 </p>
                                             </div>
 
                                             <div className="flex items-center gap-3 shrink-0">
-                                                <div className="flex items-center gap-1 bg-[#FAFAF9] border border-[#E1DAD0] rounded-md px-1.5 h-8">
+                                                <div className="flex items-center gap-1 bg-brand-white border border-brand-pastel rounded-md px-1.5 h-8">
                                                     <button
                                                         type="button"
                                                         onClick={() => updateQuantity(it.id, it.quantity - 1)}
@@ -265,14 +265,14 @@ export default function CartCheckout() {
                                                     <button
                                                         type="button"
                                                         onClick={() => updateQuantity(it.id, it.quantity + 1)}
-                                                        className="p-1 text-[#CA4C12] cursor-pointer"
+                                                        className="p-1 text-brand-orange cursor-pointer"
                                                     >
                                                         <Plus className="w-3 h-3" />
                                                     </button>
                                                 </div>
 
                                                 <div className="text-right min-w-[92px]">
-                                                    <div className="text-sm font-bold text-[#3A4950] tabular-nums">
+                                                    <div className="text-sm font-bold text-brand-black tabular-nums">
                                                         {formatRupiah(it.daily_price * it.quantity * durationDays)}
                                                     </div>
                                                 </div>
@@ -280,7 +280,7 @@ export default function CartCheckout() {
                                                 <button
                                                     type="button"
                                                     onClick={() => removeItem(it.id)}
-                                                    className="p-1.5 text-[#3A4950]/50 hover:text-[#DC2626] cursor-pointer"
+                                                    className="p-1.5 text-brand-black/50 hover:text-[#DC2626] cursor-pointer"
                                                     aria-label="Hapus item"
                                                 >
                                                     <Trash2 className="w-4 h-4" />
@@ -292,8 +292,8 @@ export default function CartCheckout() {
                             </div>
 
                             {/* Customer Form */}
-                            <div className="bg-white border border-[#E1DAD0] rounded-lg p-5 space-y-4">
-                                <h2 className="text-base font-bold text-[#3A4950]">Data Penyewa</h2>
+                            <div className="bg-white border border-brand-pastel rounded-lg p-5 space-y-4">
+                                <h2 className="text-base font-bold text-brand-black">Data Penyewa</h2>
 
                                 {errorMsg && (
                                     <div className="p-3 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-xs font-medium text-[#DC2626]">
@@ -303,7 +303,7 @@ export default function CartCheckout() {
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-xs font-semibold text-[#3A4950] mb-1.5">
+                                        <label className="block text-xs font-semibold text-brand-black mb-1.5">
                                             Nama Lengkap *
                                         </label>
                                         <input
@@ -312,11 +312,11 @@ export default function CartCheckout() {
                                             value={customerName}
                                             onChange={(e) => setCustomerName(e.target.value)}
                                             placeholder="Contoh: Budi Santoso"
-                                            className="w-full h-10 px-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded-md focus:outline-none focus:border-[#CA4C12]"
+                                            className="w-full h-10 px-3 text-sm bg-brand-white border border-brand-pastel rounded-md focus:outline-none focus:border-brand-orange"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-[#3A4950] mb-1.5">
+                                        <label className="block text-xs font-semibold text-brand-black mb-1.5">
                                             Nomor WhatsApp *
                                         </label>
                                         <input
@@ -330,7 +330,7 @@ export default function CartCheckout() {
                                             value={customerPhone}
                                             onChange={(e) => setCustomerPhone(e.target.value.replace(/(?!^\+)[^\d]/g, ''))}
                                             placeholder="0812xxxxxxxx"
-                                            className="w-full h-10 px-3 text-sm tabular-nums bg-[#FAFAF9] border border-[#E1DAD0] rounded-md focus:outline-none focus:border-[#CA4C12]"
+                                            className="w-full h-10 px-3 text-sm tabular-nums bg-brand-white border border-brand-pastel rounded-md focus:outline-none focus:border-brand-orange"
                                         />
                                     </div>
                                 </div>
@@ -339,7 +339,7 @@ export default function CartCheckout() {
                                     <div>
                                         <label
                                             htmlFor="rental-start-date"
-                                            className="block text-xs font-semibold text-[#3A4950] mb-1.5"
+                                            className="block text-xs font-semibold text-brand-black mb-1.5"
                                         >
                                             Tanggal Mulai Sewa (Opsional)
                                         </label>
@@ -349,13 +349,13 @@ export default function CartCheckout() {
                                             min={todayIso}
                                             value={startDate}
                                             onChange={(e) => handleStartDateChange(e.target.value)}
-                                            className="w-full h-10 px-3 text-sm tabular-nums bg-[#FAFAF9] border border-[#E1DAD0] rounded-md focus:outline-none focus:border-[#CA4C12]"
+                                            className="w-full h-10 px-3 text-sm tabular-nums bg-brand-white border border-brand-pastel rounded-md focus:outline-none focus:border-brand-orange"
                                         />
                                     </div>
                                     <div>
                                         <label
                                             htmlFor="rental-end-date"
-                                            className="block text-xs font-semibold text-[#3A4950] mb-1.5"
+                                            className="block text-xs font-semibold text-brand-black mb-1.5"
                                         >
                                             Tanggal Akhir Sewa (Opsional)
                                         </label>
@@ -365,13 +365,13 @@ export default function CartCheckout() {
                                             min={startDate ? addDaysToIso(startDate, 1) : addDaysToIso(todayIso, 1)}
                                             value={endDate}
                                             onChange={(e) => handleEndDateChange(e.target.value)}
-                                            className="w-full h-10 px-3 text-sm tabular-nums bg-[#FAFAF9] border border-[#E1DAD0] rounded-md focus:outline-none focus:border-[#CA4C12]"
+                                            className="w-full h-10 px-3 text-sm tabular-nums bg-brand-white border border-brand-pastel rounded-md focus:outline-none focus:border-brand-orange"
                                         />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-[#3A4950] mb-1.5">
+                                    <label className="block text-xs font-semibold text-brand-black mb-1.5">
                                         Catatan Tambahan (Opsional)
                                     </label>
                                     <textarea
@@ -379,7 +379,7 @@ export default function CartCheckout() {
                                         value={notes}
                                         onChange={(e) => setNotes(e.target.value)}
                                         placeholder="Jam pengambilan, kebutuhan tambahan, dll..."
-                                        className="w-full p-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded-md focus:outline-none focus:border-[#CA4C12]"
+                                        className="w-full p-3 text-sm bg-brand-white border border-brand-pastel rounded-md focus:outline-none focus:border-brand-orange"
                                     />
                                 </div>
                             </div>
@@ -387,12 +387,12 @@ export default function CartCheckout() {
 
                         {/* Right: Summary + Live WhatsApp Message Preview */}
                         <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
-                            <div className="bg-white border border-[#E1DAD0] rounded-lg p-5 space-y-4">
-                                <h2 className="text-base font-bold text-[#3A4950]">Ringkasan Pesanan</h2>
+                            <div className="bg-white border border-brand-pastel rounded-lg p-5 space-y-4">
+                                <h2 className="text-base font-bold text-brand-black">Ringkasan Pesanan</h2>
                                 <div className="space-y-2 text-sm">
                                     {items.map((it) => (
                                         <div key={it.id} className="flex justify-between gap-2 text-xs">
-                                            <span className="text-[#3A4950]/80 truncate">
+                                            <span className="text-brand-black/80 truncate">
                                                 {it.name} (x{it.quantity} • {durationDays} hr)
                                             </span>
                                             <span className="font-semibold tabular-nums shrink-0">
@@ -402,9 +402,9 @@ export default function CartCheckout() {
                                     ))}
                                 </div>
 
-                                <div className="pt-3 border-t border-[#E1DAD0] flex items-center justify-between">
-                                    <span className="text-sm font-bold text-[#3A4950]">Total Estimasi</span>
-                                    <span className="text-2xl font-bold text-[#CA4C12] tabular-nums">
+                                <div className="pt-3 border-t border-brand-pastel flex items-center justify-between">
+                                    <span className="text-sm font-bold text-brand-black">Total Estimasi</span>
+                                    <span className="text-2xl font-bold text-brand-orange tabular-nums">
                                         {formatRupiah(estimatedTotal)}
                                     </span>
                                 </div>
@@ -419,14 +419,14 @@ export default function CartCheckout() {
                                 </button>
                             </div>
 
-                            <div className="bg-white border border-[#E1DAD0] rounded-lg p-5 space-y-3">
+                            <div className="bg-white border border-brand-pastel rounded-lg p-5 space-y-3">
                                 <div className="flex items-center justify-between">
-                                    <span className="text-xs font-bold text-[#3A4950]">Live Preview Pesan WhatsApp</span>
+                                    <span className="text-xs font-bold text-brand-black">Live Preview Pesan WhatsApp</span>
                                     <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#ECFDF5] text-[#059669]">
                                         Auto-formatted
                                     </span>
                                 </div>
-                                <pre className="p-3.5 rounded-md bg-[#FAFAF9] border border-[#E1DAD0] text-xs text-[#3A4950] whitespace-pre-wrap font-sans leading-relaxed">
+                                <pre className="p-3.5 rounded-md bg-brand-white border border-brand-pastel text-xs text-brand-black whitespace-pre-wrap font-sans leading-relaxed">
                                     {previewMessage}
                                 </pre>
                             </div>

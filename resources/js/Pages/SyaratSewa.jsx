@@ -95,8 +95,8 @@ export default function SyaratSewa() {
                                 onClick={() => handleSelectFilter('all')}
                                 className={`h-8 px-3 rounded-[6px] text-[12px] font-semibold transition-all duration-150 cursor-pointer ${
                                     activeFilter === 'all'
-                                        ? 'bg-[#CA4C12] text-white'
-                                        : 'bg-white border border-[#E5E7EB] text-[#374151] hover:border-[#CA4C12]'
+                                        ? 'bg-brand-orange text-white'
+                                        : 'bg-white border border-[#E5E7EB] text-[#374151] hover:border-brand-orange'
                                 }`}
                             >
                                 Semua (3)
@@ -110,8 +110,8 @@ export default function SyaratSewa() {
                                     onClick={() => handleSelectFilter(sec.id)}
                                     className={`h-8 px-3 rounded-[6px] text-[12px] font-semibold tabular-nums transition-all duration-150 cursor-pointer ${
                                         activeFilter === sec.id
-                                            ? 'bg-[#CA4C12] text-white'
-                                            : 'bg-white border border-[#E5E7EB] text-[#374151] hover:border-[#CA4C12]'
+                                            ? 'bg-brand-orange text-white'
+                                            : 'bg-white border border-[#E5E7EB] text-[#374151] hover:border-brand-orange'
                                     }`}
                                 >
                                     {sec.code} {sec.title.split(' ')[0]}
@@ -141,7 +141,7 @@ export default function SyaratSewa() {
                                             <span
                                                 className={`w-7 h-7 rounded-[6px] text-[12px] font-bold tabular-nums flex items-center justify-center shrink-0 transition-colors duration-150 ${
                                                     isOpen
-                                                        ? 'bg-[#CA4C12] text-white'
+                                                        ? 'bg-brand-orange text-white'
                                                         : 'bg-[#F3F4F6] text-[#374151] border border-[#E5E7EB]'
                                                 }`}
                                             >
@@ -159,7 +159,7 @@ export default function SyaratSewa() {
 
                                         <ChevronDown
                                             className={`w-4 h-4 text-[#4B5563] shrink-0 transition-transform duration-200 ${
-                                                isOpen ? 'rotate-180 text-[#CA4C12]' : ''
+                                                isOpen ? 'rotate-180 text-brand-orange' : ''
                                             }`}
                                         />
                                     </button>
@@ -173,7 +173,7 @@ export default function SyaratSewa() {
                                                         className="flex items-start gap-2.5 text-[13px] leading-relaxed text-[#1F2937]"
                                                     >
                                                         <span
-                                                            className="mt-2 w-1.5 h-1.5 rounded-full bg-[#CA4C12] shrink-0"
+                                                            className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0"
                                                             aria-hidden="true"
                                                         />
                                                         <span>{pt}</span>
@@ -197,7 +197,7 @@ export default function SyaratSewa() {
                         </div>
                         <Link
                             href="/catalog"
-                            className="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-[6px] bg-[#CA4C12] hover:bg-[#B03F0D] text-white text-[13px] font-semibold transition-colors duration-150 shrink-0"
+                            className="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-[6px] bg-brand-orange hover:bg-brand-orange-hover text-white text-[13px] font-semibold transition-colors duration-150 shrink-0"
                         >
                             <span>Lihat Katalog Alat</span>
                             <ArrowRight className="w-4 h-4" />

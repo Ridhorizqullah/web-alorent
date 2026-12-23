@@ -16,11 +16,11 @@ export default function EquipmentCard({ item }) {
     };
 
     return (
-        <div className="bg-white border border-[#E1DAD0] rounded-2xl p-3.5 flex flex-col justify-between transition-colors hover:border-[#3A4950]/45">
+        <div className="bg-white border border-brand-pastel rounded-2xl p-3.5 flex flex-col justify-between transition-colors hover:border-brand-black/45">
             <div>
                 <Link
                     href={`/items/${item.slug}`}
-                    className="relative block aspect-[4/3] bg-white border border-[#E1DAD0]/70 rounded-xl overflow-hidden mb-3"
+                    className="relative block aspect-[4/3] bg-white border border-brand-pastel/70 rounded-xl overflow-hidden mb-3"
                 >
                     <span
                         className={`absolute top-2 left-2 z-10 inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold ${
@@ -45,36 +45,36 @@ export default function EquipmentCard({ item }) {
                             className="w-full h-full object-contain p-3"
                         />
                     ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center bg-[#FAFAF9] text-[#3A4950]/35 gap-1">
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-brand-white text-brand-black/35 gap-1">
                             <Camera className="w-8 h-8" />
                         </div>
                     )}
                 </Link>
 
-                <p className="text-[11px] font-medium text-[#3A4950]/65 truncate">
+                <p className="text-[11px] font-medium text-brand-black/65 truncate">
                     {item.category?.name || 'Alat'}
                 </p>
 
                 <Link
                     href={`/items/${item.slug}`}
-                    className="mt-0.5 block text-[13px] font-semibold text-[#3A4950] leading-snug line-clamp-2 min-h-[2.3rem] hover:text-[#CA4C12]"
+                    className="mt-0.5 block text-[13px] font-semibold text-brand-black leading-snug line-clamp-2 min-h-[2.3rem] hover:text-brand-orange"
                 >
                     {item.name}
                 </Link>
             </div>
 
-            <div className="mt-3 pt-2.5 border-t border-[#E1DAD0]/70">
+            <div className="mt-3 pt-2.5 border-t border-brand-pastel/70">
                 <div className="flex items-baseline gap-1 mb-2.5">
-                    <span className="text-[15px] font-bold text-[#CA4C12] tabular-nums tracking-tight">
+                    <span className="text-[15px] font-bold text-brand-orange tabular-nums tracking-tight">
                         {formatRupiah(item.daily_price)}
                     </span>
-                    <span className="text-[11px] text-[#3A4950]/65">/ hari</span>
+                    <span className="text-[11px] text-brand-black/65">/ hari</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                     <Link
                         href={`/items/${item.slug}`}
-                        className="inline-flex items-center justify-center h-8 px-2.5 rounded-lg border border-[#E1DAD0] bg-white hover:bg-[#FAFAF9] text-[12px] font-semibold text-[#3A4950] transition-colors"
+                        className="inline-flex items-center justify-center h-8 px-2.5 rounded-lg border border-brand-pastel bg-white hover:bg-brand-white text-[12px] font-semibold text-brand-black transition-colors"
                     >
                         Detail
                     </Link>
@@ -84,10 +84,10 @@ export default function EquipmentCard({ item }) {
                         onClick={handleAdd}
                         className={`inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg text-[12px] font-semibold transition-colors cursor-pointer ${
                             !item.is_available
-                                ? 'bg-[#E1DAD0]/60 text-[#3A4950]/50 cursor-not-allowed'
+                                ? 'bg-brand-pastel/60 text-brand-black/50 cursor-not-allowed'
                                 : added
                                 ? 'bg-[#059669] text-white'
-                                : 'bg-[#CA4C12] hover:bg-[#B03F0D] text-[#FAFAF9]'
+                                : 'bg-brand-orange hover:bg-brand-orange-hover text-brand-white'
                         }`}
                     >
                         {!item.is_available ? (

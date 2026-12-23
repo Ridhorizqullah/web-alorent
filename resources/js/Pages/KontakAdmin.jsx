@@ -269,8 +269,8 @@ export default function KontakAdmin() {
                                                 onClick={() => setPurpose(item)}
                                                 className={`h-8 px-2.5 rounded-[6px] text-[12px] font-semibold transition-colors cursor-pointer ${
                                                     purpose === item
-                                                        ? 'bg-[#CA4C12] text-white'
-                                                        : 'bg-white border border-[#E5E7EB] text-[#374151] hover:border-[#CA4C12]'
+                                                        ? 'bg-brand-orange text-white'
+                                                        : 'bg-white border border-[#E5E7EB] text-[#374151] hover:border-brand-orange'
                                                 }`}
                                             >
                                                 {item}

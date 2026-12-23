@@ -17,7 +17,7 @@ export default function Login() {
     };
 
     const inputClass =
-        'w-full h-11 px-3.5 text-sm rounded-lg border border-[#E1DAD0] bg-white text-[#3A4950] placeholder:text-[#3A4950]/45 focus:outline-none focus:border-[#CA4C12] focus:ring-1 focus:ring-[#CA4C12]';
+        'w-full h-11 px-3.5 text-sm rounded-lg border border-brand-pastel bg-white text-brand-black placeholder:text-brand-black/45 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange';
 
     return (
         <PortalAuthShell>
@@ -25,20 +25,20 @@ export default function Login() {
 
             <div className="space-y-6">
                 <div className="space-y-1.5">
-                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#CA4C12]/15 text-[#CA4C12]">
+                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-orange/15 text-brand-orange">
                         Admin Portal
                     </span>
-                    <h2 className="text-2xl font-bold tracking-tight text-[#3A4950]">
+                    <h2 className="text-2xl font-bold tracking-tight text-brand-black">
                         Masuk ke Panel Admin
                     </h2>
-                    <p className="text-xs text-[#3A4950]/70 leading-relaxed">
+                    <p className="text-xs text-brand-black/70 leading-relaxed">
                         Kelola katalog peralatan, status ketersediaan unit, dan riwayat pesanan WhatsApp.
                     </p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                        <label className="block text-xs font-semibold text-[#3A4950] mb-1.5">
+                        <label className="block text-xs font-semibold text-brand-black mb-1.5">
                             Email Admin
                         </label>
                         <input
@@ -54,7 +54,7 @@ export default function Login() {
                     </div>
 
                     <div>
-                        <label className="block text-xs font-semibold text-[#3A4950] mb-1.5">
+                        <label className="block text-xs font-semibold text-brand-black mb-1.5">
                             Password
                         </label>
                         <div className="relative">
@@ -70,7 +70,7 @@ export default function Login() {
                                 type="button"
                                 onClick={() => setShowPassword((prev) => !prev)}
                                 aria-label={showPassword ? 'Sembunyikan password' : 'Lihat password'}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#3A4950]/50 hover:text-[#CA4C12] cursor-pointer"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-black/50 hover:text-brand-orange cursor-pointer"
                             >
                                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                             </button>
@@ -80,15 +80,15 @@ export default function Login() {
                     <button
                         type="submit"
                         disabled={processing}
-                        className="w-full h-11 rounded-lg bg-[#CA4C12] hover:bg-[#B03F0D] text-[#FAFAF9] text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                        className="w-full h-11 rounded-lg bg-brand-orange hover:bg-brand-orange-hover text-brand-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
                     >
                         {processing ? 'Memproses...' : 'Masuk ke Admin'}
                     </button>
                 </form>
 
-                <p className="text-center text-xs text-[#3A4950]/70">
+                <p className="text-center text-xs text-brand-black/70">
                     Bukan admin?{' '}
-                    <Link href="/portal/login" className="font-semibold text-[#CA4C12] hover:underline">
+                    <Link href="/portal/login" className="font-semibold text-brand-orange hover:underline">
                         Masuk sebagai penyewa
                     </Link>
                 </p>

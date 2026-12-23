@@ -79,17 +79,17 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
     };
 
     return (
-        <div className="min-h-screen bg-[#FAFAF9] text-[#3A4950] flex flex-col lg:flex-row">
+        <div className="min-h-screen bg-brand-white text-brand-black flex flex-col lg:flex-row">
             <Head title="Panel Admin" />
 
             {/* Sidebar */}
-            <aside className="lg:w-64 bg-[#3A4950] text-[#FAFAF9] p-5 flex flex-col justify-between shrink-0">
+            <aside className="lg:w-64 bg-brand-black text-brand-white p-5 flex flex-col justify-between shrink-0">
                 <div className="space-y-6">
                     <div className="flex items-center justify-between">
                         <Link href="/" className="flex items-center gap-2">
                             <img src="/images/logo/alorent-white.png" alt="Alorent" className="h-8 w-auto" />
                         </Link>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#CA4C12] text-white">ADMIN</span>
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-orange text-white">ADMIN</span>
                     </div>
 
                     <nav className="space-y-1.5">
@@ -97,7 +97,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                             type="button"
                             onClick={() => setTab('items')}
                             className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-semibold cursor-pointer ${
-                                tab === 'items' ? 'bg-[#CA4C12] text-white' : 'text-[#E1DAD0] hover:bg-white/10'
+                                tab === 'items' ? 'bg-brand-orange text-white' : 'text-brand-pastel hover:bg-white/10'
                             }`}
                         >
                             <Package className="w-4 h-4" /> Katalog Alat
@@ -106,7 +106,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                             type="button"
                             onClick={() => setTab('inquiries')}
                             className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-semibold cursor-pointer ${
-                                tab === 'inquiries' ? 'bg-[#CA4C12] text-white' : 'text-[#E1DAD0] hover:bg-white/10'
+                                tab === 'inquiries' ? 'bg-brand-orange text-white' : 'text-brand-pastel hover:bg-white/10'
                             }`}
                         >
                             <MessageCircle className="w-4 h-4" /> Riwayat Pesanan WA
@@ -115,7 +115,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                             type="button"
                             onClick={() => setTab('settings')}
                             className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-semibold cursor-pointer ${
-                                tab === 'settings' ? 'bg-[#CA4C12] text-white' : 'text-[#E1DAD0] hover:bg-white/10'
+                                tab === 'settings' ? 'bg-brand-orange text-white' : 'text-brand-pastel hover:bg-white/10'
                             }`}
                         >
                             <Settings className="w-4 h-4" /> Pengaturan WA
@@ -124,13 +124,13 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                 </div>
 
                 <div className="pt-6 border-t border-white/10 space-y-2">
-                    <Link href="/catalog" className="block text-xs text-[#E1DAD0] hover:text-white">
+                    <Link href="/catalog" className="block text-xs text-brand-pastel hover:text-white">
                         Lihat Katalog Publik →
                     </Link>
                     <button
                         type="button"
                         onClick={() => router.post('/logout')}
-                        className="inline-flex items-center gap-2 text-xs font-semibold text-[#E1DAD0] hover:text-white cursor-pointer"
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-brand-pastel hover:text-white cursor-pointer"
                     >
                         <LogOut className="w-3.5 h-3.5" /> Keluar
                     </button>
@@ -147,23 +147,23 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
 
                 {/* KPI Strip */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="bg-white border border-[#E1DAD0] rounded-lg p-4">
-                        <div className="text-xs font-medium text-[#3A4950]/70">Total Unit Katalog</div>
+                    <div className="bg-white border border-brand-pastel rounded-lg p-4">
+                        <div className="text-xs font-medium text-brand-black/70">Total Unit Katalog</div>
                         <div className="text-2xl font-bold tabular-nums mt-1">{stats.total_items}</div>
                     </div>
-                    <div className="bg-white border border-[#E1DAD0] rounded-lg p-4">
-                        <div className="text-xs font-medium text-[#3A4950]/70">Tersedia</div>
+                    <div className="bg-white border border-brand-pastel rounded-lg p-4">
+                        <div className="text-xs font-medium text-brand-black/70">Tersedia</div>
                         <div className="text-2xl font-bold tabular-nums text-[#059669] mt-1">
                             {stats.available_items}
                         </div>
                     </div>
-                    <div className="bg-white border border-[#E1DAD0] rounded-lg p-4">
-                        <div className="text-xs font-medium text-[#3A4950]/70">Sedang Disewa</div>
+                    <div className="bg-white border border-brand-pastel rounded-lg p-4">
+                        <div className="text-xs font-medium text-brand-black/70">Sedang Disewa</div>
                         <div className="text-2xl font-bold tabular-nums text-[#DC2626] mt-1">{stats.rented_items}</div>
                     </div>
-                    <div className="bg-white border border-[#E1DAD0] rounded-lg p-4">
-                        <div className="text-xs font-medium text-[#3A4950]/70">Total Pesanan WA</div>
-                        <div className="text-2xl font-bold tabular-nums text-[#CA4C12] mt-1">
+                    <div className="bg-white border border-brand-pastel rounded-lg p-4">
+                        <div className="text-xs font-medium text-brand-black/70">Total Pesanan WA</div>
+                        <div className="text-2xl font-bold tabular-nums text-brand-orange mt-1">
                             {stats.total_inquiries}
                         </div>
                     </div>
@@ -178,21 +178,21 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Cari nama atau kode barang..."
-                                className="h-10 px-3 text-sm bg-white border border-[#E1DAD0] rounded-md w-72 focus:outline-none focus:border-[#CA4C12]"
+                                className="h-10 px-3 text-sm bg-white border border-brand-pastel rounded-md w-72 focus:outline-none focus:border-brand-orange"
                             />
                             <button
                                 type="button"
                                 onClick={openCreateModal}
-                                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md bg-[#CA4C12] hover:bg-[#B03F0D] text-white text-xs font-semibold cursor-pointer"
+                                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md bg-brand-orange hover:bg-brand-orange-hover text-white text-xs font-semibold cursor-pointer"
                             >
                                 <Plus className="w-4 h-4" /> Tambah Alat Baru
                             </button>
                         </div>
 
-                        <div className="bg-white border border-[#E1DAD0] rounded-lg overflow-x-auto">
+                        <div className="bg-white border border-brand-pastel rounded-lg overflow-x-auto">
                             <table className="w-full text-left border-collapse">
                                 <thead>
-                                    <tr className="bg-[#FAFAF9] border-b border-[#E1DAD0] text-[11px] font-bold uppercase tracking-wider text-[#3A4950]/70">
+                                    <tr className="bg-brand-white border-b border-brand-pastel text-[11px] font-bold uppercase tracking-wider text-brand-black/70">
                                         <th className="py-3 px-4">Alat</th>
                                         <th className="py-3 px-4">Kategori</th>
                                         <th className="py-3 px-4">Tarif/Hari</th>
@@ -201,12 +201,12 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                         <th className="py-3 px-4 text-right">Aksi</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-[#E1DAD0] text-sm">
+                                <tbody className="divide-y divide-brand-pastel text-sm">
                                     {filteredItems.map((it) => (
-                                        <tr key={it.id} className="hover:bg-[#FAFAF9]/70">
+                                        <tr key={it.id} className="hover:bg-brand-white/70">
                                             <td className="py-3 px-4">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-10 h-10 rounded bg-[#FAFAF9] border border-[#E1DAD0] flex items-center justify-center shrink-0 overflow-hidden">
+                                                    <div className="w-10 h-10 rounded bg-brand-white border border-brand-pastel flex items-center justify-center shrink-0 overflow-hidden">
                                                         {it.image_path ? (
                                                             <img
                                                                 src={it.image_path}
@@ -214,12 +214,12 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                                                 className="w-full h-full object-contain p-1"
                                                             />
                                                         ) : (
-                                                            <Camera className="w-4 h-4 text-[#3A4950]/35" />
+                                                            <Camera className="w-4 h-4 text-brand-black/35" />
                                                         )}
                                                     </div>
                                                     <div>
-                                                        <div className="font-semibold text-[#3A4950]">{it.name}</div>
-                                                        <div className="text-xs text-[#3A4950]/60 tabular-nums">
+                                                        <div className="font-semibold text-brand-black">{it.name}</div>
+                                                        <div className="text-xs text-brand-black/60 tabular-nums">
                                                             {it.item_code || '-'}
                                                         </div>
                                                     </div>
@@ -249,7 +249,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                                 <button
                                                     type="button"
                                                     onClick={() => openEditModal(it)}
-                                                    className="px-2.5 py-1 rounded border border-[#E1DAD0] text-xs font-semibold hover:border-[#CA4C12] cursor-pointer"
+                                                    className="px-2.5 py-1 rounded border border-brand-pastel text-xs font-semibold hover:border-brand-orange cursor-pointer"
                                                 >
                                                     Edit
                                                 </button>
@@ -275,10 +275,10 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
 
                 {/* TAB 2: INQUIRIES */}
                 {tab === 'inquiries' && (
-                    <div className="bg-white border border-[#E1DAD0] rounded-lg overflow-x-auto">
+                    <div className="bg-white border border-brand-pastel rounded-lg overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="bg-[#FAFAF9] border-b border-[#E1DAD0] text-[11px] font-bold uppercase tracking-wider text-[#3A4950]/70">
+                                <tr className="bg-brand-white border-b border-brand-pastel text-[11px] font-bold uppercase tracking-wider text-brand-black/70">
                                     <th className="py-3 px-4">Kode</th>
                                     <th className="py-3 px-4">Pelanggan</th>
                                     <th className="py-3 px-4">Alat &amp; Durasi</th>
@@ -287,10 +287,10 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                     <th className="py-3 px-4 text-right">Follow Up</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#E1DAD0] text-sm">
+                            <tbody className="divide-y divide-brand-pastel text-sm">
                                 {inquiries.length === 0 ? (
                                     <tr>
-                                        <td colSpan={6} className="py-10 text-center text-xs text-[#3A4950]/65">
+                                        <td colSpan={6} className="py-10 text-center text-xs text-brand-black/65">
                                             Belum ada pesanan WhatsApp yang masuk.
                                         </td>
                                     </tr>
@@ -302,7 +302,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                             </td>
                                             <td className="py-3 px-4">
                                                 <div className="font-semibold text-xs">{inq.customer_name}</div>
-                                                <div className="text-xs text-[#3A4950]/65 tabular-nums">
+                                                <div className="text-xs text-brand-black/65 tabular-nums">
                                                     +{inq.customer_phone}
                                                 </div>
                                             </td>
@@ -310,7 +310,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                                 <div className="font-medium">
                                                     {inq.items?.map((i) => `${i.item_name_snapshot} (x${i.quantity})`).join(', ')}
                                                 </div>
-                                                <div className="text-[#3A4950]/65 tabular-nums">
+                                                <div className="text-brand-black/65 tabular-nums">
                                                     {inq.duration_days} hari
                                                 </div>
                                             </td>
@@ -325,7 +325,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                                             status: e.target.value,
                                                         })
                                                     }
-                                                    className="h-8 px-2 text-xs font-semibold border border-[#E1DAD0] rounded bg-[#FAFAF9]"
+                                                    className="h-8 px-2 text-xs font-semibold border border-brand-pastel rounded bg-brand-white"
                                                 >
                                                     <option value="pending">Pending</option>
                                                     <option value="contacted">Contacted</option>
@@ -361,9 +361,9 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                             e.preventDefault();
                             settingsForm.post('/admin/settings');
                         }}
-                        className="bg-white border border-[#E1DAD0] rounded-lg p-6 max-w-xl space-y-4"
+                        className="bg-white border border-brand-pastel rounded-lg p-6 max-w-xl space-y-4"
                     >
-                        <h2 className="text-base font-bold text-[#3A4950]">Pengaturan WhatsApp Business</h2>
+                        <h2 className="text-base font-bold text-brand-black">Pengaturan WhatsApp Business</h2>
                         <div>
                             <label className="block text-xs font-semibold mb-1">Nomor WA Admin (Format 628...)</label>
                             <input
@@ -371,7 +371,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 required
                                 value={settingsForm.data.whatsapp_number}
                                 onChange={(e) => settingsForm.setData('whatsapp_number', e.target.value)}
-                                className="w-full h-10 px-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded-md"
+                                className="w-full h-10 px-3 text-sm bg-brand-white border border-brand-pastel rounded-md"
                             />
                         </div>
                         <div>
@@ -381,7 +381,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 required
                                 value={settingsForm.data.business_name}
                                 onChange={(e) => settingsForm.setData('business_name', e.target.value)}
-                                className="w-full h-10 px-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded-md"
+                                className="w-full h-10 px-3 text-sm bg-brand-white border border-brand-pastel rounded-md"
                             />
                         </div>
                         <div>
@@ -390,13 +390,13 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 type="text"
                                 value={settingsForm.data.business_address}
                                 onChange={(e) => settingsForm.setData('business_address', e.target.value)}
-                                className="w-full h-10 px-3 text-sm bg-[#FAFAF9] border border-[#E1DAD0] rounded-md"
+                                className="w-full h-10 px-3 text-sm bg-brand-white border border-brand-pastel rounded-md"
                             />
                         </div>
                         <button
                             type="submit"
                             disabled={settingsForm.processing}
-                            className="h-10 px-5 rounded-md bg-[#CA4C12] hover:bg-[#B03F0D] text-white text-sm font-semibold cursor-pointer"
+                            className="h-10 px-5 rounded-md bg-brand-orange hover:bg-brand-orange-hover text-white text-sm font-semibold cursor-pointer"
                         >
                             Simpan Pengaturan
                         </button>
@@ -409,7 +409,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                 <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
                     <form
                         onSubmit={submitItem}
-                        className="bg-white border border-[#E1DAD0] rounded-lg w-full max-w-lg p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+                        className="bg-white border border-brand-pastel rounded-lg w-full max-w-lg p-6 space-y-4 max-h-[90vh] overflow-y-auto"
                     >
                         <div className="flex items-center justify-between">
                             <h3 className="text-base font-bold">{editingItem ? 'Edit Alat' : 'Tambah Alat Baru'}</h3>
@@ -424,7 +424,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 <select
                                     value={itemForm.data.category_id}
                                     onChange={(e) => itemForm.setData('category_id', e.target.value)}
-                                    className="w-full h-9 px-2 text-sm border border-[#E1DAD0] rounded"
+                                    className="w-full h-9 px-2 text-sm border border-brand-pastel rounded"
                                 >
                                     {categories.map((c) => (
                                         <option key={c.id} value={c.id}>
@@ -439,7 +439,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                     type="text"
                                     value={itemForm.data.item_code}
                                     onChange={(e) => itemForm.setData('item_code', e.target.value)}
-                                    className="w-full h-9 px-2.5 text-sm border border-[#E1DAD0] rounded"
+                                    className="w-full h-9 px-2.5 text-sm border border-brand-pastel rounded"
                                 />
                             </div>
                         </div>
@@ -451,7 +451,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 required
                                 value={itemForm.data.name}
                                 onChange={(e) => itemForm.setData('name', e.target.value)}
-                                className="w-full h-9 px-2.5 text-sm border border-[#E1DAD0] rounded"
+                                className="w-full h-9 px-2.5 text-sm border border-brand-pastel rounded"
                             />
                         </div>
 
@@ -463,7 +463,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                     required
                                     value={itemForm.data.daily_price}
                                     onChange={(e) => itemForm.setData('daily_price', e.target.value)}
-                                    className="w-full h-9 px-2.5 text-sm border border-[#E1DAD0] rounded"
+                                    className="w-full h-9 px-2.5 text-sm border border-brand-pastel rounded"
                                 />
                             </div>
                             <div>
@@ -474,7 +474,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                     min={1}
                                     value={itemForm.data.stock_qty}
                                     onChange={(e) => itemForm.setData('stock_qty', e.target.value)}
-                                    className="w-full h-9 px-2.5 text-sm border border-[#E1DAD0] rounded"
+                                    className="w-full h-9 px-2.5 text-sm border border-brand-pastel rounded"
                                 />
                             </div>
                             <div>
@@ -484,7 +484,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                     required
                                     value={itemForm.data.unit}
                                     onChange={(e) => itemForm.setData('unit', e.target.value)}
-                                    className="w-full h-9 px-2.5 text-sm border border-[#E1DAD0] rounded"
+                                    className="w-full h-9 px-2.5 text-sm border border-brand-pastel rounded"
                                 />
                             </div>
                         </div>
@@ -505,7 +505,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 rows={2}
                                 value={itemForm.data.description}
                                 onChange={(e) => itemForm.setData('description', e.target.value)}
-                                className="w-full p-2 text-sm border border-[#E1DAD0] rounded"
+                                className="w-full p-2 text-sm border border-brand-pastel rounded"
                             />
                         </div>
 
@@ -515,7 +515,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 rows={3}
                                 value={itemForm.data.specifications}
                                 onChange={(e) => itemForm.setData('specifications', e.target.value)}
-                                className="w-full p-2 text-sm border border-[#E1DAD0] rounded"
+                                className="w-full p-2 text-sm border border-brand-pastel rounded"
                             />
                         </div>
 
@@ -523,14 +523,14 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                             <button
                                 type="button"
                                 onClick={() => setModalOpen(false)}
-                                className="h-9 px-4 rounded border border-[#E1DAD0] text-xs font-semibold cursor-pointer"
+                                className="h-9 px-4 rounded border border-brand-pastel text-xs font-semibold cursor-pointer"
                             >
                                 Batal
                             </button>
                             <button
                                 type="submit"
                                 disabled={itemForm.processing}
-                                className="h-9 px-4 rounded bg-[#CA4C12] text-white text-xs font-semibold cursor-pointer"
+                                className="h-9 px-4 rounded bg-brand-orange text-white text-xs font-semibold cursor-pointer"
                             >
                                 {itemForm.processing ? 'Menyimpan...' : 'Simpan'}
                             </button>
