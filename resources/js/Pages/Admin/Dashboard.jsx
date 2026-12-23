@@ -5,12 +5,15 @@ import { formatRupiah, normalizeWaPhone } from '../../lib/format';
 
 export default function Dashboard({ items = [], categories = [], inquiries = [], stats = {}, settings = {} }) {
     const { props } = usePage();
+    const ITEMS_PER_PAGE = 10;
     const [tab, setTab] = useState('items');
     const [search, setSearch] = useState('');
     const [categoryFilter, setCategoryFilter] = useState('all');
     const [statusFilter, setStatusFilter] = useState('all');
+    const [itemPage, setItemPage] = useState(1);
     const [inquirySearch, setInquirySearch] = useState('');
     const [inquiryStatusFilter, setInquiryStatusFilter] = useState('all');
+    const [inquiryPage, setInquiryPage] = useState(1);
     const [modalOpen, setModalOpen] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
 
@@ -60,6 +63,20 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
             (inq.customer_phone || '').toLowerCase().includes(q)
         );
     });
+
+    const totalItemPages = Math.max(1, Math.ceil(filteredItems.length / ITEMS_PER_PAGE));
+    const safeItemPage = Math.min(itemPage, totalItemPages);
+    const paginatedItems = filteredItems.slice(
+        (safeItemPage - 1) * ITEMS_PER_PAGE,
+        safeItemPage * ITEMS_PER_PAGE
+    );
+
+    const totalInquiryPages = Math.max(1, Math.ceil(filteredInquiries.length / ITEMS_PER_PAGE));
+    const safeInquiryPage = Math.min(inquiryPage, totalInquiryPages);
+    const paginatedInquiries = filteredInquiries.slice(
+        (safeInquiryPage - 1) * ITEMS_PER_PAGE,
+        safeInquiryPage * ITEMS_PER_PAGE
+    );
 
     const openCreateModal = () => {
         setEditingItem(null);
@@ -203,13 +220,19 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 <input
                                     type="text"
                                     value={search}
-                                    onChange={(e) => setSearch(e.target.value)}
+                                    onChange={(e) => {
+                                        setSearch(e.target.value);
+                                        setItemPage(1);
+                                    }}
                                     placeholder="Cari nama atau kode barang..."
                                     className="h-10 px-3 text-sm bg-white border border-brand-pastel rounded-md w-64 focus:outline-none focus:border-brand-orange"
                                 />
                                 <select
                                     value={categoryFilter}
-                                    onChange={(e) => setCategoryFilter(e.target.value)}
+                                    onChange={(e) => {
+                                        setCategoryFilter(e.target.value);
+                                        setItemPage(1);
+                                    }}
                                     className="h-10 px-3 text-xs font-semibold bg-white border border-brand-pastel rounded-md text-brand-black focus:outline-none focus:border-brand-orange cursor-pointer"
                                 >
                                     <option value="all">Semua Kategori</option>
@@ -221,7 +244,10 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 </select>
                                 <select
                                     value={statusFilter}
-                                    onChange={(e) => setStatusFilter(e.target.value)}
+                                    onChange={(e) => {
+                                        setStatusFilter(e.target.value);
+                                        setItemPage(1);
+                                    }}
                                     className="h-10 px-3 text-xs font-semibold bg-white border border-brand-pastel rounded-md text-brand-black focus:outline-none focus:border-brand-orange cursor-pointer"
                                 >
                                     <option value="all">Semua Status</option>
@@ -235,6 +261,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                             setSearch('');
                                             setCategoryFilter('all');
                                             setStatusFilter('all');
+                                            setItemPage(1);
                                         }}
                                         className="h-10 px-3 rounded-md border border-brand-pastel bg-white text-xs font-semibold text-brand-orange hover:border-brand-orange cursor-pointer"
                                     >
@@ -267,7 +294,14 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-brand-pastel text-sm">
-                                    {filteredItems.map((it) => (
+                                    {paginatedItems.length === 0 ? (
+                                        <tr>
+                                            <td colSpan={6} className="py-10 text-center text-xs text-brand-black/65">
+                                                Tidak ada alat yang sesuai filter.
+                                            </td>
+                                        </tr>
+                                    ) : (
+                                        paginatedItems.map((it) => (
                                         <tr key={it.id} className="hover:bg-brand-white/70">
                                             <td className="py-3 px-4">
                                                 <div className="flex items-center gap-3">
@@ -331,9 +365,52 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                                 </button>
                                             </td>
                                         </tr>
-                                    ))}
+                                        ))
+                                    )}
                                 </tbody>
                             </table>
+
+                            {/* Card Footer Pagination */}
+                            <div className="bg-brand-white border-t border-brand-pastel px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                                <span className="text-xs text-brand-black/70 tabular-nums">
+                                    Menampilkan{' '}
+                                    {filteredItems.length === 0 ? 0 : (safeItemPage - 1) * ITEMS_PER_PAGE + 1}–
+                                    {Math.min(safeItemPage * ITEMS_PER_PAGE, filteredItems.length)} dari{' '}
+                                    {filteredItems.length} unit
+                                </span>
+                                <div className="flex items-center gap-1.5">
+                                    <button
+                                        type="button"
+                                        disabled={safeItemPage <= 1}
+                                        onClick={() => setItemPage((p) => Math.max(1, p - 1))}
+                                        className="h-8 px-2.5 rounded border border-brand-pastel bg-white text-xs font-semibold text-brand-black disabled:opacity-40 cursor-pointer"
+                                    >
+                                        Prev
+                                    </button>
+                                    {Array.from({ length: totalItemPages }, (_, idx) => idx + 1).map((pageNum) => (
+                                        <button
+                                            key={pageNum}
+                                            type="button"
+                                            onClick={() => setItemPage(pageNum)}
+                                            className={`h-8 min-w-[32px] px-2 rounded text-xs font-semibold tabular-nums cursor-pointer ${
+                                                pageNum === safeItemPage
+                                                    ? 'bg-brand-orange text-white'
+                                                    : 'bg-white border border-brand-pastel text-brand-black hover:border-brand-orange'
+                                            }`}
+                                        >
+                                            {pageNum}
+                                        </button>
+                                    ))}
+                                    <button
+                                        type="button"
+                                        disabled={safeItemPage >= totalItemPages}
+                                        onClick={() => setItemPage((p) => Math.min(totalItemPages, p + 1))}
+                                        className="h-8 px-2.5 rounded border border-brand-pastel bg-white text-xs font-semibold text-brand-black disabled:opacity-40 cursor-pointer"
+                                    >
+                                        Next
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 )}
@@ -346,13 +423,19 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 <input
                                     type="text"
                                     value={inquirySearch}
-                                    onChange={(e) => setInquirySearch(e.target.value)}
+                                    onChange={(e) => {
+                                        setInquirySearch(e.target.value);
+                                        setInquiryPage(1);
+                                    }}
                                     placeholder="Cari kode, nama, atau no. WA..."
                                     className="h-10 px-3 text-sm bg-white border border-brand-pastel rounded-md w-64 focus:outline-none focus:border-brand-orange"
                                 />
                                 <select
                                     value={inquiryStatusFilter}
-                                    onChange={(e) => setInquiryStatusFilter(e.target.value)}
+                                    onChange={(e) => {
+                                        setInquiryStatusFilter(e.target.value);
+                                        setInquiryPage(1);
+                                    }}
                                     className="h-10 px-3 text-xs font-semibold bg-white border border-brand-pastel rounded-md text-brand-black focus:outline-none focus:border-brand-orange cursor-pointer"
                                 >
                                     <option value="all">Semua Status</option>
@@ -368,6 +451,7 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                         onClick={() => {
                                             setInquirySearch('');
                                             setInquiryStatusFilter('all');
+                                            setInquiryPage(1);
                                         }}
                                         className="h-10 px-3 rounded-md border border-brand-pastel bg-white text-xs font-semibold text-brand-orange hover:border-brand-orange cursor-pointer"
                                     >
@@ -393,14 +477,14 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-brand-pastel text-sm">
-                                {filteredInquiries.length === 0 ? (
+                                {paginatedInquiries.length === 0 ? (
                                     <tr>
                                         <td colSpan={6} className="py-10 text-center text-xs text-brand-black/65">
                                             Belum ada pesanan WhatsApp yang sesuai filter.
                                         </td>
                                     </tr>
                                 ) : (
-                                    filteredInquiries.map((inq) => (
+                                    paginatedInquiries.map((inq) => (
                                         <tr key={inq.id}>
                                             <td className="py-3 px-4 font-semibold text-xs tabular-nums">
                                                 {inq.inquiry_code}
@@ -456,6 +540,47 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                                 )}
                             </tbody>
                         </table>
+                        {filteredInquiries.length > 0 && (
+                            <div className="bg-brand-white border-t border-brand-pastel px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                                <span className="text-xs text-brand-black/70 tabular-nums">
+                                    Menampilkan {(safeInquiryPage - 1) * ITEMS_PER_PAGE + 1}–
+                                    {Math.min(safeInquiryPage * ITEMS_PER_PAGE, filteredInquiries.length)} dari{' '}
+                                    {filteredInquiries.length} pesanan
+                                </span>
+                                <div className="flex items-center gap-1.5">
+                                    <button
+                                        type="button"
+                                        disabled={safeInquiryPage <= 1}
+                                        onClick={() => setInquiryPage((p) => Math.max(1, p - 1))}
+                                        className="h-8 px-2.5 rounded border border-brand-pastel bg-white text-xs font-semibold text-brand-black disabled:opacity-40 cursor-pointer"
+                                    >
+                                        Prev
+                                    </button>
+                                    {Array.from({ length: totalInquiryPages }, (_, idx) => idx + 1).map((pageNum) => (
+                                        <button
+                                            key={pageNum}
+                                            type="button"
+                                            onClick={() => setInquiryPage(pageNum)}
+                                            className={`h-8 min-w-[32px] px-2 rounded text-xs font-semibold tabular-nums cursor-pointer ${
+                                                pageNum === safeInquiryPage
+                                                    ? 'bg-brand-orange text-white'
+                                                    : 'bg-white border border-brand-pastel text-brand-black hover:border-brand-orange'
+                                            }`}
+                                        >
+                                            {pageNum}
+                                        </button>
+                                    ))}
+                                    <button
+                                        type="button"
+                                        disabled={safeInquiryPage >= totalInquiryPages}
+                                        onClick={() => setInquiryPage((p) => Math.min(totalInquiryPages, p + 1))}
+                                        className="h-8 px-2.5 rounded border border-brand-pastel bg-white text-xs font-semibold text-brand-black disabled:opacity-40 cursor-pointer"
+                                    >
+                                        Next
+                                    </button>
+                                </div>
+                            </div>
+                        )}
                         </div>
                     </div>
                 )}
