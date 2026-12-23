@@ -1,6 +1,6 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { MessageCircle, Search, ShoppingBag, Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { LogOut, MessageCircle, Moon, Search, ShoppingBag, Sun, User, Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { normalizeWaPhone } from '../lib/format';
 
@@ -9,6 +9,18 @@ export default function PortalLayout({ children, initialSearch = '' }) {
     const { totalUnits } = useCart();
     const [search, setSearch] = useState(initialSearch);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [isDark, setIsDark] = useState(() =>
+        typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false
+    );
+
+    useEffect(() => {
+        document.documentElement.classList.toggle('dark', isDark);
+        try {
+            localStorage.setItem('alorent_theme', isDark ? 'dark' : 'light');
+        } catch {
+            // ignore storage errors
+        }
+    }, [isDark]);
 
     const waNumber = normalizeWaPhone(props?.site?.whatsappNumber || '628139498943');
     const waDirectUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(
@@ -101,6 +113,46 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                             </a>
                             <button
                                 type="button"
+                                onClick={() => setIsDark((prev) => !prev)}
+                                aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+                                title={isDark ? 'Mode Terang' : 'Mode Gelap'}
+                                className="h-9 px-2.5 rounded-full bg-white hover:bg-[#FAFAF9] border border-[#E1DAD0] text-[#3A4950] flex items-center gap-1.5 transition-colors cursor-pointer"
+                            >
+                                {isDark ? <Sun className="w-4 h-4 text-[#F59E0B]" /> : <Moon className="w-4 h-4" />}
+                                <span className="hidden lg:inline text-[11px] font-semibold">
+                                    {isDark ? 'Terang' : 'Gelap'}
+                                </span>
+                            </button>
+                            {props?.auth?.user ? (
+                                <div className="hidden sm:flex items-center gap-1.5">
+                                    <Link
+                                        href={props.auth.user.role === 'admin' ? '/admin' : '/catalog'}
+                                        className="h-9 px-3 rounded bg-white hover:bg-[#FAFAF9] border border-[#E1DAD0] text-[#3A4950] flex items-center gap-1.5 text-[12px] font-semibold transition-colors"
+                                    >
+                                        <User className="w-3.5 h-3.5" />
+                                        <span className="max-w-[110px] truncate">{props.auth.user.name}</span>
+                                    </Link>
+                                    <button
+                                        type="button"
+                                        onClick={() => router.post('/portal/logout')}
+                                        title="Keluar"
+                                        aria-label="Keluar"
+                                        className="w-9 h-9 rounded bg-white hover:bg-[#FAFAF9] border border-[#E1DAD0] text-[#3A4950] flex items-center justify-center transition-colors cursor-pointer"
+                                    >
+                                        <LogOut className="w-3.5 h-3.5" />
+                                    </button>
+                                </div>
+                            ) : (
+                                <Link
+                                    href="/portal/login"
+                                    className="h-9 px-3 rounded bg-[#CA4C12] hover:bg-[#B03F0D] text-[#FAFAF9] text-[12px] font-semibold flex items-center gap-1.5 transition-colors"
+                                >
+                                    <User className="w-3.5 h-3.5" />
+                                    <span>Masuk</span>
+                                </Link>
+                            )}
+                            <button
+                                type="button"
                                 onClick={() => setMobileOpen(!mobileOpen)}
                                 className="md:hidden w-9 h-9 rounded border border-[#E1DAD0] bg-white text-[#3A4950] flex items-center justify-center"
                                 aria-label="Toggle menu"
@@ -146,7 +198,7 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                 )}
             </header>
 
-            <main className="flex-1">{children}</main>
+            <main key={url.split('?')[0]} className="flex-1 alorent-page-enter">{children}</main>
 
             {/* Footer */}
             <footer className="bg-[#3A4950] text-[#FAFAF9] border-t border-[#E1DAD0] mt-14">
@@ -173,7 +225,11 @@ export default function PortalLayout({ children, initialSearch = '' }) {
                     </div>
                     <div className="space-y-2.5">
                         <h4 className="text-xs font-semibold uppercase tracking-wider text-[#E1DAD0]">Kontak Cepat</h4>
-                        <p className="text-sm text-[#FAFAF9]/85 tabular-nums">WhatsApp: +{waNumber}</p>
+                        <p className="text-sm text-[#FAFAF9]/85">
+                            <a href={waDirectUrl} target="_blank" rel="noreferrer" className="hover:text-white hover:underline">
+                                WhatsApp: {props?.site?.businessName || 'Alorent Camera & Equipment Rental'}
+                            </a>
+                        </p>
                         <p className="text-sm text-[#FAFAF9]/85">Instagram: @alorentcamera</p>
                         <p className="text-sm text-[#FAFAF9]/85">Domain: alorent.store</p>
                     </div>
