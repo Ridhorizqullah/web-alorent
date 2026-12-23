@@ -5,15 +5,17 @@ import { formatRupiah, normalizeWaPhone } from '../../lib/format';
 
 export default function Dashboard({ items = [], categories = [], inquiries = [], stats = {}, settings = {} }) {
     const { props } = usePage();
-    const ITEMS_PER_PAGE = 10;
+    const LIMIT_LISTS = [10, 25, 50, 100];
     const [tab, setTab] = useState('items');
     const [search, setSearch] = useState('');
     const [categoryFilter, setCategoryFilter] = useState('all');
     const [statusFilter, setStatusFilter] = useState('all');
     const [itemPage, setItemPage] = useState(1);
+    const [itemLimit, setItemLimit] = useState(10);
     const [inquirySearch, setInquirySearch] = useState('');
     const [inquiryStatusFilter, setInquiryStatusFilter] = useState('all');
     const [inquiryPage, setInquiryPage] = useState(1);
+    const [inquiryLimit, setInquiryLimit] = useState(10);
     const [modalOpen, setModalOpen] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
 
@@ -64,18 +66,18 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
         );
     });
 
-    const totalItemPages = Math.max(1, Math.ceil(filteredItems.length / ITEMS_PER_PAGE));
+    const totalItemPages = Math.max(1, Math.ceil(filteredItems.length / itemLimit));
     const safeItemPage = Math.min(itemPage, totalItemPages);
     const paginatedItems = filteredItems.slice(
-        (safeItemPage - 1) * ITEMS_PER_PAGE,
-        safeItemPage * ITEMS_PER_PAGE
+        (safeItemPage - 1) * itemLimit,
+        safeItemPage * itemLimit
     );
 
-    const totalInquiryPages = Math.max(1, Math.ceil(filteredInquiries.length / ITEMS_PER_PAGE));
+    const totalInquiryPages = Math.max(1, Math.ceil(filteredInquiries.length / inquiryLimit));
     const safeInquiryPage = Math.min(inquiryPage, totalInquiryPages);
     const paginatedInquiries = filteredInquiries.slice(
-        (safeInquiryPage - 1) * ITEMS_PER_PAGE,
-        safeInquiryPage * ITEMS_PER_PAGE
+        (safeInquiryPage - 1) * inquiryLimit,
+        safeInquiryPage * inquiryLimit
     );
 
     const openCreateModal = () => {
@@ -372,12 +374,34 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
 
                             {/* Card Footer Pagination */}
                             <div className="bg-brand-white border-t border-brand-pastel px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                                <span className="text-xs text-brand-black/70 tabular-nums">
-                                    Menampilkan{' '}
-                                    {filteredItems.length === 0 ? 0 : (safeItemPage - 1) * ITEMS_PER_PAGE + 1}–
-                                    {Math.min(safeItemPage * ITEMS_PER_PAGE, filteredItems.length)} dari{' '}
-                                    {filteredItems.length} unit
-                                </span>
+                                <div className="flex flex-wrap items-center gap-3">
+                                    <div className="flex items-center gap-2">
+                                        <label htmlFor="item-limit" className="text-xs font-semibold text-brand-black">
+                                            Limit
+                                        </label>
+                                        <select
+                                            id="item-limit"
+                                            value={itemLimit}
+                                            onChange={(e) => {
+                                                setItemLimit(Number(e.target.value));
+                                                setItemPage(1);
+                                            }}
+                                            className="h-8 px-2 text-xs font-semibold bg-white border border-brand-pastel rounded text-brand-black focus:outline-none focus:border-brand-orange cursor-pointer tabular-nums"
+                                        >
+                                            {LIMIT_LISTS.map((limit) => (
+                                                <option key={limit} value={limit}>
+                                                    {limit}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <span className="text-xs text-brand-black/70 tabular-nums">
+                                        Menampilkan{' '}
+                                        {filteredItems.length === 0 ? 0 : (safeItemPage - 1) * itemLimit + 1}–
+                                        {Math.min(safeItemPage * itemLimit, filteredItems.length)} dari{' '}
+                                        {filteredItems.length} unit
+                                    </span>
+                                </div>
                                 <div className="flex items-center gap-1.5">
                                     <button
                                         type="button"
@@ -542,11 +566,33 @@ export default function Dashboard({ items = [], categories = [], inquiries = [],
                         </table>
                         {filteredInquiries.length > 0 && (
                             <div className="bg-brand-white border-t border-brand-pastel px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                                <span className="text-xs text-brand-black/70 tabular-nums">
-                                    Menampilkan {(safeInquiryPage - 1) * ITEMS_PER_PAGE + 1}–
-                                    {Math.min(safeInquiryPage * ITEMS_PER_PAGE, filteredInquiries.length)} dari{' '}
-                                    {filteredInquiries.length} pesanan
-                                </span>
+                                <div className="flex flex-wrap items-center gap-3">
+                                    <div className="flex items-center gap-2">
+                                        <label htmlFor="inquiry-limit" className="text-xs font-semibold text-brand-black">
+                                            Limit
+                                        </label>
+                                        <select
+                                            id="inquiry-limit"
+                                            value={inquiryLimit}
+                                            onChange={(e) => {
+                                                setInquiryLimit(Number(e.target.value));
+                                                setInquiryPage(1);
+                                            }}
+                                            className="h-8 px-2 text-xs font-semibold bg-white border border-brand-pastel rounded text-brand-black focus:outline-none focus:border-brand-orange cursor-pointer tabular-nums"
+                                        >
+                                            {LIMIT_LISTS.map((limit) => (
+                                                <option key={limit} value={limit}>
+                                                    {limit}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <span className="text-xs text-brand-black/70 tabular-nums">
+                                        Menampilkan {(safeInquiryPage - 1) * inquiryLimit + 1}–
+                                        {Math.min(safeInquiryPage * inquiryLimit, filteredInquiries.length)} dari{' '}
+                                        {filteredInquiries.length} pesanan
+                                    </span>
+                                </div>
                                 <div className="flex items-center gap-1.5">
                                     <button
                                         type="button"
