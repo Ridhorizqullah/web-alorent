@@ -5,6 +5,15 @@ export function formatRupiah(amount) {
     return 'Rp ' + num.toLocaleString('id-ID');
 }
 
+export function getEffectiveDailyPrice(item) {
+    const base = Number(item?.daily_price) || 0;
+    const discount = Number(item?.discount_percent) || 0;
+    if (discount > 0 && discount <= 90) {
+        return Math.round((base * (100 - discount)) / 100);
+    }
+    return base;
+}
+
 export function calculateRentalSubtotal(dailyPrice, quantity = 1, durationDays = 1) {
     const price = Math.max(0, Number(dailyPrice) || 0);
     const qty = Math.max(1, Number(quantity) || 1);

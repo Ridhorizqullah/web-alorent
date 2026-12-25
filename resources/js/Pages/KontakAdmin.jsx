@@ -1,5 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { ArrowRight, MessageCircle, ExternalLink } from 'lucide-react';
+import { ExternalLink, MapPin, MessageCircle } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import PortalLayout from '../Components/PortalLayout';
 import { buildContactWaMessage, buildWhatsAppUrl } from '../lib/format';
@@ -24,6 +24,8 @@ export default function KontakAdmin() {
         waNumber,
         'Halo Admin Alorent, saya ingin konsultasi mengenai penyewaan alat.'
     );
+    const mapsQuery = encodeURIComponent(props?.site?.businessAddress || 'Studio Alorent Camera');
+    const mapsUrl = props?.site?.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 
     const [senderName, setSenderName] = useState('');
     const [purpose, setPurpose] = useState(INQUIRY_PURPOSES[0]);
@@ -113,13 +115,15 @@ export default function KontakAdmin() {
                                     <span>Chat Admin Sekarang</span>
                                 </a>
 
-                                <Link
-                                    href="/syarat-sewa"
-                                    className="inline-flex items-center justify-center gap-1 h-9 px-3 rounded-[6px] bg-white hover:bg-[#F8F9FA] border border-[#E5E7EB] text-[#1F2937] text-[12px] font-semibold transition-colors"
+                                <a
+                                    href={mapsUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-[6px] bg-white hover:bg-[#F8F9FA] border border-[#E5E7EB] text-[#1F2937] text-[12px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D00]"
                                 >
-                                    <span>Syarat Sewa</span>
-                                    <ArrowRight className="w-3.5 h-3.5 text-[#4B5563]" />
-                                </Link>
+                                    <MapPin className="w-3.5 h-3.5 text-brand-orange" />
+                                    <span>Buka Maps</span>
+                                </a>
                             </div>
                         </div>
 
@@ -192,14 +196,26 @@ export default function KontakAdmin() {
 
                                 <div className="px-4 py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
                                     <dt className="sm:col-span-4 text-[12px] font-semibold text-[#374151]">
-                                        Pickup &amp; Return
+                                        Lokasi &amp; Pickup
                                     </dt>
-                                    <dd className="sm:col-span-8 space-y-0.5">
-                                        <div className="text-[13px] font-semibold text-[#111827]">
-                                            Studio Alorent Camera
+                                    <dd className="sm:col-span-8 space-y-1">
+                                        <div className="flex flex-wrap items-center gap-2.5">
+                                            <span className="text-[13px] font-semibold text-[#111827]">
+                                                {props?.site?.businessAddress || 'Studio Alorent Camera'}
+                                            </span>
+                                            <a
+                                                href={mapsUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#C23B00] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D00]"
+                                            >
+                                                <MapPin className="w-3.5 h-3.5" />
+                                                <span>Buka Google Maps</span>
+                                                <ExternalLink className="w-3 h-3" />
+                                            </a>
                                         </div>
                                         <p className="text-[12px] text-[#4B5563] tabular-nums">
-                                            Share-loc dikirim setelah verifikasi WA; batas konfirmasi same-day pickup pukul 19.00 WIB.
+                                            Alamat detail &amp; titik Maps akan diperbarui; batas konfirmasi same-day pickup pukul 19.00 WIB.
                                         </p>
                                     </dd>
                                 </div>

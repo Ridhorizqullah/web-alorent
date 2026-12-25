@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\AdminFeatureController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\InquiryController;
@@ -44,10 +45,37 @@ Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::get('/inquiries', [AdminController::class, 'inquiries'])->name('inquiries');
     Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
+
+    // Items & Gallery
     Route::post('/items', [AdminController::class, 'storeItem'])->name('items.store');
     Route::post('/items/{item}', [AdminController::class, 'updateItem'])->name('items.update');
     Route::patch('/items/{item}/toggle', [AdminController::class, 'toggleAvailability'])->name('items.toggle');
     Route::delete('/items/{item}', [AdminController::class, 'destroyItem'])->name('items.destroy');
+    Route::delete('/item-images/{itemImage}', [AdminController::class, 'destroyItemImage'])->name('item-images.destroy');
+
+    // Categories
+    Route::post('/categories', [AdminController::class, 'storeCategory'])->name('categories.store');
+    Route::patch('/categories/{category}', [AdminController::class, 'updateCategory'])->name('categories.update');
+    Route::delete('/categories/{category}', [AdminController::class, 'destroyCategory'])->name('categories.destroy');
+
+    // Inquiries & Invoice
     Route::patch('/inquiries/{inquiry}/status', [AdminController::class, 'updateInquiryStatus'])->name('inquiries.status');
+    Route::get('/inquiries/{inquiry}/invoice', [AdminFeatureController::class, 'invoice'])->name('inquiries.invoice');
+    Route::patch('/inquiries/{inquiry}/invoice', [AdminFeatureController::class, 'updateInvoice'])->name('inquiries.invoice.update');
+
+    // Promotions
+    Route::get('/promotions', [AdminFeatureController::class, 'promotions'])->name('promotions');
+    Route::post('/promotions', [AdminFeatureController::class, 'storePromotion'])->name('promotions.store');
+    Route::post('/promotions/{promotion}', [AdminFeatureController::class, 'updatePromotion'])->name('promotions.update');
+    Route::patch('/promotions/{promotion}/toggle', [AdminFeatureController::class, 'togglePromotion'])->name('promotions.toggle');
+    Route::delete('/promotions/{promotion}', [AdminFeatureController::class, 'destroyPromotion'])->name('promotions.destroy');
+
+    // Analytics & Calendar
+    Route::get('/analytics', [AdminFeatureController::class, 'analytics'])->name('analytics');
+    Route::get('/calendar', [AdminFeatureController::class, 'calendar'])->name('calendar');
+    Route::post('/schedules', [AdminFeatureController::class, 'storeSchedule'])->name('schedules.store');
+    Route::patch('/schedules/{schedule}', [AdminFeatureController::class, 'updateSchedule'])->name('schedules.update');
+    Route::delete('/schedules/{schedule}', [AdminFeatureController::class, 'destroySchedule'])->name('schedules.destroy');
+
     Route::post('/settings', [AdminController::class, 'updateSettings'])->name('settings.update');
 });

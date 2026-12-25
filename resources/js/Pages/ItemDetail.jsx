@@ -5,7 +5,7 @@ import EquipmentCard from '../Components/EquipmentCard';
 import PortalLayout from '../Components/PortalLayout';
 import StockBadge from '../Components/StockBadge';
 import { useCart } from '../context/CartContext';
-import { calculateRentalSubtotal, formatRupiah } from '../lib/format';
+import { calculateRentalSubtotal, formatRupiah, getEffectiveDailyPrice } from '../lib/format';
 
 export default function ItemDetail({ item, relatedItems = [] }) {
     const { addItem } = useCart();
@@ -16,7 +16,8 @@ export default function ItemDetail({ item, relatedItems = [] }) {
     const [activeTab, setActiveTab] = useState('detail');
 
     const maxStock = Math.max(1, Number(item.stock_qty) || 1);
-    const subtotal = calculateRentalSubtotal(item.daily_price, qty, days);
+    const effectivePrice = getEffectiveDailyPrice(item);
+    const subtotal = calculateRentalSubtotal(effectivePrice, qty, days);
 
     const rawSpecLines = (item.specifications || '')
         .split('\n')
@@ -83,8 +84,8 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                 {/* Top Product Hero: Photo (7/12) + Calculator (5/12) */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div className="lg:col-span-7">
-                        <div className="bg-white border border-brand-pastel rounded-lg p-6">
-                            <div className="aspect-[4/3] bg-brand-white border border-brand-pastel rounded flex items-center justify-center overflow-hidden">
+                        <div className="bg-white border border-brand-pastel rounded-2xl p-6">
+                            <div className="aspect-4/3 bg-brand-white border border-brand-pastel rounded-xl flex items-center justify-center overflow-hidden">
                                 {item.image_path ? (
                                     <img
                                         src={item.image_path}
@@ -101,11 +102,21 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                     </div>
 
                     <div className="lg:col-span-5 space-y-4">
-                        <div className="bg-white border border-brand-pastel rounded-lg p-6 space-y-5">
+                        <div className="bg-white border border-brand-pastel rounded-2xl p-6 space-y-5">
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="px-2.5 py-1 rounded text-xs font-semibold bg-brand-pastel/50 text-brand-black">
+                                <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-pastel/50 text-brand-black">
                                     {item.category?.name}
                                 </span>
+                                {item.is_new && (
+                                    <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-[#0EA5E9] text-white">
+                                        NEW
+                                    </span>
+                                )}
+                                {Number(item.discount_percent) > 0 && (
+                                    <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-[#FACC15] text-[#111827] tabular-nums">
+                                        DISKON {item.discount_percent}%
+                                    </span>
+                                )}
                                 <StockBadge
                                     available={item.is_available}
                                     label={item.is_available ? `Tersedia • ${item.stock_qty} ${item.unit}` : 'Sedang Disewa'}
@@ -115,11 +126,16 @@ export default function ItemDetail({ item, relatedItems = [] }) {
 
                             <div>
                                 <h1 className="text-2xl font-bold tracking-tight text-brand-black">{item.name}</h1>
-                                <div className="mt-2 flex items-baseline gap-1.5">
+                                <div className="mt-2 flex items-baseline gap-2 flex-wrap">
                                     <span className="text-3xl font-bold text-brand-orange tabular-nums">
-                                        {formatRupiah(item.daily_price)}
+                                        {formatRupiah(effectivePrice)}
                                     </span>
                                     <span className="text-sm text-brand-black/70">/ hari</span>
+                                    {effectivePrice < Number(item.daily_price) && (
+                                        <span className="text-sm text-brand-black/45 line-through tabular-nums">
+                                            {formatRupiah(item.daily_price)}
+                                        </span>
+                                    )}
                                 </div>
                             </div>
 
@@ -130,11 +146,11 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                         <label className="block text-xs font-semibold text-brand-black mb-1.5">
                                             Jumlah ({item.unit})
                                         </label>
-                                        <div className="flex items-center justify-between h-10 px-2 bg-brand-white border border-brand-pastel rounded">
+                                        <div className="flex items-center justify-between h-10 px-2 bg-brand-white border border-brand-pastel rounded-xl">
                                             <button
                                                 type="button"
                                                 onClick={() => setQty((q) => Math.max(1, q - 1))}
-                                                className="w-7 h-7 flex items-center justify-center rounded bg-white border border-brand-pastel cursor-pointer"
+                                                className="w-7 h-7 flex items-center justify-center rounded-lg bg-white border border-brand-pastel cursor-pointer"
                                             >
                                                 <Minus className="w-3.5 h-3.5" />
                                             </button>
@@ -142,7 +158,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                             <button
                                                 type="button"
                                                 onClick={() => setQty((q) => Math.min(maxStock, q + 1))}
-                                                className="w-7 h-7 flex items-center justify-center rounded bg-white border border-brand-pastel text-brand-orange cursor-pointer"
+                                                className="w-7 h-7 flex items-center justify-center rounded-lg bg-white border border-brand-pastel text-brand-orange cursor-pointer"
                                             >
                                                 <Plus className="w-3.5 h-3.5" />
                                             </button>
@@ -153,11 +169,11 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                         <label className="block text-xs font-semibold text-brand-black mb-1.5">
                                             Durasi Sewa (Hari)
                                         </label>
-                                        <div className="flex items-center justify-between h-10 px-2 bg-brand-white border border-brand-pastel rounded">
+                                        <div className="flex items-center justify-between h-10 px-2 bg-brand-white border border-brand-pastel rounded-xl">
                                             <button
                                                 type="button"
                                                 onClick={() => setDays((d) => Math.max(1, d - 1))}
-                                                className="w-7 h-7 flex items-center justify-center rounded bg-white border border-brand-pastel cursor-pointer"
+                                                className="w-7 h-7 flex items-center justify-center rounded-lg bg-white border border-brand-pastel cursor-pointer"
                                             >
                                                 <Minus className="w-3.5 h-3.5" />
                                             </button>
@@ -165,7 +181,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                             <button
                                                 type="button"
                                                 onClick={() => setDays((d) => Math.min(90, d + 1))}
-                                                className="w-7 h-7 flex items-center justify-center rounded bg-white border border-brand-pastel text-brand-orange cursor-pointer"
+                                                className="w-7 h-7 flex items-center justify-center rounded-lg bg-white border border-brand-pastel text-brand-orange cursor-pointer"
                                             >
                                                 <Plus className="w-3.5 h-3.5" />
                                             </button>
@@ -183,16 +199,16 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                             type="date"
                                             value={startDate}
                                             onChange={(e) => setStartDate(e.target.value)}
-                                            className="w-full h-10 pl-10 pr-3 text-sm bg-brand-white border border-brand-pastel rounded focus:outline-none focus:border-brand-orange"
+                                            className="w-full h-10 pl-10 pr-3 text-sm bg-brand-white border border-brand-pastel rounded-xl focus:outline-none focus:border-brand-orange"
                                         />
                                     </div>
                                 </div>
 
-                                <div className="p-4 rounded bg-brand-pastel/35 border border-brand-pastel flex items-center justify-between">
+                                <div className="p-4 rounded-xl bg-brand-pastel/35 border border-brand-pastel flex items-center justify-between">
                                     <div>
                                         <div className="text-xs font-bold text-brand-black">Estimasi Subtotal</div>
                                         <div className="text-[11px] text-brand-black/70 tabular-nums">
-                                            {qty} {item.unit} × {days} hari × {formatRupiah(item.daily_price)}
+                                            {qty} {item.unit} × {days} hari × {formatRupiah(effectivePrice)}
                                         </div>
                                     </div>
                                     <div className="text-xl font-bold text-brand-orange tabular-nums">
@@ -205,7 +221,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                         type="button"
                                         disabled={!item.is_available}
                                         onClick={handleAddToCart}
-                                        className={`w-full h-11 rounded text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                                        className={`w-full h-11 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                                             !item.is_available
                                                 ? 'bg-brand-pastel text-brand-black/50 cursor-not-allowed'
                                                 : added
@@ -227,7 +243,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                         type="button"
                                         disabled={!item.is_available}
                                         onClick={handleDirectCheckout}
-                                        className="w-full h-11 rounded bg-[#16A34A] hover:bg-[#15803D] disabled:opacity-50 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                                        className="w-full h-11 rounded-xl bg-[#16A34A] hover:bg-[#15803D] disabled:opacity-50 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                                     >
                                         <MessageCircle className="w-4 h-4" />
                                         <span>Sewa Langsung via WhatsApp</span>
@@ -236,7 +252,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                             </div>
                         </div>
 
-                        <div className="bg-white border border-brand-pastel rounded-lg p-4 flex items-start gap-3 text-xs text-brand-black/80">
+                        <div className="bg-white border border-brand-pastel rounded-2xl p-4 flex items-start gap-3 text-xs text-brand-black/80">
                             <ShieldCheck className="w-5 h-5 text-[#059669] shrink-0" />
                             <span>
                                 Tanpa pembayaran online di website — konfirmasi ketersediaan jadwal &amp; pembayaran
@@ -293,6 +309,32 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                         ))}
                                     </ul>
                                 )}
+
+                                {Array.isArray(item.images) && item.images.length > 0 && (
+                                    <div className="pt-4 space-y-2.5">
+                                        <h3 className="text-xs font-bold uppercase tracking-wider text-brand-black/75">
+                                            GALERI FOTO UNIT
+                                        </h3>
+                                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                            {item.images.map((img) => (
+                                                <a
+                                                    key={img.id}
+                                                    href={img.image_path}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="block aspect-4/3 rounded-xl overflow-hidden bg-white border border-brand-pastel hover:border-brand-orange transition-colors"
+                                                >
+                                                    <img
+                                                        src={img.image_path}
+                                                        alt={img.caption || item.name}
+                                                        loading="lazy"
+                                                        className="w-full h-full object-cover"
+                                                    />
+                                                </a>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Right: SPECIFICATIONS Table */}
@@ -300,7 +342,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                                 <h2 className="text-xs font-bold uppercase tracking-wider text-brand-black">
                                     SPECIFICATIONS
                                 </h2>
-                                <div className="bg-white border border-brand-pastel rounded-lg overflow-hidden divide-y divide-brand-pastel">
+                                <div className="bg-white border border-brand-pastel rounded-2xl overflow-hidden divide-y divide-brand-pastel">
                                     {baseSpecRows.map((row, idx) => (
                                         <div key={idx} className="grid grid-cols-12 px-4 py-3 text-xs sm:text-sm gap-3">
                                             <div className="col-span-5 text-brand-black/65 font-medium">{row.label}</div>
@@ -313,7 +355,7 @@ export default function ItemDetail({ item, relatedItems = [] }) {
                             </div>
                         </div>
                     ) : (
-                        <div className="bg-white border border-brand-pastel rounded-lg p-6 max-w-2xl space-y-3">
+                        <div className="bg-white border border-brand-pastel rounded-2xl p-6 max-w-2xl space-y-3">
                             <h2 className="text-xs font-bold uppercase tracking-wider text-brand-black">
                                 KELENGKAPAN PAKET SEWA
                             </h2>

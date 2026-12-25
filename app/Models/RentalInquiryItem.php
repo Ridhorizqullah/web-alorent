@@ -15,12 +15,14 @@ class RentalInquiryItem extends Model
         'item_name_snapshot',
         'daily_price_snapshot',
         'quantity',
+        'discount_percent',
         'subtotal',
     ];
 
     protected $casts = [
         'daily_price_snapshot' => 'integer',
         'quantity' => 'integer',
+        'discount_percent' => 'integer',
         'subtotal' => 'integer',
     ];
 

@@ -31,22 +31,12 @@ export default function PortalAuthShell({ children }) {
                 }}
             >
                 <div>
-                    <Link href="/" className="min-w-[132px] inline-flex items-center gap-2.5 shrink-0">
-                        <svg
-                            viewBox="0 0 34 32"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="w-8 h-7 shrink-0"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M11 2C11 0.89543 11.8954 0 13 0H21C22.1046 0 23 0.89543 23 2V4H29C31.7614 4 34 6.23858 34 9V11.2C32.2 10.4 30.2 10 28 10C21.3726 10 16 15.3726 16 22C16 25.3 17.3 28.3 19.5 30.5C19.3 30.5 19.1 30.5 19 30.5H5C2.23858 30.5 0 28.2614 0 25.5V9C0 6.23858 2.23858 4 5 4H11V2ZM10 9.5C8.61929 9.5 7.5 10.6193 7.5 12C7.5 13.3807 8.61929 14.5 10 14.5C11.3807 14.5 12.5 13.3807 12.5 12C12.5 10.6193 11.3807 9.5 10 9.5Z"
-                                fill="#FF4D00"
-                            />
-                        </svg>
-                        <span className="text-[19px] font-extrabold tracking-tight text-white leading-none">
-                            ALORENT<span className="text-brand-orange">.</span>
-                        </span>
+                    <Link href="/" className="inline-flex items-center gap-2.5 shrink-0">
+                        <img
+                            src="/images/logo/alorent-logo.png"
+                            alt="Alorent"
+                            className="h-10 w-auto object-contain bg-white rounded-lg px-2 py-1"
+                        />
                     </Link>
                 </div>
 

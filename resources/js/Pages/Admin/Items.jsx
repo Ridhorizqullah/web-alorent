@@ -13,7 +13,10 @@ export default function Items({ items = [], categories = [], stats = {} }) {
     const [page, setPage] = useState(1);
     const [limit, setLimit] = useState(10);
     const [modalOpen, setModalOpen] = useState(false);
+    const [categoryPanelOpen, setCategoryPanelOpen] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
+
+    const categoryForm = useForm({ name: '', sort_order: '' });
 
     const itemForm = useForm({
         category_id: categories[0]?.id || '',
@@ -25,7 +28,10 @@ export default function Items({ items = [], categories = [], stats = {} }) {
         description: '',
         specifications: '',
         is_available: true,
+        is_new: false,
+        discount_percent: '',
         image: null,
+        gallery_images: [],
     });
 
     const filteredItems = items.filter((it) => {
@@ -59,7 +65,10 @@ export default function Items({ items = [], categories = [], stats = {} }) {
             description: '',
             specifications: '',
             is_available: true,
+            is_new: false,
+            discount_percent: '',
             image: null,
+            gallery_images: [],
         });
         setModalOpen(true);
     };
@@ -76,7 +85,10 @@ export default function Items({ items = [], categories = [], stats = {} }) {
             description: it.description || '',
             specifications: it.specifications || '',
             is_available: Boolean(it.is_available),
+            is_new: Boolean(it.is_new),
+            discount_percent: it.discount_percent ?? '',
             image: null,
+            gallery_images: [],
         });
         setModalOpen(true);
     };
@@ -150,14 +162,93 @@ export default function Items({ items = [], categories = [], stats = {} }) {
                             {filteredItems.length} / {items.length} unit
                         </span>
                     </div>
-                    <button
-                        type="button"
-                        onClick={openCreateModal}
-                        className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md bg-brand-orange hover:bg-brand-orange-hover text-white text-xs font-semibold cursor-pointer"
-                    >
-                        <Plus className="w-4 h-4" /> Tambah Alat Baru
-                    </button>
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => setCategoryPanelOpen((v) => !v)}
+                            className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-md border border-brand-pastel bg-white hover:border-brand-orange text-brand-black text-xs font-semibold cursor-pointer"
+                        >
+                            Kelola Kategori ({categories.length})
+                        </button>
+                        <button
+                            type="button"
+                            onClick={openCreateModal}
+                            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md bg-brand-orange hover:bg-brand-orange-hover text-white text-xs font-semibold cursor-pointer"
+                        >
+                            <Plus className="w-4 h-4" /> Tambah Alat Baru
+                        </button>
+                    </div>
                 </div>
+
+                {categoryPanelOpen && (
+                    <div className="bg-white border border-brand-pastel rounded-lg p-4 space-y-3">
+                        <div className="flex flex-wrap items-end gap-2">
+                            <div className="flex-1 min-w-[200px]">
+                                <label className="block text-xs font-semibold mb-1">Nama Kategori Baru</label>
+                                <input
+                                    type="text"
+                                    value={categoryForm.data.name}
+                                    onChange={(e) => categoryForm.setData('name', e.target.value)}
+                                    placeholder="Contoh: Drone & FPV"
+                                    className="w-full h-9 px-3 text-sm border border-brand-pastel rounded-md"
+                                />
+                            </div>
+                            <div className="w-24">
+                                <label className="block text-xs font-semibold mb-1">Urutan</label>
+                                <input
+                                    type="number"
+                                    min={0}
+                                    value={categoryForm.data.sort_order}
+                                    onChange={(e) => categoryForm.setData('sort_order', e.target.value)}
+                                    placeholder="0"
+                                    className="w-full h-9 px-2.5 text-sm border border-brand-pastel rounded-md"
+                                />
+                            </div>
+                            <button
+                                type="button"
+                                disabled={categoryForm.processing || !categoryForm.data.name.trim()}
+                                onClick={() =>
+                                    categoryForm.post('/admin/categories', {
+                                        preserveScroll: true,
+                                        onSuccess: () => categoryForm.reset(),
+                                    })
+                                }
+                                className="h-9 px-4 rounded-md bg-brand-orange text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                            >
+                                + Tambah Kategori
+                            </button>
+                        </div>
+                        {categoryForm.errors.category && (
+                            <p className="text-xs text-[#DC2626]">{categoryForm.errors.category}</p>
+                        )}
+                        <div className="flex flex-wrap gap-2 pt-1">
+                            {categories.map((cat) => (
+                                <span
+                                    key={cat.id}
+                                    className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-brand-white border border-brand-pastel text-xs font-medium"
+                                >
+                                    <span>
+                                        {cat.name} ({cat.items_count ?? 0})
+                                    </span>
+                                    {(cat.items_count ?? 0) === 0 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                if (confirm(`Hapus kategori ${cat.name}?`)) {
+                                                    router.delete(`/admin/categories/${cat.id}`, { preserveScroll: true });
+                                                }
+                                            }}
+                                            className="text-[#DC2626] hover:underline cursor-pointer"
+                                            aria-label={`Hapus ${cat.name}`}
+                                        >
+                                            ×
+                                        </button>
+                                    )}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
                 <div className="bg-white border border-brand-pastel rounded-lg overflow-x-auto">
                     <table className="w-full text-left border-collapse">
@@ -403,14 +494,81 @@ export default function Items({ items = [], categories = [], stats = {} }) {
                             </div>
                         </div>
 
+                        <div className="grid grid-cols-2 gap-3 items-center">
+                            <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={Boolean(itemForm.data.is_new)}
+                                    onChange={(e) => itemForm.setData('is_new', e.target.checked)}
+                                />
+                                <span>Tandai Badge NEW</span>
+                            </label>
+                            <div>
+                                <label className="block text-xs font-semibold mb-1">Diskon Promo (%)</label>
+                                <input
+                                    type="number"
+                                    min={0}
+                                    max={90}
+                                    value={itemForm.data.discount_percent}
+                                    onChange={(e) => itemForm.setData('discount_percent', e.target.value)}
+                                    placeholder="0"
+                                    className="w-full h-9 px-2.5 text-sm border border-brand-pastel rounded"
+                                />
+                            </div>
+                        </div>
+
                         <div>
-                            <label className="block text-xs font-semibold mb-1">Foto Alat</label>
+                            <label className="block text-xs font-semibold mb-1">Foto Utama Alat</label>
                             <input
                                 type="file"
                                 accept="image/*"
                                 onChange={(e) => itemForm.setData('image', e.target.files[0])}
                                 className="text-xs"
                             />
+                        </div>
+
+                        <div>
+                            <label className="block text-xs font-semibold mb-1">
+                                Upload Foto Galeri Deskripsi (bisa pilih beberapa)
+                            </label>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                multiple
+                                onChange={(e) => itemForm.setData('gallery_images', Array.from(e.target.files || []))}
+                                className="text-xs"
+                            />
+                            {editingItem?.images?.length > 0 && (
+                                <div className="mt-2 flex flex-wrap gap-2">
+                                    {editingItem.images.map((img) => (
+                                        <div key={img.id} className="relative w-14 h-14 rounded border border-brand-pastel overflow-hidden">
+                                            <img src={img.image_path} alt="" className="w-full h-full object-cover" />
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    router.delete(`/admin/item-images/${img.id}`, {
+                                                        preserveScroll: true,
+                                                        onSuccess: () =>
+                                                            setEditingItem((prev) =>
+                                                                prev
+                                                                    ? {
+                                                                          ...prev,
+                                                                          images: prev.images.filter(
+                                                                              (i) => i.id !== img.id
+                                                                          ),
+                                                                      }
+                                                                    : prev
+                                                            ),
+                                                    })
+                                                }
+                                                className="absolute top-0 right-0 bg-[#DC2626] text-white text-[10px] px-1 cursor-pointer"
+                                            >
+                                                ×
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
                         <div>

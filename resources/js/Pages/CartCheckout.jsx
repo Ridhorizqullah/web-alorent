@@ -1,9 +1,36 @@
 import { Head, Link } from '@inertiajs/react';
-import { Camera, CheckCircle2, Copy, ExternalLink, MessageCircle, Minus, Plus, Trash2 } from 'lucide-react';
+import { Camera, CheckCircle2, ChevronDown, Copy, ExternalLink, MessageCircle, Minus, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import PortalLayout from '../Components/PortalLayout';
 import { useCart } from '../context/CartContext';
 import { addDaysToIso, buildPreviewWaMessage, calculateRentalSubtotal, diffDaysIso, formatRupiah } from '../lib/format';
+
+const RENTAL_RULES = [
+    {
+        code: '01',
+        title: 'Identitas & Verifikasi Penyewa',
+        points: [
+            'Wajib melampirkan minimal 2 kartu identitas asli yang masih berlaku (KTP + SIM / KTM / Passport) saat pengambilan unit.',
+            'Verifikasi data penyewa dilakukan oleh Admin melalui WhatsApp sebelum jadwal pengambilan unit dikonfirmasi.',
+        ],
+    },
+    {
+        code: '02',
+        title: 'Hitungan Durasi & Pengembalian',
+        points: [
+            'Tarif sewa dihitung per hari (24 jam sejak waktu serah terima unit di Studio Alorent).',
+            'Keterlambatan pengembalian tanpa konfirmasi sebelumnya dikenakan biaya tambahan sesuai tarif harian berlaku.',
+        ],
+    },
+    {
+        code: '03',
+        title: 'Keamanan & Kondisi Unit',
+        points: [
+            'Seluruh unit dicek kebersihan sensor, lensa, baterai, dan kelengkapannya bersama penyewa saat pickup.',
+            'Kerusakan akibat kelalaian penggunaan atau kehilangan menjadi tanggung jawab penyewa sesuai kesepakatan sewa.',
+        ],
+    },
+];
 
 export default function CartCheckout() {
     const {
@@ -25,6 +52,7 @@ export default function CartCheckout() {
     const [errorMsg, setErrorMsg] = useState('');
     const [submittedResult, setSubmittedResult] = useState(null);
     const [copied, setCopied] = useState(false);
+    const [rulesOpen, setRulesOpen] = useState(true);
 
     const todayIso = new Date().toISOString().slice(0, 10);
     const endDate = startDate ? addDaysToIso(startDate, durationDays) : '';
@@ -383,6 +411,64 @@ export default function CartCheckout() {
                                     />
                                 </div>
                             </div>
+
+                            {/* Syarat & Ketentuan Sewa */}
+                            <section
+                                className="bg-white border border-[#E5E7EB] rounded-[8px] overflow-hidden"
+                                aria-label="Syarat dan Ketentuan Sewa"
+                            >
+                                <button
+                                    type="button"
+                                    onClick={() => setRulesOpen((prev) => !prev)}
+                                    aria-expanded={rulesOpen}
+                                    className="w-full px-5 py-3.5 bg-[#F8F9FA] flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF4D00]"
+                                >
+                                    <div>
+                                        <h2 className="text-sm font-bold text-[#111827]">
+                                            Syarat &amp; Ketentuan Sewa
+                                        </h2>
+                                        <p className="text-xs text-[#4B5563]">
+                                            Ketentuan ringkas sebelum mengirim pesanan ke WhatsApp Admin.
+                                        </p>
+                                    </div>
+                                    <ChevronDown
+                                        className={`w-4 h-4 text-[#4B5563] shrink-0 transition-transform duration-200 ${
+                                            rulesOpen ? 'rotate-180 text-brand-orange' : ''
+                                        }`}
+                                    />
+                                </button>
+
+                                {rulesOpen && (
+                                    <div className="divide-y divide-[#E5E7EB] border-t border-[#E5E7EB]">
+                                        {RENTAL_RULES.map((rule) => (
+                                            <div key={rule.code} className="px-5 py-3.5 space-y-1.5">
+                                                <div className="flex items-center gap-2">
+                                                    <span className="px-1.5 py-0.5 rounded bg-[#F8F9FA] border border-[#E5E7EB] text-[11px] font-bold text-[#C23B00] tabular-nums">
+                                                        {rule.code}
+                                                    </span>
+                                                    <h3 className="text-[13px] font-bold text-[#111827]">
+                                                        {rule.title}
+                                                    </h3>
+                                                </div>
+                                                <ul className="space-y-1 pl-1">
+                                                    {rule.points.map((pt, idx) => (
+                                                        <li
+                                                            key={idx}
+                                                            className="flex items-start gap-2 text-xs leading-relaxed text-[#374151]"
+                                                        >
+                                                            <span
+                                                                className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0"
+                                                                aria-hidden="true"
+                                                            />
+                                                            <span>{pt}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </section>
                         </div>
 
                         {/* Right: Summary + Live WhatsApp Message Preview */}

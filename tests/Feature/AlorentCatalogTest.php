@@ -265,4 +265,89 @@ class AlorentCatalogTest extends TestCase
             ])
             ->assertSessionHasErrors('whatsapp_number');
     }
+
+    public function test_admin_categories_analytics_calendar_and_invoice_flows(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)->post('/admin/categories', ['name' => 'Drone & FPV'])->assertRedirect();
+        $this->assertDatabaseHas('categories', ['name' => 'Drone & FPV', 'slug' => 'drone-fpv']);
+
+        $cat = Category::where('slug', 'drone-fpv')->firstOrFail();
+        $item = Item::create([
+            'category_id' => $cat->id,
+            'name' => 'DJI Avata 2',
+            'slug' => 'dji-avata-2',
+            'unit' => 'Set',
+            'daily_price' => 400000,
+            'stock_qty' => 2,
+            'is_available' => true,
+            'is_new' => true,
+            'discount_percent' => 25,
+        ]);
+
+        // Promo 25% off 400.000 = 300.000/hari x 2 hari = 600.000
+        $res = $this->postJson('/inquiries', [
+            'customer_name' => 'Dimas',
+            'customer_phone' => '08123456789',
+            'duration_days' => 2,
+            'items' => [['item_id' => $item->id, 'quantity' => 1]],
+        ])->assertStatus(201)->assertJsonPath('data.estimated_total', 600000);
+
+        $inquiryId = \App\Models\RentalInquiry::where('inquiry_code', $res->json('data.inquiry_code'))->value('id');
+
+        $this->actingAs($admin)->patch("/admin/inquiries/{$inquiryId}/status", ['status' => 'confirmed'])->assertRedirect();
+        $this->actingAs($admin)->get('/admin/promotions')->assertOk();
+        $this->actingAs($admin)->get("/admin/inquiries/{$inquiryId}/invoice")->assertOk();
+        $this->actingAs($admin)->patch("/admin/inquiries/{$inquiryId}/invoice", [
+            'duration_days' => 2,
+            'payment_status' => 'dp',
+            'customer_name' => 'Dimas',
+            'customer_phone' => '08123456789',
+            'customer_address' => 'Bandung',
+            'discount_amount' => 50000,
+            'additional_fee_label' => 'Ongkir Kurir',
+            'additional_fee_amount' => 25000,
+            'dp_amount' => 200000,
+            'payment_method' => 'Transfer Bank',
+            'bank_account' => 'BCA 7940373152 a.n. ALAN PRATAMA PUTRA',
+            'invoice_notes' => 'Lunas saat pickup',
+            'items' => [
+                [
+                    'item_id' => $item->id,
+                    'item_name_snapshot' => 'DJI Avata 2',
+                    'daily_price_snapshot' => 300000,
+                    'quantity' => 1,
+                    'discount_percent' => 0,
+                ],
+            ],
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('rental_inquiries', [
+            'id' => $inquiryId,
+            'estimated_total' => 625000,
+            'discount_amount' => 50000,
+            'dp_amount' => 200000,
+            'payment_status' => 'dp',
+        ]);
+
+        // Analytics net revenue must subtract invoice discount (625.000 - 50.000 = 575.000)
+        $this->actingAs($admin)
+            ->get('/admin/analytics')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->where('summary.total_revenue', 575000));
+
+        // Manual schedule create & delete
+        $this->actingAs($admin)->post('/admin/schedules', [
+            'customer_name' => 'Bima',
+            'item_summary' => 'DJI Avata 2 x1',
+            'start_date' => now()->toDateString(),
+            'end_date' => now()->addDay()->toDateString(),
+        ])->assertRedirect();
+
+        $schedId = \App\Models\RentalSchedule::where('customer_name', 'Bima')->value('id');
+        $this->assertNotNull($schedId);
+        $this->actingAs($admin)->get('/admin/calendar')->assertOk();
+        $this->actingAs($admin)->delete("/admin/schedules/{$schedId}")->assertRedirect();
+    }
 }

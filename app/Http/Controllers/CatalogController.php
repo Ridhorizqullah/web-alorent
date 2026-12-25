@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Item;
+use App\Models\Promotion;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -27,7 +29,9 @@ class CatalogController extends Controller
         return Inertia::render('Beranda', [
             'categories' => $categories,
             'featuredItems' => $featuredItems,
+            'promotions' => Promotion::query()->activeFor('beranda')->get(),
             'totalUnits' => Item::query()->where('is_available', true)->sum('stock_qty'),
+            'businessAddress' => Setting::getValue('business_address', 'Studio Alorent Camera'),
         ]);
     }
 
@@ -70,6 +74,7 @@ class CatalogController extends Controller
         return Inertia::render('CatalogHome', [
             'categories' => $categories,
             'items' => $items,
+            'promotions' => Promotion::query()->activeFor('catalog')->get(),
             'filters' => [
                 'q' => $search,
                 'category' => $categorySlug,
@@ -80,7 +85,7 @@ class CatalogController extends Controller
 
     public function show(string $slug): Response
     {
-        $item = Item::query()->with('category')->where('slug', $slug)->firstOrFail();
+        $item = Item::query()->with(['category', 'images'])->where('slug', $slug)->firstOrFail();
 
         $relatedItems = Item::query()
             ->with('category')

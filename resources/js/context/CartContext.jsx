@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { getEffectiveDailyPrice } from '../lib/format';
 
 const STORAGE_KEY = 'alorent_cart_v1';
 
@@ -50,7 +51,7 @@ export function CartProvider({ children }) {
                         item_code: item.item_code,
                         category: item.category?.name || 'Alat',
                         unit: item.unit || 'Pcs',
-                        daily_price: Number(item.daily_price) || 0,
+                        daily_price: getEffectiveDailyPrice(item),
                         stock_qty: maxStock,
                         image_path: item.image_path,
                         quantity: Math.min(maxStock, Math.max(1, qty)),

@@ -6,10 +6,11 @@ import PortalLayout from '../Components/PortalLayout';
 import StockBadge from '../Components/StockBadge';
 import { formatRupiah } from '../lib/format';
 
-export default function CatalogHome({ categories = [], items = [], filters = {} }) {
+export default function CatalogHome({ categories = [], items = [], promotions = [], filters = {} }) {
     const [slideIdx, setSlideIdx] = useState(0);
 
-    const showcaseSlides = items.filter((i) => i.image_path).slice(0, 3);
+    const useCustomPromos = promotions.length > 0;
+    const showcaseSlides = useCustomPromos ? promotions : items.filter((i) => i.image_path).slice(0, 3);
     const activeSlide = showcaseSlides[slideIdx] || items[0];
 
     const applyFilters = (nextParams) => {
@@ -38,7 +39,11 @@ export default function CatalogHome({ categories = [], items = [], filters = {} 
                 {/* Featured Equipment Carousel Banner (Seamless dark studio, zero gray box) */}
                 {activeSlide && (
                     <section className="relative w-full h-[240px] sm:h-[280px] rounded-lg bg-[#0F1115] overflow-hidden border border-brand-pastel">
-                        <div className="absolute inset-y-0 right-0 w-full sm:w-1/2 flex items-center justify-center sm:pr-14 pointer-events-none">
+                        <div
+                            className={`absolute inset-y-0 right-0 w-full sm:w-1/2 flex items-center justify-center sm:pr-14 pointer-events-none ${
+                                useCustomPromos || slideIdx > 0 ? 'z-20' : ''
+                            }`}
+                        >
                             <div
                                 className="absolute inset-0 pointer-events-none"
                                 style={{
@@ -46,11 +51,40 @@ export default function CatalogHome({ categories = [], items = [], filters = {} 
                                         'radial-gradient(circle at 60% 50%, rgba(202, 76, 18, 0.16) 0%, rgba(15, 17, 21, 0) 68%)',
                                 }}
                             />
-                            <img
-                                src={slideIdx === 0 ? '/images/hero-camera.png' : activeSlide.image_path}
-                                alt={activeSlide.name}
-                                className="relative z-10 h-[170px] sm:h-[210px] w-auto object-contain opacity-95"
-                            />
+                            {useCustomPromos ? (
+                                activeSlide.media_type === 'video' ? (
+                                    <video
+                                        src={activeSlide.media_path}
+                                        autoPlay
+                                        muted
+                                        loop
+                                        playsInline
+                                        className="relative z-10 h-[170px] sm:h-[220px] w-auto rounded-lg object-cover"
+                                    />
+                                ) : (
+                                    <div className="relative z-10 bg-white rounded-lg p-2.5 border border-white/20">
+                                        <img
+                                            src={activeSlide.media_path}
+                                            alt={activeSlide.title}
+                                            className="h-[140px] sm:h-[180px] w-auto max-w-[220px] sm:max-w-[260px] object-contain"
+                                        />
+                                    </div>
+                                )
+                            ) : slideIdx === 0 ? (
+                                <img
+                                    src="/images/hero-camera.png"
+                                    alt={activeSlide.name}
+                                    className="relative z-10 h-[170px] sm:h-[210px] w-auto object-contain opacity-95"
+                                />
+                            ) : (
+                                <div className="relative z-10 bg-white rounded-lg p-2.5 border border-white/20">
+                                    <img
+                                        src={activeSlide.image_path}
+                                        alt={activeSlide.name}
+                                        className="h-[140px] sm:h-[180px] w-auto max-w-[220px] sm:max-w-[260px] object-contain"
+                                    />
+                                </div>
+                            )}
                         </div>
                         <div
                             className="absolute inset-0 pointer-events-none z-10"
@@ -84,22 +118,40 @@ export default function CatalogHome({ categories = [], items = [], filters = {} 
                         )}
 
                         <div className="relative z-20 h-full flex flex-col justify-end p-6 sm:pl-14 max-w-xl gap-2.5">
-                            <div className="flex flex-wrap items-center gap-2">
-                                <StockBadge
-                                    available={activeSlide.is_available}
-                                    variant="dark"
-                                    label={`Ready ${activeSlide.stock_qty} ${activeSlide.unit}`}
-                                />
-                            </div>
-
-                            <Link href={`/items/${activeSlide.slug}`}>
-                                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white hover:text-brand-pastel">
-                                    {activeSlide.name} ·{' '}
-                                    <span className="text-brand-orange tabular-nums">
-                                        {formatRupiah(activeSlide.daily_price)}/hr
+                            {useCustomPromos ? (
+                                <>
+                                    <span className="inline-flex self-start px-2 py-0.5 rounded bg-brand-orange text-white text-[11px] font-bold uppercase tracking-wider">
+                                        PROMO
                                     </span>
-                                </h1>
-                            </Link>
+                                    <Link href={activeSlide.cta_url || '/catalog'}>
+                                        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white hover:text-brand-pastel">
+                                            {activeSlide.title}
+                                        </h1>
+                                    </Link>
+                                    {activeSlide.subtitle && (
+                                        <p className="text-xs sm:text-sm text-brand-pastel/85">{activeSlide.subtitle}</p>
+                                    )}
+                                </>
+                            ) : (
+                                <>
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <StockBadge
+                                            available={activeSlide.is_available}
+                                            variant="dark"
+                                            label={`Ready ${activeSlide.stock_qty} ${activeSlide.unit}`}
+                                        />
+                                    </div>
+
+                                    <Link href={`/items/${activeSlide.slug}`}>
+                                        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white hover:text-brand-pastel">
+                                            {activeSlide.name} ·{' '}
+                                            <span className="text-brand-orange tabular-nums">
+                                                {formatRupiah(activeSlide.daily_price)}/hr
+                                            </span>
+                                        </h1>
+                                    </Link>
+                                </>
+                            )}
 
                             {showcaseSlides.length > 1 && (
                                 <div className="flex items-center gap-1.5">
